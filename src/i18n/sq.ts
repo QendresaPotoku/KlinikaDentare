@@ -199,7 +199,7 @@ const sq = {
     ],
   },
   video: {
-    label: 'Video',
+    label: 'Ambienti',
     heading: 'Një vështrim brenda klinikës',
     description: 'Para vizitës së parë, shihni ku do të trajtoheni: dhomat, pajisjet dhe njerëzit që do të kujdesen për ju.',
     points: ['Recepsioni dhe zona e pritjes', 'Dhomat e trajtimit', 'Skanimi dhe planifikimi digjital', 'Ekipi në punë'],

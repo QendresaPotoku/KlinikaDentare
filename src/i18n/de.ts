@@ -194,7 +194,7 @@ const de: typeof sq = {
     ],
   },
   video: {
-    label: 'Video',
+    label: 'Räumlichkeiten',
     heading: 'Ein Blick in die Klinik',
     description: 'Sehen Sie schon vor Ihrem ersten Besuch, wo Sie behandelt werden: die Räume, die Ausstattung und die Menschen, die sich um Sie kümmern.',
     points: ['Empfang und Wartebereich', 'Behandlungsräume', 'Digitaler Scan und Planung', 'Das Team bei der Arbeit'],

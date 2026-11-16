@@ -2,21 +2,19 @@ import type { ImageMetadata } from 'astro';
 import type { Lang } from '../i18n';
 import type { TreatmentContent } from './content/types';
 
+// Free stock photos without people (Unsplash: Quang Tri Nguyen; Pexels: Marta Branco).
+import crownsPhoto from '../assets/treatments/crowns-bridges.jpg';
+import gumCarePhoto from '../assets/treatments/gum-care.jpg';
 import implantModel from '../assets/photos/implant-model.jpg';
-import prostheticDetail from '../assets/photos/prosthetic-detail.jpg';
-import surgeryTeam from '../assets/photos/surgery-team.jpg';
-import smileDetail from '../assets/photos/smile-detail.jpg';
-import scanTablet from '../assets/photos/scan-tablet.jpg';
-import xrayReview from '../assets/photos/xray-review.jpg';
-import treatmentFocus from '../assets/photos/treatment-focus.jpg';
+import surgeryClinic from '../assets/photos/surgery-clinic.webp';
+import mirrorBlur from '../assets/photos/mirror-blur.jpg';
 import treatmentCamera from '../assets/photos/treatment-camera.jpg';
 import patientMirror from '../assets/photos/patient-mirror.jpg';
 import roomArt from '../assets/photos/room-art.jpg';
-import exam from '../assets/photos/exam.jpg';
-import examDark from '../assets/photos/exam-dark.jpg';
-import instrumentsStill from '../assets/photos/instruments-still.jpg';
 import chairWindow from '../assets/photos/chair-window.jpg';
+import instrumentsStill from '../assets/photos/instruments-still.jpg';
 import alignerHand from '../assets/photos/aligner-hand.jpg';
+import bracesProgress from '../assets/photos/braces-progress.jpg';
 import bracesProgressWide from '../assets/photos/braces-progress-wide.jpg';
 
 /**
@@ -83,7 +81,7 @@ export const treatments: Treatment[] = [
   {
     id: 'fillings-root-canals',
     image: treatmentCamera,
-    detailImage: xrayReview,
+    detailImage: instrumentsStill,
     copy: {
       sq: { slug: 'mbushjet-dhe-kanalet', name: 'Mbushjet dhe kanalet', summary: 'Trajtimi i kariesit dhe i dhëmbëve të infektuar.' },
       en: { slug: 'fillings-and-root-canals', name: 'Fillings & root canals', summary: 'Treating decay and infected teeth.' },
@@ -92,7 +90,7 @@ export const treatments: Treatment[] = [
     children: [
       {
         id: 'root-canal-treatment',
-        image: xrayReview,
+        image: mirrorBlur,
         detailImage: treatmentCamera,
         copy: {
           sq: { slug: 'sherimi-i-dhembit-me-kanale', name: 'Shërimi i dhëmbit me kanale', summary: 'Pastrimi dhe mbushja e kanaleve për të ruajtur dhëmbin.' },
@@ -114,7 +112,7 @@ export const treatments: Treatment[] = [
   },
   {
     id: 'periodontology',
-    image: exam,
+    image: gumCarePhoto,
     detailImage: instrumentsStill,
     copy: {
       sq: { slug: 'pastrimi-dhe-mishrat', name: 'Pastrimi dhe mishrat', summary: 'Pastrimi profesional dhe kujdesi për mishrat.' },
@@ -131,8 +129,8 @@ export const treatments: Treatment[] = [
   },
   {
     id: 'oral-surgery',
-    image: surgeryTeam,
-    detailImage: treatmentFocus,
+    image: surgeryClinic,
+    detailImage: instrumentsStill,
     copy: {
       sq: { slug: 'nxjerrja-e-dhembeve-dhe-kirurgjia', name: 'Nxjerrja e dhëmbëve dhe kirurgjia', summary: 'Nxjerrja e dhëmbëve dhe ndërhyrje të tjera kirurgjikale në gojë.' },
       en: { slug: 'extractions-and-oral-surgery', name: 'Extractions & oral surgery', summary: 'Tooth extractions and other surgical procedures in the mouth.' },
@@ -169,7 +167,7 @@ export const treatments: Treatment[] = [
   {
     id: 'implants',
     image: implantModel,
-    detailImage: scanTablet,
+    detailImage: treatmentCamera,
     copy: {
       sq: { slug: 'implantet-dentare', name: 'Implantet dentare', summary: 'Zëvendësimi i dhëmbëve që mungojnë.' },
       en: { slug: 'dental-implants', name: 'Dental implants', summary: 'Replacing missing teeth.' },
@@ -193,8 +191,8 @@ export const treatments: Treatment[] = [
   },
   {
     id: 'crowns-bridges',
-    image: prostheticDetail,
-    detailImage: xrayReview,
+    image: crownsPhoto,
+    detailImage: implantModel,
     copy: {
       sq: { slug: 'kurorat-dhe-urat', name: 'Kurorat dhe urat', summary: 'Restaurimi i dhëmbëve të dëmtuar ose që mungojnë.' },
       en: { slug: 'crowns-and-bridges', name: 'Crowns & bridges', summary: 'Restoring damaged or missing teeth.' },
@@ -240,7 +238,7 @@ export const treatments: Treatment[] = [
   {
     id: 'dentures',
     image: patientMirror,
-    detailImage: prostheticDetail,
+    detailImage: mirrorBlur,
     copy: {
       sq: { slug: 'protezat', name: 'Protezat', summary: 'Dhëmbë të lëvizshëm në vend të dhëmbëve që mungojnë.' },
       en: { slug: 'dentures', name: 'Dentures', summary: 'Removable replacements for missing teeth.' },
@@ -257,7 +255,7 @@ export const treatments: Treatment[] = [
   },
   {
     id: 'aesthetics',
-    image: smileDetail,
+    image: patientMirror,
     detailImage: roomArt,
     copy: {
       sq: { slug: 'estetika-dhe-zbardhimi', name: 'Estetika dhe zbardhimi', summary: 'Zbardhimi, fasetat dhe pamja e buzëqeshjes.' },
@@ -268,7 +266,7 @@ export const treatments: Treatment[] = [
       {
         id: 'teeth-whitening',
         image: patientMirror,
-        detailImage: smileDetail,
+        detailImage: treatmentCamera,
         copy: {
           sq: { slug: 'zbardhimi-i-dhembeve', name: 'Zbardhimi i dhëmbëve', summary: 'Zbardhim profesional i ngjyrës natyrale të dhëmbëve.' },
           en: { slug: 'teeth-whitening', name: 'Teeth whitening', summary: 'Professional lightening of your natural tooth colour.' },
@@ -304,7 +302,7 @@ export const treatments: Treatment[] = [
   },
   {
     id: 'orthodontics',
-    image: examDark,
+    image: bracesProgress,
     detailImage: chairWindow,
     copy: {
       sq: { slug: 'ortodoncia', name: 'Ortodoncia', summary: 'Drejtimi i dhëmbëve dhe i kafshimit.' },

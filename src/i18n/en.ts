@@ -194,7 +194,7 @@ const en: typeof sq = {
     ],
   },
   video: {
-    label: 'Video',
+    label: 'Our space',
     heading: 'A look inside the clinic',
     description: "Before your first visit, see where you'll be treated: the rooms, the equipment and the people who will look after you.",
     points: ['Reception and waiting area', 'Treatment rooms', 'Digital scanning and planning', 'The team at work'],

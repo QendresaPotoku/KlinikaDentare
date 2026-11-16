@@ -6,7 +6,7 @@ import { useT, paths, type Lang } from '../../i18n';
 import { gallery } from '../../data/gallery';
 import roomLight from '../../assets/photos/room-light.jpg';
 import roomWide from '../../assets/photos/room-wide.jpg';
-import xray from '../../assets/photos/xray-review.jpg';
+import surgeryClinic from '../../assets/photos/surgery-clinic.webp';
 import mirror from '../../assets/photos/mirror-blur.jpg';
 
 interface Props { lang: Lang }
@@ -20,7 +20,7 @@ const altFor = (img: ImageMetadata) => gallery.find((g) => g.image === img)?.alt
 const tiles = [
   { img: roomWide, cat: c.interior, cls: 'g1', sizes: '(max-width: 760px) 100vw, 50vw' },
   { img: mirror, cat: c.treatment, cls: 'g2', sizes: '(max-width: 760px) 50vw, 25vw' },
-  { img: xray, cat: c.team, cls: 'g3', sizes: '(max-width: 760px) 50vw, 25vw' },
+  { img: surgeryClinic, cat: c.team, cls: 'g3', sizes: '(max-width: 760px) 50vw, 25vw' },
   { img: roomLight, cat: c.interior, cls: 'g4', sizes: '(max-width: 760px) 100vw, 25vw' },
 ];
 ---
