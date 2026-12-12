@@ -1,0 +1,667 @@
+---
+/**
+ * Dental tourism page, Albanian design (/sq/turizmi-dentar/). English and German keep DiasporaPage.
+ *
+ * Everything is scoped to the `.tz` wrapper and `tz-` class names so nothing leaks into the shared
+ * header, footer or other pages. The shared header, footer, mobile bar, canonical URL and
+ * alternates come from Base (see src/pages/[lang]/[...path].astro).
+ *
+ * Type: the site's own font (var(--sans)), so the page matches the rest of the site.
+ * Map: public/media/turizmi/eu.svg (Natural Earth, public domain).
+ *
+ * Nothing is sent or stored from this page. The planner only builds a WhatsApp draft that the
+ * visitor can edit and then opens WhatsApp on their own.
+ */
+import { Image } from 'astro:assets';
+import { paths, ph, useT, type Lang } from '../../i18n';
+import { links, site } from '../../config/site';
+import prishtina from '../../assets/photos/prishtina-original.webp';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+
+// [name, time estimate, note, treatment slug (Albanian), whether it is the "not sure yet" choice]
+const rows: [string, string, string, string, boolean?][] = [
+  ['Implantet dentare', 'Dy qëndrime', 'Rreth 7–10 ditë për ardhjen e parë dhe 1–2 javë për të dytën, zakonisht pas 3–6 muajsh.', 'implantet-dentare'],
+  ['Kontroll i përgjithshëm', '1–2 ditë', 'Mund të filloni me një kontroll edhe nëse nuk e dini cili trajtim ju duhet.', ''],
+  ['Pastrimi profesional', '1–2 ditë', '', 'pastrimi-dhe-mishrat'],
+  ['Mbushjet', '1–2 ditë', '', 'mbushjet-dhe-kanalet'],
+  ['Nxjerrje e thjeshtë', '1–2 ditë', '', 'nxjerrja-e-dhembeve-dhe-kirurgjia'],
+  ['Nxjerrje kirurgjikale', '7–10 ditë', 'Përfshihet edhe kontrolli pas ndërhyrjes.', 'nxjerrja-e-dhembeve-dhe-kirurgjia'],
+  ['Trajtimi i kanaleve', '1–2 javë', 'Me kurorë, zakonisht 2–3 javë.', 'mbushjet-dhe-kanalet'],
+  ['Kurorat dhe urat', '1–3 javë', '', 'kurorat-dhe-urat'],
+  ['Fasetat dentare', '1–3 javë', '', 'estetika-dhe-zbardhimi'],
+  ['Protezat dentare', '3–6 javë', 'Planifikoni edhe disa ditë për rregullimet.', 'protezat'],
+  ['Ortodoncia', 'Kontrolle të rregullta', 'Diskutoni me mjekun sa shpesh duhet të ktheheni.', 'ortodoncia'],
+  ['Nuk e di ende', 'Filloni me një kontroll', 'Mjeku ju shpjegon çfarë mund të bëhet gjatë kësaj vizite.', '', true],
+];
+const treatmentData = rows.map(([name, time, note, slug, generic]) => ({
+  name,
+  time,
+  note,
+  href: slug ? paths.treatment(lang, slug) : paths.treatments(lang),
+  linkLabel: slug ? 'Shiko trajtimin' : 'Të gjitha trajtimet',
+  generic: !!generic,
+}));
+const first = treatmentData[0];
+const ESTIMATE_NOTE = 'Afatet janë orientuese. Plani përfundimtar përcaktohet pas kontrollit në klinikë.';
+
+// The nine questions, exactly as supplied
+const groups: [string, string][][] = [
+  [
+    ['Vij në korrik. A mund ta caktoj terminin që tani?', 'Po. Për verën dhe festat e fundvitit, është mirë të flasim disa javë përpara. Mund ta caktojmë terminin me WhatsApp ose me telefon.'],
+    ['A punoni edhe të shtunave?', 'Po, të shtunave nga ora 11:00 deri në 14:00. Për të shtunën ju sugjerojmë ta caktoni terminin paraprakisht.'],
+    ['A mund të vijmë dy veta në të njëjtën ditë?', 'Mund të shohim a ka dy termine njëri pas tjetrit. Na tregoni çfarë i duhet secilit, që të llogarisim sa kohë duhet për të dy.'],
+  ],
+  [
+    ['Kam vetëm një javë në Kosovë. A më del koha për kurora?', 'Për kurora zakonisht duhen 1–3 javë. Një javë mund të jetë e shkurtër, ndaj është mirë që kontrolli të bëhet në fillim të qëndrimit. Pas kontrollit e dimë nëse mund të përfundojnë para kthimit.'],
+    ['Për implante, a duhet të vij dy herë?', 'Zakonisht po. Mes dy vizitave kalojnë 3–6 muaj. Pas kontrollit, mjeku ju tregon sa ditë duhet të qëndroni secilën herë.'],
+    ['A mund të vij vetëm për kontroll e të vendos më vonë?', 'Po. Mund të bëni vetëm kontrollin, të njiheni me mundësitë e trajtimit dhe të vendosni kur ju përshtatet të filloni.'],
+  ],
+  [
+    ['A duhet të kthehem në Prishtinë për çdo kontroll?', 'Varet nga trajtimi. Para se të largoheni, mjeku ju tregon cilat kontrolle mund t’i bëni aty ku jetoni dhe për cilat duhet të vini në klinikë.'],
+    ['Po nëse kam një shqetësim pasi të kthehem?', 'Mund të na telefononi ose të na shkruani në WhatsApp. Nëse keni nevojë për ndihmë të menjëhershme, drejtojuni një dentisti aty ku jeni.'],
+    ['Vij prapë për Vit të Ri. A mund ta vazhdoj atëherë trajtimin?', 'Kjo varet nga faza e trajtimit. Mjeku mund t’ju tregojë nëse vizita tjetër mund të presë deri në fund të vitit apo duhet bërë më herët.'],
+  ],
+];
+const topics = ['Terminet', 'Trajtimet', 'Pas kthimit'];
+// What the "other questions" button pre-fills for each topic
+const askDrafts = [
+  'Përshëndetje! Desha të pyes për një termin. ',
+  'Përshëndetje! Desha të pyes për një trajtim. ',
+  'Përshëndetje! Kam një pyetje pas trajtimit që bëra te ju. ',
+];
+
+// Map: five cities in Switzerland, Germany and Austria, all routed to the tooth marker in Prishtina
+const TARGET = { x: 463, y: 325 };
+const cities: [string, number, number, number, number][] = [
+  ['Gjenevë', 58, 187, 0, 24],
+  ['Zyrih', 123, 142, -42, 24],
+  ['Shtutgart', 140, 87, -40, -12],
+  ['Mynih', 204, 112, -10, -14],
+  ['Vjenë', 334, 109, 8, -10],
+];
+
+// Times come from the shared clinic data (src/config/site.ts), so they can never disagree with the footer
+const hoursRows = site.hours.map((h) => ({ time: h.time === 'closed' ? t.common.closed : h.time }));
+
+const config = { treatments: treatmentData, note: ESTIMATE_NOTE, askDrafts, wa: `https://wa.me/${site.phone.number}` };
+---
+
+<div class="tz" data-tz>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="tz-arrow" viewBox="0 0 24 24"><path d="M3 12h18M15 6l6 6-6 6"></path></symbol>
+      <symbol id="tz-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"></path></symbol>
+      <symbol id="tz-wa" viewBox="0 0 24 24"><path d="M4 17a10 10 0 1 1 3 3L2 22Z"></path><path d="M8 6Q4 10 12 16Q18 20 18 14L15 13L13 14Q10 12 10 11L11 9Z"></path></symbol>
+      <symbol id="tz-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"></circle><ellipse cx="12" cy="12" rx="4.4" ry="9.5"></ellipse><path d="M3 12h18"></path></symbol>
+    </defs>
+  </svg>
+
+  <header class="tz-hero" aria-labelledby="tz-title">
+    <Image
+      class="tz-skyline"
+      src={prishtina}
+      alt=""
+      widths={[800, 1200, 1600, 1920]}
+      sizes="max(100vw, 178vh)"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="tz-wrap tz-hero-copy">
+      <div class="tz-label">Turizmi dentar · Prishtinë</div>
+      <h1 id="tz-title">Kujdes dentar gjatë<br /><em>qëndrimit në Kosovë.</em></h1>
+      <p>Edhe nëse vini vetëm për pak ditë, mund të flasim paraprakisht për trajtimin dhe sa vizita mund t’ju duhen.</p>
+      <div class="tz-flex">
+        <a class="tz-btn" href="#plan"><svg class="tz-icon" aria-hidden="true"><use href="#tz-cal"></use></svg> Planifiko vizitën</a>
+        <button type="button" class="tz-btn tz-ghost" data-message><svg class="tz-icon" aria-hidden="true"><use href="#tz-wa"></use></svg> WhatsApp</button>
+      </div>
+    </div>
+    <div class="tz-wrap tz-row tz-hero-bottom">
+      <div class="tz-flex"><svg class="tz-icon" aria-hidden="true"><use href="#tz-globe"></use></svg> Shqip　·　Deutsch　·　English</div>
+      <div class="tz-flex"><span class="tz-credit">Prishtinë　/　Foto nga {site.cityPhotoCredit}</span></div>
+    </div>
+  </header>
+
+  <div class="tz-body">
+    <section class="tz-block tz-wrap tz-grid tz-plan" id="plan" aria-labelledby="tz-plan-title">
+      <div>
+        <div class="tz-label">Planifikimi i vizitës</div>
+        <h2 id="tz-plan-title">Sa kohë duhet<br /><em>të qëndroj?</em></h2>
+        <p class="tz-text">Zgjidhni trajtimin për të parë sa kohë mund t’ju duhet. Datat mund t’i lini bosh nëse ende nuk i keni vendosur.</p>
+        <div class="tz-info" aria-live="polite">
+          <h3 id="tz-estimate">{first.time}</h3>
+          <p id="tz-duration">{`${first.note} ${ESTIMATE_NOTE}`.trim()}</p>
+          <a class="tz-link" id="tz-detail" href={first.href}><span id="tz-detail-label">{first.linkLabel}</span> <svg class="tz-icon" aria-hidden="true"><use href="#tz-arrow"></use></svg></a>
+        </div>
+      </div>
+      <form class="tz-form" id="tz-planner" novalidate>
+        <label>Trajtimi që ju intereson
+          <select id="tz-treatment">
+            {treatmentData.map((r, i) => <option value={i}>{r.name}</option>)}
+          </select>
+        </label>
+        <div class="tz-fields">
+          <label>Data e ardhjes<input type="date" lang="sq" id="tz-arrival" /></label>
+          <label>Data e kthimit<input type="date" lang="sq" id="tz-departure" /></label>
+        </div>
+        <output id="tz-stay" aria-live="polite"></output>
+        <button id="tz-clear" type="reset" hidden>Fshi datat</button>
+        <button class="tz-btn" type="submit"><svg class="tz-icon" aria-hidden="true"><use href="#tz-wa"></use></svg> Përgatit mesazhin për WhatsApp</button>
+        <p class="tz-fine">Mund ta ndryshoni mesazhin para se ta dërgoni.<br />Terminin e konfirmon klinika.</p>
+      </form>
+    </section>
+
+    <section class="tz-block tz-sand" id="hapat" aria-labelledby="tz-steps-title">
+      <div class="tz-wrap tz-grid">
+        <figure class="tz-map" data-map>
+          <svg viewBox="0 0 600 430" role="img" aria-label="Lidhje ilustruese nga Zvicra, Gjermania dhe Austria drejt Prishtinës">
+            <image href="/media/turizmi/eu.svg" width="600" height="430"></image>
+            <g>
+              {cities.map(([name, x, y, dx, dy], i) => (
+                <>
+                  <path
+                    pathLength="1"
+                    class="tz-route"
+                    style={`animation-delay:${(i * 0.16).toFixed(2)}s`}
+                    d={`M${x} ${y} Q${(x + TARGET.x) / 2} ${y - 74} ${TARGET.x} ${TARGET.y}`}
+                  ></path>
+                  <circle cx={x} cy={y} r="4" fill="#992144"></circle>
+                  <text x={x + dx} y={y + dy}>{name}</text>
+                </>
+              ))}
+            </g>
+            <image href="/media/turizmi/tooth-burgundy.svg" x="440" y="277" width="45" height="45"></image>
+            <circle cx="463" cy="325" r="4" fill="#a31d3d"></circle>
+            <text x="424" y="352" style="font-weight:600;fill:#961d3c">Prishtinë</text>
+          </svg>
+          <figcaption>Hartë ilustruese · Natural Earth</figcaption>
+        </figure>
+        <div>
+          <div class="tz-label">Hap pas hapi</div>
+          <h2 id="tz-steps-title">Nga mesazhi i parë<br /><em>deri te kontrolli.</em></h2>
+          <div class="tz-step"><span>01</span><div><strong>Para udhëtimit</strong><p>Mjafton të na tregoni çfarë ju shqetëson ose cili trajtim ju intereson.</p></div></div>
+          <div class="tz-step"><span>02</span><div><strong>Caktimi i terminit</strong><p>Shqyrtojmë oraret e lira dhe konfirmojmë së bashku vizitën e parë në Prishtinë.</p></div></div>
+          <div class="tz-step"><span>03</span><div><strong>Në klinikë</strong><p>Pas kontrollit, mjeku ju shpjegon mundësitë dhe ju jep me shkrim planin dhe numrin e vizitave.</p></div></div>
+          <div class="tz-step"><span>04</span><div><strong>Pas kthimit në shtëpi</strong><p>Merrni udhëzimet për kujdesin pas trajtimit dhe diskutoni me mjekun kur duhet të ktheheni për kontroll.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tz-block tz-wrap tz-doctors" id="mjeket" aria-labelledby="tz-doctors-title">
+      <div>
+        <div class="tz-label">Mjekët tanë</div>
+        <h2 id="tz-doctors-title">Kush do t’ju<br /><em>trajtojë?</em></h2>
+        <p>Të dy mjekët përfunduan specializimet në Zagreb në vitin 2015.</p>
+        <a class="tz-link" href={paths.gallery(lang)}>Shihni rastet para dhe pas <svg class="tz-icon" aria-hidden="true"><use href="#tz-arrow"></use></svg></a>
+      </div>
+      <article>
+        <img loading="lazy" src="/media/turizmi/petrit.webp" width="880" height="1064" alt="Dr. Petrit Hoxha" />
+        <h3>Dr. Petrit Hoxha</h3>
+        <p>Specialist i kirurgjisë orale</p>
+        <a href={`${paths.team(lang)}#dr-petriti`} class="tz-link">Shiko profilin <svg class="tz-icon" aria-hidden="true"><use href="#tz-arrow"></use></svg></a>
+      </article>
+      <article>
+        <img loading="lazy" src="/media/turizmi/vlera.webp" width="880" height="1060" alt="Dr. Vlera Hoxha" />
+        <h3>Dr. Vlera Hoxha</h3>
+        <p>Magjistër dhe specialiste e protetikës stomatologjike</p>
+        <a href={`${paths.team(lang)}#dr-vlera`} class="tz-link">Shiko profilin <svg class="tz-icon" aria-hidden="true"><use href="#tz-arrow"></use></svg></a>
+      </article>
+    </section>
+
+    <section class="tz-dark tz-block" id="pyetjet" aria-labelledby="tz-faq-title">
+      <div class="tz-wrap tz-grid tz-faq">
+        <div>
+          <div class="tz-label">Vizita në klinikë</div>
+          <h2 id="tz-faq-title">Pyetje të <em>shpeshta</em></h2>
+          <div class="tz-stages" role="group" aria-label="Zgjidhni temën" hidden data-stages>
+            {topics.map((name, i) => (
+              <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`tz-faq-${i}`}>{name}</button>
+            ))}
+          </div>
+        </div>
+        <div>
+          <div id="tz-questions">
+            {groups.map((items, i) => (
+              <div class="tz-panel" id={`tz-faq-${i}`} role="group" aria-label={topics[i]}>
+                {items.map(([q, a], j) => (
+                  <details name="tz-faq" open={j === 0 && i === 0}>
+                    <summary>{q}</summary>
+                    <p>{a}</p>
+                  </details>
+                ))}
+              </div>
+            ))}
+          </div>
+          <button type="button" class="tz-link tz-ask" data-ask>Keni pyetje të tjera? Na shkruani <svg class="tz-icon" aria-hidden="true"><use href="#tz-wa"></use></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tz-sand tz-block tz-contact" id="kontakt" aria-labelledby="tz-contact-title">
+      <div class="tz-wrap tz-grid">
+        <div>
+          <div class="tz-label">Kontakti</div>
+          <h2 id="tz-contact-title">Klinika jonë<br /><em>në Prishtinë</em></h2>
+          <div class="tz-flex">
+            <button type="button" class="tz-btn" data-message><svg class="tz-icon" aria-hidden="true"><use href="#tz-wa"></use></svg> WhatsApp</button>
+            <a class="tz-btn tz-ghost" href={links.viber}>Viber</a>
+            <a href={links.tel} set:html={ph(site.phone.display, lang)} />
+          </div>
+        </div>
+        <div class="tz-row">
+          <article>
+            <strong>Adresa</strong>
+            <p>
+              Rruga Muharrem Fejza<br />
+              Royal City, Lamela B, nr. 3<br />
+              {site.address.line2[lang]}
+            </p>
+            <a class="tz-link" href={links.maps}>Merr udhëzimet <svg class="tz-icon" aria-hidden="true"><use href="#tz-arrow"></use></svg></a>
+          </article>
+          <article>
+            <strong>Orari i punës</strong>
+            <p>
+              Hënë – Premte<br />
+              {hoursRows[0].time}<br />
+              E shtunë · {hoursRows[1].time}<br />
+              E diel · {hoursRows[2].time}
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <dialog class="tz-dialog" id="tz-draft" aria-labelledby="tz-draft-title" data-lenis-prevent>
+    <div class="tz-row">
+      <h3 id="tz-draft-title">Mesazhi juaj</h3>
+      <button type="button" aria-label="Mbyll" class="tz-close" data-close>×</button>
+    </div>
+    <label>Kontrolloni mesazhin para se të vazhdoni
+      <textarea id="tz-body" rows="6" data-lenis-prevent></textarea>
+    </label>
+    <p class="tz-fine">Kur hapni WhatsApp, teksti i kalon aplikacionit. Dërgimin e bëni vetë atje.</p>
+    <button type="button" class="tz-btn" id="tz-send"><svg class="tz-icon" aria-hidden="true"><use href="#tz-wa"></use></svg> Hap WhatsApp</button>
+  </dialog>
+
+  <script type="application/json" id="tz-config" set:html={JSON.stringify(config)} />
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-tz]');
+  if (root) {
+    const $ = <T extends Element>(q: string) => root.querySelector<T>(q)!;
+    const $$ = <T extends Element>(q: string) => Array.from(root.querySelectorAll<T>(q));
+    const cfg = JSON.parse($('#tz-config').textContent || '{}') as {
+      treatments: { name: string; time: string; note: string; href: string; linkLabel: string; generic: boolean }[];
+      note: string;
+      askDrafts: string[];
+      wa: string;
+    };
+
+    /* ---- treatment estimate ---- */
+    const sel = $<HTMLSelectElement>('#tz-treatment');
+    const arrival = $<HTMLInputElement>('#tz-arrival');
+    const departure = $<HTMLInputElement>('#tz-departure');
+    const stay = $<HTMLOutputElement>('#tz-stay');
+    const clear = $<HTMLButtonElement>('#tz-clear');
+
+    const updateEstimate = () => {
+      const r = cfg.treatments[Number(sel.value)];
+      $('#tz-estimate').textContent = r.time;
+      $('#tz-duration').textContent = `${r.note} ${cfg.note}`.trim();
+      $<HTMLAnchorElement>('#tz-detail').href = r.href;
+      $('#tz-detail-label').textContent = r.linkLabel;
+    };
+    sel.addEventListener('change', updateEstimate);
+    updateEstimate();
+
+    /* ---- dates: both travel days count, "today" is Kosovo's date ---- */
+    const today = (() => {
+      const p = Object.fromEntries(
+        new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Tirane', year: 'numeric', month: '2-digit', day: '2-digit' })
+          .formatToParts(new Date())
+          .map((x) => [x.type, x.value]),
+      );
+      return `${p.year}-${p.month}-${p.day}`;
+    })();
+    const day = (s: string) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 86400000;
+    const months = 'janar shkurt mars prill maj qershor korrik gusht shtator tetor nëntor dhjetor'.split(' ');
+    const fmt = (s: string) => `${+s.slice(8, 10)} ${months[+s.slice(5, 7) - 1]} ${s.slice(0, 4)}`;
+    arrival.min = today;
+
+    /** Updates the note under the dates; returns whether the dates are fine to use. */
+    const checkDates = () => {
+      const a = arrival.value;
+      const b = departure.value;
+      departure.min = a || today;
+      clear.hidden = !a && !b;
+      let msg = '';
+      let ok = true;
+      if ((a && a < today) || (b && b < today)) {
+        msg = 'Zgjidhni data nga sot e tutje.';
+        ok = false;
+      } else if (a && b) {
+        const n = day(b) - day(a) + 1;
+        if (n < 1) {
+          msg = 'Data e kthimit duhet të jetë në ditën e ardhjes ose më vonë.';
+          ok = false;
+        } else {
+          msg = `Qëndrimi juaj · ${n} ditë, përfshirë ardhjen dhe kthimin.`;
+        }
+      } else if (a || b) {
+        msg = 'Plotësoni të dyja datat ose fshijini për të vazhduar.';
+        ok = false;
+      }
+      stay.textContent = msg;
+      arrival.setAttribute('aria-invalid', String(!ok && !!a));
+      departure.setAttribute('aria-invalid', String(!ok && !!b));
+      return ok;
+    };
+    arrival.addEventListener('input', checkDates);
+    departure.addEventListener('input', checkDates);
+    $('#tz-planner').addEventListener('reset', (e) => {
+      e.preventDefault();
+      arrival.value = '';
+      departure.value = '';
+      checkDates();
+    });
+    checkDates();
+
+    /* ---- WhatsApp draft: editable, opened only by the visitor ---- */
+    const dialog = $<HTMLDialogElement>('#tz-draft');
+    const body = $<HTMLTextAreaElement>('#tz-body');
+    const send = $<HTMLButtonElement>('#tz-send');
+    const preview = (text: string) => {
+      body.value = text;
+      send.disabled = !body.value.trim();
+      dialog.showModal();
+      document.documentElement.style.overflow = 'hidden';
+      body.focus();
+      body.setSelectionRange(body.value.length, body.value.length);
+    };
+    dialog.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+    });
+    dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
+    $('[data-close]').addEventListener('click', () => dialog.close());
+    body.addEventListener('input', () => (send.disabled = !body.value.trim()));
+    send.addEventListener('click', () => {
+      const text = body.value.trim();
+      if (text) window.open(`${cfg.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    });
+
+    $('#tz-planner').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!checkDates()) {
+        (arrival.value ? departure : arrival).focus();
+        return;
+      }
+      const a = arrival.value;
+      const b = departure.value;
+      const r = cfg.treatments[Number(sel.value)];
+      const when = a
+        ? a === b
+          ? `Më ${fmt(a)} do të jem në Kosovë. `
+          : `Do të jem në Kosovë nga ${fmt(a)} deri më ${fmt(b)}. `
+        : '';
+      preview(
+        `Përshëndetje! ${when}Dëshiroj të caktoj një konsultë.` +
+          (r.generic ? '' : ` Më intereson ky shërbim: ${r.name}.`) +
+          ` A keni ndonjë termin të lirë${when ? ' gjatë qëndrimit tim' : ''}?`,
+      );
+    });
+    $$('[data-message]').forEach((el) =>
+      el.addEventListener('click', () => preview('Përshëndetje! Kam një pyetje për një vizitë në klinikën tuaj.')),
+    );
+
+    /* ---- FAQ topics: all three are in the page; with JavaScript the tabs show one at a time ---- */
+    const tabs = $<HTMLElement>('[data-stages]');
+    const buttons = Array.from(tabs.querySelectorAll<HTMLButtonElement>('button'));
+    const panels = $$<HTMLElement>('.tz-panel');
+    let topic = 0;
+    const show = (i: number) => {
+      topic = i;
+      buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+      panels.forEach((p, j) => {
+        p.hidden = i !== j;
+        if (i === j) p.querySelectorAll('details').forEach((d, k) => (d.open = k === 0));
+      });
+    };
+    tabs.hidden = false;
+    buttons.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    show(0);
+    $('[data-ask]').addEventListener('click', () => preview(cfg.askDrafts[topic]));
+
+    /* ---- map: routes draw once, the first time the map scrolls into view ---- */
+    const map = $<HTMLElement>('[data-map]');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          map.classList.add('seen');
+          io.disconnect();
+        }
+      });
+      io.observe(map);
+    } else {
+      map.classList.add('seen');
+    }
+  }
+</script>
+
+<style is:global>
+  .tz {
+    --tz-red: #a31d3d;
+    --tz-paper: #faf8f4;
+    --tz-line: #dcd6cf;
+    --tz-ink: #242120;
+    font: 16px/1.58 var(--sans);
+    color: var(--tz-ink);
+    background: var(--tz-paper);
+  }
+  .tz *, .tz *::before, .tz *::after { box-sizing: border-box; }
+  .tz h1, .tz h2, .tz h3, .tz p, .tz figure { margin: 0; }
+  /* Headings use the site's own type: Helvetica Neue, light, like the other pages */
+  .tz h1, .tz h2, .tz h3 {
+    font: 300 clamp(2rem, 3.5vw, 3.25rem) / 1.08 var(--sans);
+    letter-spacing: -0.03em;
+    color: inherit;
+  }
+  .tz h3 { font-size: 1.75rem; line-height: 1.15; }
+  .tz em { color: var(--tz-red); font-style: italic; }
+  .tz button, .tz a, .tz select, .tz summary { cursor: pointer; }
+  .tz button { border: 0; background: none; padding: 0; font: inherit; color: inherit; }
+  .tz a { color: inherit; text-decoration: none; }
+  .tz a:hover, .tz button:hover { color: var(--tz-red); }
+  .tz :focus-visible { outline: 3px solid #e69651; outline-offset: 4px; }
+  .tz-wrap { width: min(88%, 1400px); margin: auto; }
+  .tz-flex, .tz-btn, .tz-label, .tz-row { display: flex; align-items: center; }
+  .tz-row { justify-content: space-between; gap: 24px; }
+  .tz-flex { gap: 16px; flex-wrap: wrap; }
+  .tz-icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  .tz .tz-btn {
+    display: inline-flex; justify-content: center; gap: 13px;
+    background: var(--tz-red); padding: 16px 24px; color: #fff;
+    font-size: 15px; font-weight: 500; border-radius: 5px; transition: 0.2s;
+  }
+  .tz .tz-btn:hover { background: #871532; color: #fff; }
+  .tz .tz-ghost { border: 1px solid #ffffff85; background: #17111038; }
+  .tz .tz-ghost:hover { background: #ffffff25; }
+  .tz-label {
+    font-size: 11px; letter-spacing: 0.19em; font-weight: 600; text-transform: uppercase;
+    color: var(--tz-red); gap: 13px; margin-bottom: 20px;
+  }
+  .tz-label::before { content: ''; width: 37px; height: 1px; background: currentColor; }
+
+  /* Hero: full-width Prishtina photo, one gentle 4.8 s settle, then it holds still */
+  .tz-hero {
+    isolation: isolate; position: relative; overflow: hidden; background: #171415; color: #fff;
+    display: flex; flex-direction: column;
+    min-height: clamp(630px, 78svh, 850px);
+    padding-top: var(--header-h);
+  }
+  .tz-hero .tz-skyline, .tz-hero::before { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; z-index: -2; }
+  .tz-hero::before {
+    content: ''; z-index: -1;
+    background:
+      linear-gradient(90deg, #110f11e8, #110e10ac 35%, #18141512 83%),
+      linear-gradient(#16141a94, transparent 43%, #100f1166 75%, #100f11d4);
+  }
+  .tz-hero a:hover:not(.tz-btn), .tz-hero button:hover { color: #f6d5b7; }
+  .tz-hero-copy { margin-block: auto; padding: 70px 0 58px; }
+  .tz-hero .tz-label { color: #f3dfc8; }
+  .tz-hero h1 { font-size: clamp(2.5rem, 5.2vw, 4.75rem); line-height: 1.04; letter-spacing: -0.035em; }
+  .tz-hero em { color: #f3dfc8; }
+  .tz-hero-copy p { max-width: 505px; line-height: 1.6; color: #f2eeeb; font-size: 17px; margin: 24px 0 30px; }
+  .tz-hero .tz-btn:not(.tz-ghost) { background: #b31c41; }
+  .tz-hero .tz-btn:not(.tz-ghost):hover { background: #971632; }
+  .tz-hero-bottom { margin-bottom: 27px; font-size: 13px; color: #eee9e4; }
+  .tz-hero-bottom .tz-flex { gap: 11px; }
+  .tz-credit { font-size: 12px; color: #ede8e2; }
+  @media (prefers-reduced-motion: no-preference) {
+    .tz-hero .tz-skyline { animation: tz-arrive 4.8s cubic-bezier(0.2, 0.52, 0.35, 1) both; transform-origin: 72% 48%; }
+  }
+  @keyframes tz-arrive { from { transform: scale(1.035); } to { transform: scale(1); } }
+
+  .tz-block { padding: clamp(58px, 6.3vw, 105px) 0; }
+  .tz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: center; }
+  .tz-plan { grid-template-columns: 0.87fr 1.13fr; gap: 6%; align-items: start; }
+  .tz .tz-text { color: #605c58; max-width: 485px; margin-top: 20px; }
+  .tz-info { padding: 23px 0 0; border-top: 1px solid var(--tz-line); margin-top: 30px; max-width: 440px; }
+  .tz-info h3 { font-size: 1.5rem; }
+  .tz-info p { margin: 10px 0 16px; }
+  .tz-fine { font-size: 13px; color: #68605b; }
+  .tz .tz-link {
+    display: inline-flex; align-items: center; gap: 12px; color: var(--tz-red);
+    font-weight: 500; font-size: 15px; border-bottom: 1px solid; padding-bottom: 3px; text-align: left;
+  }
+  .tz .tz-link:hover { color: #4e1322; }
+  .tz-form { padding: clamp(22px, 2.5vw, 40px); border: 1px solid var(--tz-line); background: #fffefa; border-radius: 10px; box-shadow: 0 10px 36px #37251c06; }
+  .tz label { display: block; font-size: 14px; font-weight: 600; }
+  .tz-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-block: 20px; }
+  .tz-fields > * { min-width: 0; }
+  .tz select, .tz input, .tz textarea {
+    background: #fff; border: 1px solid #ccc5bf; border-radius: 5px; padding: 13px; width: 100%;
+    margin-top: 8px; font: inherit; font-size: 16px; font-weight: 400; min-height: 52px; color: var(--tz-ink);
+  }
+  .tz input { min-width: 0; }
+  .tz textarea { resize: vertical; line-height: 1.55; }
+  .tz-form .tz-btn { width: 100%; margin: 18px 0 10px; }
+  .tz-form .tz-fine { text-align: center; }
+  .tz output { font-size: 14px; display: block; color: #634437; background: #f5eee7; padding: 12px 15px; border-radius: 4px; }
+  .tz output:empty { display: none; }
+  .tz #tz-clear { font-size: 13px; text-decoration: underline; margin-left: auto; display: block; }
+  .tz #tz-clear[hidden] { display: none; }
+  .tz input[aria-invalid='true'] { border-color: var(--tz-red); }
+
+  .tz-sand { background: #eeeae3; }
+  .tz-map { position: relative; }
+  .tz-map > svg { display: block; width: 100%; mask-image: radial-gradient(ellipse, #000 54%, transparent 77%); }
+  .tz-map text { font: 500 15px var(--sans); fill: #493934; paint-order: stroke; stroke: #f1ede6; stroke-width: 4px; }
+  .tz-route { stroke: #a31d3da0; fill: none; stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  /* Routes start hidden only when scripts run and motion is allowed (html.motion); otherwise they are simply drawn */
+  html.motion .tz-route { stroke-dashoffset: 1; }
+  html.motion .tz-map.seen .tz-route { animation: tz-fly 1.9s ease-out forwards; }
+  @keyframes tz-fly { to { stroke-dashoffset: 0; } }
+  .tz-map figcaption { font-size: 11px; color: #766d64; text-align: center; }
+  .tz-step { display: grid; grid-template-columns: 35px auto; gap: 14px; margin-top: 23px; }
+  .tz-step span { color: var(--tz-red); font-size: 14px; padding-top: 3px; }
+  .tz-step strong { font-size: 18px; }
+  .tz-step p { font-size: 15px; color: #625950; margin-top: 4px; }
+
+  .tz-doctors { display: grid; grid-template-columns: 0.9fr 1fr 1fr; gap: 4%; align-items: start; }
+  .tz-doctors img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1.05; object-fit: cover; object-position: center 35%; border-radius: 6px; margin-bottom: 18px; }
+  .tz-doctors p { margin: 8px 0 18px; color: #645d58; }
+
+  .tz-dark { --tz-line: #ffffff30; background: #1c1a1b; color: #fff; }
+  .tz-dark .tz-label, .tz-dark em { color: #f0d3b8; }
+  .tz-dark p { color: #d3cbc6; }
+  .tz-faq { grid-template-columns: 0.74fr 1.26fr; align-items: start; }
+  .tz details { border-top: 1px solid var(--tz-line); }
+  .tz details:last-child { border-bottom: 1px solid var(--tz-line); }
+  .tz summary { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 21px 0; font-weight: 500; font-size: 17px; list-style: none; }
+  .tz summary::-webkit-details-marker { display: none; }
+  .tz summary::after { content: '+'; font-size: 22px; color: #f1cfae; }
+  .tz details[open] summary::after { content: '−'; }
+  .tz details p { padding: 0 28px 24px 0; line-height: 1.65; font-size: 16px; }
+  .tz .tz-panel[hidden] { display: none; }
+  .tz .tz-ask { margin-top: 26px; color: #f1cfae; }
+  .tz .tz-dark .tz-ask:hover { color: #fff; }
+  .tz-stages { display: grid; margin-top: 32px; max-width: 310px; }
+  .tz-stages[hidden] { display: none; }
+  .tz-stages button { display: flex; align-items: center; gap: 15px; text-align: left; color: #bdb8b5; min-height: 54px; padding: 0 16px; border-left: 2px solid #ffffff26; }
+  .tz-stages button::after { content: '→'; margin-left: auto; opacity: 0; }
+  .tz .tz-stages button:hover { color: #fff; }
+  .tz-stages button[aria-pressed='true'] { color: #ffebd6; background: linear-gradient(90deg, #ffffff10, transparent); border-color: #ec5877; }
+  .tz-stages button[aria-pressed='true']::after { opacity: 1; }
+
+  .tz-contact .tz-flex { margin-top: 25px; }
+  .tz-contact .tz-ghost { color: var(--tz-red); background: none; border-color: #a31d3d55; }
+  .tz-contact .tz-ghost:hover { background: #fff; color: var(--tz-red); }
+  .tz-contact .tz-row { align-items: start; }
+  .tz-contact article { line-height: 1.85; }
+  .tz-contact .tz-link { margin-top: 8px; }
+
+  .tz dialog { margin: auto; border: 0; border-radius: 10px; padding: 30px; background: var(--tz-paper); color: var(--tz-ink); width: min(92vw, 525px); }
+  .tz dialog::backdrop { background: #0e0a0bb0; }
+  .tz dialog label { margin-top: 22px; }
+  .tz dialog .tz-btn { margin-top: 15px; }
+  .tz dialog .tz-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .tz dialog p { margin-top: 10px; }
+  .tz-close { font-size: 26px; min-width: 44px; min-height: 44px; }
+
+  @media (max-width: 1140px) { .tz-wrap { width: 91%; } }
+  @media (max-width: 990px) {
+    .tz-plan { grid-template-columns: 1fr 1.15fr; gap: 4%; }
+    .tz-fields { grid-template-columns: 1fr; }
+    .tz-doctors { grid-template-columns: 1fr 1fr; gap: 28px; }
+    .tz-doctors > div { grid-column: 1 / -1; }
+    .tz-map { order: 2; }
+    .tz-contact .tz-row { flex-wrap: wrap; }
+    .tz-contact .tz-grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+  @media (max-width: 760px) {
+    .tz-wrap { width: 89%; }
+    .tz-hero { min-height: 650px; }
+    .tz-hero h1 { font-size: clamp(2.125rem, 9.4vw, 3.25rem); }
+    .tz-hero-copy p { font-size: 16px; }
+    .tz-hero-copy { padding: 80px 0 65px; }
+    .tz-hero-bottom { align-items: start; gap: 15px; font-size: 12px; }
+    .tz-credit { font-size: 10px; max-width: 100px; text-align: right; }
+    .tz-hero .tz-skyline { object-position: 69% center; }
+    .tz-hero::before {
+      background:
+        linear-gradient(#1613168f, #16131655 30%, #161316cc 70%, #161316f0),
+        linear-gradient(90deg, #100c0b85, transparent);
+    }
+    .tz-grid { grid-template-columns: 1fr; gap: 32px; }
+    .tz .tz-btn { padding: 14px 17px; font-size: 14px; gap: 8px; }
+    .tz-hero-copy .tz-flex { gap: 10px; }
+    .tz-info { margin-top: 22px; padding-top: 18px; }
+    .tz-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .tz-doctors h3 { font-size: 1.375rem; }
+    .tz-doctors { gap: 23px 15px; }
+    .tz-doctors p { font-size: 14px; }
+    .tz-doctors .tz-link { font-size: 14px; }
+    .tz-form { padding: 19px; }
+    .tz-map text { font-size: 19px; }
+    .tz-contact .tz-grid { gap: 32px; }
+    .tz-hero-bottom .tz-flex { gap: 6px; }
+    .tz-label { font-size: 10px; }
+    .tz-stages { display: flex; max-width: none; margin-top: 22px; }
+    .tz-stages button { flex: 1; justify-content: center; padding: 6px 0; font-size: clamp(12px, 3.55vw, 15px); border: 0; border-bottom: 2px solid #ffffff25; text-align: center; min-height: 44px; }
+    .tz-stages button::after { display: none; }
+    .tz-stages button[aria-pressed='true'] { background: none; border-bottom-color: #ec5877; }
+    .tz summary { font-size: 16px; }
+  }
+  @media (max-width: 460px) {
+    .tz-fields { grid-template-columns: 1fr; }
+    .tz-hero-copy .tz-btn { padding: 14px 12px; font-size: 13px; }
+    .tz-hero-copy .tz-icon { width: 16px; }
+    .tz-doctors { grid-template-columns: 1fr; }
+    .tz-hero-bottom .tz-flex .tz-icon { display: none; }
+  }
+</style>

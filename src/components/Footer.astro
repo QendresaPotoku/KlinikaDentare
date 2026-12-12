@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import pvSvg from '../assets/pv-footer.svg?raw';
 import { useT, paths, ph, type Lang } from '../i18n';
 import { site, links } from '../config/site';
 
@@ -13,21 +14,18 @@ const name = `${t.hero.eyebrow} ${site.shortName}`;
 
 <footer class="footer on-dark">
   <div class="container">
-    <a class="signature" href={paths.home(lang)} aria-label={name}>
-      <video
-        muted
-        playsinline
-        preload="none"
-        poster="/media/signature-poster.jpg"
-        width="880"
-        height="560"
-        aria-hidden="true"
-        tabindex="-1"
-        data-signature
-      >
-        <source src="/media/signature.mp4" type="video/mp4" />
-      </video>
-    </a>
+    <div class="top">
+      <a class="brand" href={paths.home(lang)} aria-label={name}>
+        <span class="pv" data-signature set:html={pvSvg} />
+        <span class="brand-text">
+          <span class="brand-top">{t.hero.eyebrow}</span>
+          <span class="brand-bottom" set:html={site.shortName} />
+        </span>
+      </a>
+      <button type="button" class="book" data-book>
+        {t.common.book}<span aria-hidden="true">→</span>
+      </button>
+    </div>
     <div class="cols">
       <div class="col col--pages">
         <p class="col-title">{t.footer.explore}</p>
@@ -81,23 +79,23 @@ const name = `${t.hero.eyebrow} ${site.shortName}`;
 </footer>
 
 <script>
-  // Play the signature once when the footer reaches the viewport. With reduced motion or
-  // Save-Data the poster (the finished logo) simply stays.
-  const sig = document.querySelector<HTMLVideoElement>('[data-signature]');
-  if (sig) {
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches || conn?.saveData;
-    if (!still && 'IntersectionObserver' in window) {
+  // The tooth draws itself once when it scrolls into view. Without IntersectionObserver the
+  // logo is shown drawn at once; with reduced motion the SVG has no animation at all.
+  const pv = document.querySelector<HTMLElement>('[data-signature]');
+  if (pv) {
+    if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(
         (entries) => {
           if (entries.some((e) => e.isIntersecting)) {
-            sig.play().catch(() => {});
+            pv.classList.add('is-in');
             io.disconnect();
           }
         },
-        { threshold: 0.4 },
+        { threshold: 0.6 },
       );
-      io.observe(sig);
+      io.observe(pv);
+    } else {
+      pv.classList.add('is-in');
     }
   }
 </script>
@@ -106,21 +104,69 @@ const name = `${t.hero.eyebrow} ${site.shortName}`;
   .footer {
     background: var(--ink);
     color: rgb(250 249 247 / 0.72);
-    padding: clamp(56px, 7vw, 104px) 0 calc(28px + var(--mobile-bar, 0px));
+    padding: clamp(40px, 5vw, 72px) 0 calc(28px + var(--mobile-bar, 0px));
     font-size: 0.9375rem;
   }
-  /* Animated signature: plays once when it scrolls into view, then rests on the final frame */
-  .signature {
-    display: block;
-    width: clamp(168px, 20vw, 260px);
-    margin-bottom: clamp(32px, 4vw, 56px);
-    border-radius: 14px;
-    overflow: hidden;
+  /* Top row: animated tooth + clinic name on the left, booking button on the right */
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: clamp(24px, 3vw, 40px);
+    margin-bottom: clamp(32px, 4vw, 52px);
+    border-bottom: 1px solid var(--line-light);
   }
-  .signature video {
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 1.6vw, 22px);
+    color: var(--paper);
+    min-width: 0;
+  }
+  .pv {
+    flex: none;
+    display: block;
+    width: clamp(48px, 4.6vw, 68px);
+  }
+  .pv :global(svg) {
     display: block;
     width: 100%;
     height: auto;
+  }
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    line-height: 1.15;
+    min-width: 0;
+  }
+  .brand-top {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+  .brand-bottom {
+    font-family: 'Cormorant Garamond', Garamond, 'Times New Roman', serif;
+    font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  }
+  .book {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 22px;
+    border: 1px solid rgb(250 249 247 / 0.35);
+    border-radius: 4px;
+    color: var(--paper);
+    font: inherit;
+    transition: background-color 0.4s var(--ease), border-color 0.4s var(--ease);
+  }
+  .book:hover {
+    background: rgb(250 249 247 / 0.08);
+    border-color: rgb(250 249 247 / 0.7);
   }
   /* One row: pages, address, contact, hours */
   .cols {
@@ -135,7 +181,7 @@ const name = `${t.hero.eyebrow} ${site.shortName}`;
     font-size: var(--fs-label);
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgb(250 249 247 / 0.45);
+    color: rgb(250 249 247 / 0.66);
     margin-bottom: 18px;
   }
   .col ul {
@@ -196,7 +242,7 @@ const name = `${t.hero.eyebrow} ${site.shortName}`;
     padding-top: 24px;
     border-top: 1px solid var(--line-light);
     font-size: 0.8125rem;
-    color: rgb(250 249 247 / 0.45);
+    color: rgb(250 249 247 / 0.62);
   }
   .to-top {
     display: inline-block;
@@ -222,8 +268,13 @@ const name = `${t.hero.eyebrow} ${site.shortName}`;
       row-gap: 32px;
       padding-bottom: 36px;
     }
-    .signature {
-      width: 148px;
+    .top {
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .book {
+      width: 100%;
+      justify-content: center;
     }
     .col-title {
       margin-bottom: 12px;
