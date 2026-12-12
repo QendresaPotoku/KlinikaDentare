@@ -7,6 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "deploy": "node scripts/deploy-cloudflare.ts",
     "start": "node scripts/check-env.ts && node ./dist/server/entry.mjs",
     "check": "astro check",
     "test": "vitest run",

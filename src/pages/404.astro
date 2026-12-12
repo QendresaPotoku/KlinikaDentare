@@ -1,0 +1,64 @@
+---
+// Page not found. Built as /404.html, which the host shows for any address that does not exist.
+// The visitor's language is unknown here, so the message is in all three languages.
+import Base from '../layouts/Base.astro';
+import { languages, paths, alternatesFor, useT } from '../i18n';
+import { site, links } from '../config/site';
+
+const copy = {
+  sq: { title: 'Faqja nuk u gjet', text: 'Kjo faqe nuk ekziston ose është zhvendosur.', home: 'Në faqen kryesore' },
+  en: { title: 'Page not found', text: 'This page does not exist or has moved.', home: 'To the homepage' },
+  de: { title: 'Seite nicht gefunden', text: 'Diese Seite gibt es nicht oder sie wurde verschoben.', home: 'Zur Startseite' },
+};
+const t = useT('sq');
+---
+
+<Base lang="sq" title={`${copy.sq.title} · ${site.shortName}`} description={copy.sq.text} alternates={alternatesFor(paths.home)} noindex>
+  <section class="not-found section">
+    <div class="container">
+      <p class="label">404</p>
+      <ul class="langs">
+        {languages.map((l) => (
+          <li lang={l}>
+            <h1 class="h2">{copy[l].title}</h1>
+            <p class="text">{copy[l].text}</p>
+            <a class="link" href={paths.home(l)}>{copy[l].home}</a>
+          </li>
+        ))}
+      </ul>
+      <p class="call">
+        <a class="link" href={links.tel}>{t.common.call}: {site.phone.display}</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .not-found {
+    min-height: 70vh;
+    padding-top: clamp(140px, 16vw, 220px);
+  }
+  .langs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 4vw, 64px);
+    margin-top: 28px;
+  }
+  .langs li {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    justify-items: start;
+  }
+  .text {
+    color: var(--muted);
+  }
+  .call {
+    margin-top: clamp(40px, 5vw, 72px);
+  }
+  @media (max-width: 760px) {
+    .langs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
