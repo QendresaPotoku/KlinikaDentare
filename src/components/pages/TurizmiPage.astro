@@ -1,6 +1,7 @@
 ---
 /**
- * Dental tourism page, Albanian design (/sq/turizmi-dentar/). English and German keep DiasporaPage.
+ * Dental tourism page, one design for all three languages (/sq/turizmi-dentar/,
+ * /en/dental-tourism/, /de/zahntourismus/). The copy lives in src/i18n/turizmi.ts.
  *
  * Everything is scoped to the `.tz` wrapper and `tz-` class names so nothing leaks into the shared
  * header, footer or other pages. The shared header, footer, mobile bar, canonical URL and
@@ -13,80 +14,54 @@
  * visitor can edit and then opens WhatsApp on their own.
  */
 import { Image } from 'astro:assets';
-import { paths, ph, useT, type Lang } from '../../i18n';
+import { paths, ph, useT, htmlLang, type Lang } from '../../i18n';
+import { turizmi } from '../../i18n/turizmi';
 import { links, site } from '../../config/site';
+import { treatments } from '../../data/treatments';
 import prishtina from '../../assets/photos/prishtina-original.webp';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
+const c = turizmi[lang];
 
-// [name, time estimate, note, treatment slug (Albanian), whether it is the "not sure yet" choice]
-const rows: [string, string, string, string, boolean?][] = [
-  ['Implantet dentare', 'Dy qëndrime', 'Rreth 7–10 ditë për ardhjen e parë dhe 1–2 javë për të dytën, zakonisht pas 3–6 muajsh.', 'implantet-dentare'],
-  ['Kontroll i përgjithshëm', '1–2 ditë', 'Mund të filloni me një kontroll edhe nëse nuk e dini cili trajtim ju duhet.', ''],
-  ['Pastrimi profesional', '1–2 ditë', '', 'pastrimi-dhe-mishrat'],
-  ['Mbushjet', '1–2 ditë', '', 'mbushjet-dhe-kanalet'],
-  ['Nxjerrje e thjeshtë', '1–2 ditë', '', 'nxjerrja-e-dhembeve-dhe-kirurgjia'],
-  ['Nxjerrje kirurgjikale', '7–10 ditë', 'Përfshihet edhe kontrolli pas ndërhyrjes.', 'nxjerrja-e-dhembeve-dhe-kirurgjia'],
-  ['Trajtimi i kanaleve', '1–2 javë', 'Me kurorë, zakonisht 2–3 javë.', 'mbushjet-dhe-kanalet'],
-  ['Kurorat dhe urat', '1–3 javë', '', 'kurorat-dhe-urat'],
-  ['Fasetat dentare', '1–3 javë', '', 'estetika-dhe-zbardhimi'],
-  ['Protezat dentare', '3–6 javë', 'Planifikoni edhe disa ditë për rregullimet.', 'protezat'],
-  ['Ortodoncia', 'Kontrolle të rregullta', 'Diskutoni me mjekun sa shpesh duhet të ktheheni.', 'ortodoncia'],
-  ['Nuk e di ende', 'Filloni me një kontroll', 'Mjeku ju shpjegon çfarë mund të bëhet gjatë kësaj vizite.', '', true],
-];
-const treatmentData = rows.map(([name, time, note, slug, generic]) => ({
-  name,
-  time,
-  note,
-  href: slug ? paths.treatment(lang, slug) : paths.treatments(lang),
-  linkLabel: slug ? 'Shiko trajtimin' : 'Të gjitha trajtimet',
-  generic: !!generic,
-}));
+// Treatment rows with their page in this language (the copy keys them by the Albanian slug)
+const treatmentData = c.treatments.map((r) => {
+  const own = r.slug ? treatments.find((x) => x.copy.sq.slug === r.slug)?.copy[lang].slug : undefined;
+  return {
+    name: r.name,
+    time: r.time,
+    note: r.note,
+    href: own ? paths.treatment(lang, own) : paths.treatments(lang),
+    linkLabel: own ? c.plan.viewTreatment : c.plan.allTreatments,
+    generic: !!r.generic,
+  };
+});
 const first = treatmentData[0];
-const ESTIMATE_NOTE = 'Afatet janë orientuese. Plani përfundimtar përcaktohet pas kontrollit në klinikë.';
-
-// The nine questions, exactly as supplied
-const groups: [string, string][][] = [
-  [
-    ['Vij në korrik. A mund ta caktoj terminin që tani?', 'Po. Për verën dhe festat e fundvitit, është mirë të flasim disa javë përpara. Mund ta caktojmë terminin me WhatsApp ose me telefon.'],
-    ['A punoni edhe të shtunave?', 'Po, të shtunave nga ora 11:00 deri në 14:00. Për të shtunën ju sugjerojmë ta caktoni terminin paraprakisht.'],
-    ['A mund të vijmë dy veta në të njëjtën ditë?', 'Mund të shohim a ka dy termine njëri pas tjetrit. Na tregoni çfarë i duhet secilit, që të llogarisim sa kohë duhet për të dy.'],
-  ],
-  [
-    ['Kam vetëm një javë në Kosovë. A më del koha për kurora?', 'Për kurora zakonisht duhen 1–3 javë. Një javë mund të jetë e shkurtër, ndaj është mirë që kontrolli të bëhet në fillim të qëndrimit. Pas kontrollit e dimë nëse mund të përfundojnë para kthimit.'],
-    ['Për implante, a duhet të vij dy herë?', 'Zakonisht po. Mes dy vizitave kalojnë 3–6 muaj. Pas kontrollit, mjeku ju tregon sa ditë duhet të qëndroni secilën herë.'],
-    ['A mund të vij vetëm për kontroll e të vendos më vonë?', 'Po. Mund të bëni vetëm kontrollin, të njiheni me mundësitë e trajtimit dhe të vendosni kur ju përshtatet të filloni.'],
-  ],
-  [
-    ['A duhet të kthehem në Prishtinë për çdo kontroll?', 'Varet nga trajtimi. Para se të largoheni, mjeku ju tregon cilat kontrolle mund t’i bëni aty ku jetoni dhe për cilat duhet të vini në klinikë.'],
-    ['Po nëse kam një shqetësim pasi të kthehem?', 'Mund të na telefononi ose të na shkruani në WhatsApp. Nëse keni nevojë për ndihmë të menjëhershme, drejtojuni një dentisti aty ku jeni.'],
-    ['Vij prapë për Vit të Ri. A mund ta vazhdoj atëherë trajtimin?', 'Kjo varet nga faza e trajtimit. Mjeku mund t’ju tregojë nëse vizita tjetër mund të presë deri në fund të vitit apo duhet bërë më herët.'],
-  ],
-];
-const topics = ['Terminet', 'Trajtimet', 'Pas kthimit'];
-// What the "other questions" button pre-fills for each topic
-const askDrafts = [
-  'Përshëndetje! Desha të pyes për një termin. ',
-  'Përshëndetje! Desha të pyes për një trajtim. ',
-  'Përshëndetje! Kam një pyetje pas trajtimit që bëra te ju. ',
-];
 
 // Map: five cities in Switzerland, Germany and Austria, all routed to the tooth marker in Prishtina
 const TARGET = { x: 463, y: 325 };
-const cities: [string, number, number, number, number][] = [
-  ['Gjenevë', 58, 187, 0, 24],
-  ['Zyrih', 123, 142, -42, 24],
-  ['Shtutgart', 140, 87, -40, -12],
-  ['Mynih', 204, 112, -10, -14],
-  ['Vjenë', 334, 109, 8, -10],
+const cityPos: [number, number, number, number][] = [
+  [58, 187, 0, 24],
+  [123, 142, -42, 24],
+  [140, 87, -40, -12],
+  [204, 112, -10, -14],
+  [334, 109, 8, -10],
 ];
+const cities = cityPos.map(([x, y, dx, dy], i) => ({ name: c.steps.cities[i], x, y, dx, dy }));
 
 // Times come from the shared clinic data (src/config/site.ts), so they can never disagree with the footer
-const hoursRows = site.hours.map((h) => ({ time: h.time === 'closed' ? t.common.closed : h.time }));
+const hours = site.hours.map((h) => (h.time === 'closed' ? t.common.closed : h.time));
+const doctorRoles = c.doctors.roles ?? [t.doctors.people[0].role, t.doctors.people[1].role];
 
-const config = { treatments: treatmentData, note: ESTIMATE_NOTE, askDrafts, wa: `https://wa.me/${site.phone.number}` };
+const config = {
+  treatments: treatmentData,
+  note: c.plan.estimateNote,
+  askDrafts: c.faq.askDrafts,
+  dates: c.dates,
+  draft: c.draft,
+  wa: `https://wa.me/${site.phone.number}`,
+};
 ---
 
 <div class="tz" data-tz>
@@ -110,56 +85,57 @@ const config = { treatments: treatmentData, note: ESTIMATE_NOTE, askDrafts, wa: 
       fetchpriority="high"
     />
     <div class="tz-wrap tz-hero-copy">
-      <div class="tz-label">Turizmi dentar · Prishtinë</div>
-      <h1 id="tz-title">Kujdes dentar gjatë<br /><em>qëndrimit në Kosovë.</em></h1>
-      <p>Edhe nëse vini vetëm për pak ditë, mund të flasim paraprakisht për trajtimin dhe sa vizita mund t’ju duhen.</p>
+      <div class="tz-label">{c.hero.label}</div>
+      <h1 id="tz-title">{c.hero.title[0]}<br /><em>{c.hero.title[1]}</em></h1>
+      <p>{c.hero.intro}</p>
       <div class="tz-flex">
-        <a class="tz-btn" href="#plan"><svg class="tz-icon" aria-hidden="true"><use href="#tz-cal"></use></svg> Planifiko vizitën</a>
-        <button type="button" class="tz-btn tz-ghost" data-message><svg class="tz-icon" aria-hidden="true"><use href="#tz-wa"></use></svg> WhatsApp</button>
+        <a class="tz-btn" href="#plan"><svg class="tz-icon" aria-hidden="true"><use href="#tz-cal"></use></svg> {c.hero.plan}</a>
+        <button type="button" class="tz-btn tz-ghost" data-message><svg class="tz-icon" aria-hidden="true"><use href="#tz-wa"></use></svg> {c.hero.whatsapp}</button>
       </div>
     </div>
     <div class="tz-wrap tz-row tz-hero-bottom">
       <div class="tz-flex"><svg class="tz-icon" aria-hidden="true"><use href="#tz-globe"></use></svg> Shqip　·　Deutsch　·　English</div>
-      <div class="tz-flex"><span class="tz-credit">Prishtinë　/　Foto nga {site.cityPhotoCredit}</span></div>
+      <div class="tz-flex"><span class="tz-credit">{c.hero.creditPlace}　/　{c.hero.credit.replace('{name}', site.cityPhotoCredit)}</span></div>
     </div>
   </header>
 
   <div class="tz-body">
     <section class="tz-block tz-wrap tz-grid tz-plan" id="plan" aria-labelledby="tz-plan-title">
       <div>
-        <div class="tz-label">Planifikimi i vizitës</div>
-        <h2 id="tz-plan-title">Sa kohë duhet<br /><em>të qëndroj?</em></h2>
-        <p class="tz-text">Zgjidhni trajtimin për të parë sa kohë mund t’ju duhet. Datat mund t’i lini bosh nëse ende nuk i keni vendosur.</p>
+        <div class="tz-label">{c.plan.label}</div>
+        <h2 id="tz-plan-title">{c.plan.title[0]}<br /><em>{c.plan.title[1]}</em></h2>
+        <p class="tz-text">{c.plan.text}</p>
         <div class="tz-info" aria-live="polite">
           <h3 id="tz-estimate">{first.time}</h3>
-          <p id="tz-duration">{`${first.note} ${ESTIMATE_NOTE}`.trim()}</p>
+          <p id="tz-duration">{`${first.note} ${c.plan.estimateNote}`.trim()}</p>
           <a class="tz-link" id="tz-detail" href={first.href}><span id="tz-detail-label">{first.linkLabel}</span> <svg class="tz-icon" aria-hidden="true"><use href="#tz-arrow"></use></svg></a>
         </div>
       </div>
       <form class="tz-form" id="tz-planner" novalidate>
-        <label>Trajtimi që ju intereson
+        <label>
+          <span>{c.plan.treatmentLabel}</span>
           <select id="tz-treatment">
             {treatmentData.map((r, i) => <option value={i}>{r.name}</option>)}
           </select>
         </label>
         <div class="tz-fields">
-          <label>Data e ardhjes<input type="date" lang="sq" id="tz-arrival" /></label>
-          <label>Data e kthimit<input type="date" lang="sq" id="tz-departure" /></label>
+          <label><span>{c.plan.arrival}</span><input type="date" lang={htmlLang[lang]} id="tz-arrival" /></label>
+          <label><span>{c.plan.departure}</span><input type="date" lang={htmlLang[lang]} id="tz-departure" /></label>
         </div>
         <output id="tz-stay" aria-live="polite"></output>
-        <button id="tz-clear" type="reset" hidden>Fshi datat</button>
-        <button class="tz-btn" type="submit"><svg class="tz-icon" aria-hidden="true"><use href="#tz-wa"></use></svg> Përgatit mesazhin për WhatsApp</button>
-        <p class="tz-fine">Mund ta ndryshoni mesazhin para se ta dërgoni.<br />Terminin e konfirmon klinika.</p>
+        <button id="tz-clear" type="reset" hidden>{c.plan.clear}</button>
+        <button class="tz-btn" type="submit"><svg class="tz-icon" aria-hidden="true"><use href="#tz-wa"></use></svg> {c.plan.submit}</button>
+        <p class="tz-fine">{c.plan.fine[0]}<br />{c.plan.fine[1]}</p>
       </form>
     </section>
 
     <section class="tz-block tz-sand" id="hapat" aria-labelledby="tz-steps-title">
       <div class="tz-wrap tz-grid">
         <figure class="tz-map" data-map>
-          <svg viewBox="0 0 600 430" role="img" aria-label="Lidhje ilustruese nga Zvicra, Gjermania dhe Austria drejt Prishtinës">
+          <svg viewBox="0 0 600 430" role="img" aria-label={c.steps.mapLabel}>
             <image href="/media/turizmi/eu.svg" width="600" height="430"></image>
             <g>
-              {cities.map(([name, x, y, dx, dy], i) => (
+              {cities.map(({ name, x, y, dx, dy }, i) => (
                 <>
                   <path
                     pathLength="1"
@@ -174,57 +150,56 @@ const config = { treatments: treatmentData, note: ESTIMATE_NOTE, askDrafts, wa: 
             </g>
             <image href="/media/turizmi/tooth-burgundy.svg" x="440" y="277" width="45" height="45"></image>
             <circle cx="463" cy="325" r="4" fill="#a31d3d"></circle>
-            <text x="424" y="352" style="font-weight:600;fill:#961d3c">Prishtinë</text>
+            <text x="424" y="352" style="font-weight:600;fill:#961d3c">{c.steps.target}</text>
           </svg>
-          <figcaption>Hartë ilustruese · Natural Earth</figcaption>
+          <figcaption>{c.steps.caption}</figcaption>
         </figure>
         <div>
-          <div class="tz-label">Hap pas hapi</div>
-          <h2 id="tz-steps-title">Nga mesazhi i parë<br /><em>deri te kontrolli.</em></h2>
-          <div class="tz-step"><span>01</span><div><strong>Para udhëtimit</strong><p>Mjafton të na tregoni çfarë ju shqetëson ose cili trajtim ju intereson.</p></div></div>
-          <div class="tz-step"><span>02</span><div><strong>Caktimi i terminit</strong><p>Shqyrtojmë oraret e lira dhe konfirmojmë së bashku vizitën e parë në Prishtinë.</p></div></div>
-          <div class="tz-step"><span>03</span><div><strong>Në klinikë</strong><p>Pas kontrollit, mjeku ju shpjegon mundësitë dhe ju jep me shkrim planin dhe numrin e vizitave.</p></div></div>
-          <div class="tz-step"><span>04</span><div><strong>Pas kthimit në shtëpi</strong><p>Merrni udhëzimet për kujdesin pas trajtimit dhe diskutoni me mjekun kur duhet të ktheheni për kontroll.</p></div></div>
+          <div class="tz-label">{c.steps.label}</div>
+          <h2 id="tz-steps-title">{c.steps.title[0]}<br /><em>{c.steps.title[1]}</em></h2>
+          {c.steps.items.map((s, i) => (
+            <div class="tz-step"><span>{String(i + 1).padStart(2, '0')}</span><div><strong>{s.title}</strong><p>{s.text}</p></div></div>
+          ))}
         </div>
       </div>
     </section>
 
     <section class="tz-block tz-wrap tz-doctors" id="mjeket" aria-labelledby="tz-doctors-title">
       <div>
-        <div class="tz-label">Mjekët tanë</div>
-        <h2 id="tz-doctors-title">Kush do t’ju<br /><em>trajtojë?</em></h2>
-        <p>Të dy mjekët përfunduan specializimet në Zagreb në vitin 2015.</p>
-        <a class="tz-link" href={paths.gallery(lang)}>Shihni rastet para dhe pas <svg class="tz-icon" aria-hidden="true"><use href="#tz-arrow"></use></svg></a>
+        <div class="tz-label">{c.doctors.label}</div>
+        <h2 id="tz-doctors-title">{c.doctors.title[0]}<br /><em>{c.doctors.title[1]}</em></h2>
+        <p>{c.doctors.text}</p>
+        <a class="tz-link" href={paths.gallery(lang)}>{c.doctors.gallery} <svg class="tz-icon" aria-hidden="true"><use href="#tz-arrow"></use></svg></a>
       </div>
       <article>
-        <img loading="lazy" src="/media/turizmi/petrit.webp" width="880" height="1064" alt="Dr. Petrit Hoxha" />
-        <h3>Dr. Petrit Hoxha</h3>
-        <p>Specialist i kirurgjisë orale</p>
-        <a href={`${paths.team(lang)}#dr-petriti`} class="tz-link">Shiko profilin <svg class="tz-icon" aria-hidden="true"><use href="#tz-arrow"></use></svg></a>
+        <img loading="lazy" src="/media/turizmi/petrit.webp" width="880" height="1064" alt={c.doctors.people[0]} />
+        <h3>{c.doctors.people[0]}</h3>
+        <p>{doctorRoles[0]}</p>
+        <a href={`${paths.team(lang)}#dr-petriti`} class="tz-link">{c.doctors.profile} <svg class="tz-icon" aria-hidden="true"><use href="#tz-arrow"></use></svg></a>
       </article>
       <article>
-        <img loading="lazy" src="/media/turizmi/vlera.webp" width="880" height="1060" alt="Dr. Vlera Hoxha" />
-        <h3>Dr. Vlera Hoxha</h3>
-        <p>Magjistër dhe specialiste e protetikës stomatologjike</p>
-        <a href={`${paths.team(lang)}#dr-vlera`} class="tz-link">Shiko profilin <svg class="tz-icon" aria-hidden="true"><use href="#tz-arrow"></use></svg></a>
+        <img loading="lazy" src="/media/turizmi/vlera.webp" width="880" height="1060" alt={c.doctors.people[1]} />
+        <h3>{c.doctors.people[1]}</h3>
+        <p>{doctorRoles[1]}</p>
+        <a href={`${paths.team(lang)}#dr-vlera`} class="tz-link">{c.doctors.profile} <svg class="tz-icon" aria-hidden="true"><use href="#tz-arrow"></use></svg></a>
       </article>
     </section>
 
     <section class="tz-dark tz-block" id="pyetjet" aria-labelledby="tz-faq-title">
       <div class="tz-wrap tz-grid tz-faq">
         <div>
-          <div class="tz-label">Vizita në klinikë</div>
-          <h2 id="tz-faq-title">Pyetje të <em>shpeshta</em></h2>
-          <div class="tz-stages" role="group" aria-label="Zgjidhni temën" hidden data-stages>
-            {topics.map((name, i) => (
+          <div class="tz-label">{c.faq.label}</div>
+          <h2 id="tz-faq-title">{c.faq.title[0]}<em>{c.faq.title[1]}</em></h2>
+          <div class="tz-stages" role="group" aria-label={c.faq.topicLabel} hidden data-stages>
+            {c.faq.topics.map((name, i) => (
               <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`tz-faq-${i}`}>{name}</button>
             ))}
           </div>
         </div>
         <div>
           <div id="tz-questions">
-            {groups.map((items, i) => (
-              <div class="tz-panel" id={`tz-faq-${i}`} role="group" aria-label={topics[i]}>
+            {c.faq.groups.map((items, i) => (
+              <div class="tz-panel" id={`tz-faq-${i}`} role="group" aria-label={c.faq.topics[i]}>
                 {items.map(([q, a], j) => (
                   <details name="tz-faq" open={j === 0 && i === 0}>
                     <summary>{q}</summary>
@@ -234,7 +209,7 @@ const config = { treatments: treatmentData, note: ESTIMATE_NOTE, askDrafts, wa: 
               </div>
             ))}
           </div>
-          <button type="button" class="tz-link tz-ask" data-ask>Keni pyetje të tjera? Na shkruani <svg class="tz-icon" aria-hidden="true"><use href="#tz-wa"></use></svg></button>
+          <button type="button" class="tz-link tz-ask" data-ask>{c.faq.ask} <svg class="tz-icon" aria-hidden="true"><use href="#tz-wa"></use></svg></button>
         </div>
       </div>
     </section>
@@ -242,8 +217,8 @@ const config = { treatments: treatmentData, note: ESTIMATE_NOTE, askDrafts, wa: 
     <section class="tz-sand tz-block tz-contact" id="kontakt" aria-labelledby="tz-contact-title">
       <div class="tz-wrap tz-grid">
         <div>
-          <div class="tz-label">Kontakti</div>
-          <h2 id="tz-contact-title">Klinika jonë<br /><em>në Prishtinë</em></h2>
+          <div class="tz-label">{c.contact.label}</div>
+          <h2 id="tz-contact-title">{c.contact.title[0]}<br /><em>{c.contact.title[1]}</em></h2>
           <div class="tz-flex">
             <button type="button" class="tz-btn" data-message><svg class="tz-icon" aria-hidden="true"><use href="#tz-wa"></use></svg> WhatsApp</button>
             <a class="tz-btn tz-ghost" href={links.viber}>Viber</a>
@@ -252,21 +227,21 @@ const config = { treatments: treatmentData, note: ESTIMATE_NOTE, askDrafts, wa: 
         </div>
         <div class="tz-row">
           <article>
-            <strong>Adresa</strong>
+            <strong>{c.contact.address}</strong>
             <p>
-              Rruga Muharrem Fejza<br />
-              Royal City, Lamela B, nr. 3<br />
+              {c.contact.street[0]}<br />
+              {c.contact.street[1]}<br />
               {site.address.line2[lang]}
             </p>
-            <a class="tz-link" href={links.maps}>Merr udhëzimet <svg class="tz-icon" aria-hidden="true"><use href="#tz-arrow"></use></svg></a>
+            <a class="tz-link" href={links.maps}>{c.contact.directions} <svg class="tz-icon" aria-hidden="true"><use href="#tz-arrow"></use></svg></a>
           </article>
           <article>
-            <strong>Orari i punës</strong>
+            <strong>{c.contact.hours}</strong>
             <p>
-              Hënë – Premte<br />
-              {hoursRows[0].time}<br />
-              E shtunë · {hoursRows[1].time}<br />
-              E diel · {hoursRows[2].time}
+              {c.contact.days[0]}<br />
+              {hours[0]}<br />
+              {c.contact.days[1]} · {hours[1]}<br />
+              {c.contact.days[2]} · {hours[2]}
             </p>
           </article>
         </div>
@@ -276,14 +251,15 @@ const config = { treatments: treatmentData, note: ESTIMATE_NOTE, askDrafts, wa: 
 
   <dialog class="tz-dialog" id="tz-draft" aria-labelledby="tz-draft-title" data-lenis-prevent>
     <div class="tz-row">
-      <h3 id="tz-draft-title">Mesazhi juaj</h3>
-      <button type="button" aria-label="Mbyll" class="tz-close" data-close>×</button>
+      <h3 id="tz-draft-title">{c.dialog.title}</h3>
+      <button type="button" aria-label={c.dialog.close} class="tz-close" data-close>×</button>
     </div>
-    <label>Kontrolloni mesazhin para se të vazhdoni
+    <label>
+      <span>{c.dialog.label}</span>
       <textarea id="tz-body" rows="6" data-lenis-prevent></textarea>
     </label>
-    <p class="tz-fine">Kur hapni WhatsApp, teksti i kalon aplikacionit. Dërgimin e bëni vetë atje.</p>
-    <button type="button" class="tz-btn" id="tz-send"><svg class="tz-icon" aria-hidden="true"><use href="#tz-wa"></use></svg> Hap WhatsApp</button>
+    <p class="tz-fine">{c.dialog.fine}</p>
+    <button type="button" class="tz-btn" id="tz-send"><svg class="tz-icon" aria-hidden="true"><use href="#tz-wa"></use></svg> {c.dialog.send}</button>
   </dialog>
 
   <script type="application/json" id="tz-config" set:html={JSON.stringify(config)} />
@@ -299,7 +275,12 @@ const config = { treatments: treatmentData, note: ESTIMATE_NOTE, askDrafts, wa: 
       note: string;
       askDrafts: string[];
       wa: string;
+      dates: { past: string; returnBefore: string; stayOne: string; stayMany: string; both: string; months: string[]; format: string };
+      draft: { general: string; base: string; whenRange: string; whenSame: string; service: string; during: string };
     };
+    /** Fills {name} style placeholders in a copy string. */
+    const fill = (tpl: string, vars: Record<string, string | number>) =>
+      tpl.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''));
 
     /* ---- treatment estimate ---- */
     const sel = $<HTMLSelectElement>('#tz-treatment');
@@ -328,8 +309,8 @@ const config = { treatments: treatmentData, note: ESTIMATE_NOTE, askDrafts, wa: 
       return `${p.year}-${p.month}-${p.day}`;
     })();
     const day = (s: string) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 86400000;
-    const months = 'janar shkurt mars prill maj qershor korrik gusht shtator tetor nëntor dhjetor'.split(' ');
-    const fmt = (s: string) => `${+s.slice(8, 10)} ${months[+s.slice(5, 7) - 1]} ${s.slice(0, 4)}`;
+    const fmt = (s: string) =>
+      fill(cfg.dates.format, { d: +s.slice(8, 10), m: cfg.dates.months[+s.slice(5, 7) - 1], y: s.slice(0, 4) });
     arrival.min = today;
 
     /** Updates the note under the dates; returns whether the dates are fine to use. */
@@ -341,18 +322,18 @@ const config = { treatments: treatmentData, note: ESTIMATE_NOTE, askDrafts, wa: 
       let msg = '';
       let ok = true;
       if ((a && a < today) || (b && b < today)) {
-        msg = 'Zgjidhni data nga sot e tutje.';
+        msg = cfg.dates.past;
         ok = false;
       } else if (a && b) {
         const n = day(b) - day(a) + 1;
         if (n < 1) {
-          msg = 'Data e kthimit duhet të jetë në ditën e ardhjes ose më vonë.';
+          msg = cfg.dates.returnBefore;
           ok = false;
         } else {
-          msg = `Qëndrimi juaj · ${n} ditë, përfshirë ardhjen dhe kthimin.`;
+          msg = fill(n === 1 ? cfg.dates.stayOne : cfg.dates.stayMany, { n });
         }
       } else if (a || b) {
-        msg = 'Plotësoni të dyja datat ose fshijini për të vazhduar.';
+        msg = cfg.dates.both;
         ok = false;
       }
       stay.textContent = msg;
@@ -402,20 +383,17 @@ const config = { treatments: treatmentData, note: ESTIMATE_NOTE, askDrafts, wa: 
       const a = arrival.value;
       const b = departure.value;
       const r = cfg.treatments[Number(sel.value)];
-      const when = a
-        ? a === b
-          ? `Më ${fmt(a)} do të jem në Kosovë. `
-          : `Do të jem në Kosovë nga ${fmt(a)} deri më ${fmt(b)}. `
-        : '';
+      const d = cfg.draft;
+      const when = a ? (a === b ? fill(d.whenSame, { a: fmt(a) }) : fill(d.whenRange, { a: fmt(a), b: fmt(b) })) : '';
       preview(
-        `Përshëndetje! ${when}Dëshiroj të caktoj një konsultë.` +
-          (r.generic ? '' : ` Më intereson ky shërbim: ${r.name}.`) +
-          ` A keni ndonjë termin të lirë${when ? ' gjatë qëndrimit tim' : ''}?`,
+        fill(d.base, {
+          when,
+          service: r.generic ? '' : fill(d.service, { name: r.name }),
+          during: when ? d.during : '',
+        }),
       );
     });
-    $$('[data-message]').forEach((el) =>
-      el.addEventListener('click', () => preview('Përshëndetje! Kam një pyetje për një vizitë në klinikën tuaj.')),
-    );
+    $$('[data-message]').forEach((el) => el.addEventListener('click', () => preview(cfg.draft.general)));
 
     /* ---- FAQ topics: all three are in the page; with JavaScript the tabs show one at a time ---- */
     const tabs = $<HTMLElement>('[data-stages]');
@@ -539,21 +517,38 @@ const config = { treatments: treatmentData, note: ESTIMATE_NOTE, askDrafts, wa: 
     font-weight: 500; font-size: 15px; border-bottom: 1px solid; padding-bottom: 3px; text-align: left;
   }
   .tz .tz-link:hover { color: #4e1322; }
-  .tz-form { padding: clamp(22px, 2.5vw, 40px); border: 1px solid var(--tz-line); background: #fffefa; border-radius: 10px; box-shadow: 0 10px 36px #37251c06; }
-  .tz label { display: block; font-size: 14px; font-weight: 600; }
-  .tz-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-block: 20px; }
+
+  /* Planner form: one vertical rhythm (20px) between every block, 8px between a label and its field */
+  .tz-form {
+    display: grid; gap: 20px;
+    padding: clamp(22px, 2.5vw, 40px); border: 1px solid var(--tz-line); background: #fffefa;
+    border-radius: 10px; box-shadow: 0 10px 36px #37251c06;
+  }
+  .tz label { display: grid; gap: 8px; font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .tz-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .tz-fields > * { min-width: 0; }
   .tz select, .tz input, .tz textarea {
-    background: #fff; border: 1px solid #ccc5bf; border-radius: 5px; padding: 13px; width: 100%;
-    margin-top: 8px; font: inherit; font-size: 16px; font-weight: 400; min-height: 52px; color: var(--tz-ink);
+    display: block; width: 100%; min-width: 0; margin: 0;
+    background: #fff; border: 1px solid #ccc5bf; border-radius: 5px; padding: 0 14px;
+    font: inherit; font-size: 16px; font-weight: 400; line-height: 1.3; color: var(--tz-ink);
+    height: 52px; -webkit-appearance: none; appearance: none;
   }
-  .tz input { min-width: 0; }
-  .tz textarea { resize: vertical; line-height: 1.55; }
-  .tz-form .tz-btn { width: 100%; margin: 18px 0 10px; }
-  .tz-form .tz-fine { text-align: center; }
-  .tz output { font-size: 14px; display: block; color: #634437; background: #f5eee7; padding: 12px 15px; border-radius: 4px; }
+  .tz textarea { height: auto; padding: 13px 14px; resize: vertical; line-height: 1.55; }
+  /* Own arrow, set in from the edge, instead of the browser's cramped one */
+  .tz select {
+    padding-right: 44px; text-overflow: ellipsis;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none' stroke='%23242120' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 16px center;
+  }
+  /* Date fields: same height and left-aligned text in every browser (iOS centres and shrinks them) */
+  .tz input[type='date'] { text-align: left; }
+  .tz input[type='date']::-webkit-date-and-time-value { text-align: left; min-height: 1.3em; margin: 0; }
+  .tz input[type='date']::-webkit-calendar-picker-indicator { margin: 0; padding: 4px; cursor: pointer; }
+  .tz-form .tz-btn { width: 100%; margin: 0; }
+  .tz-form .tz-fine { margin: -6px 0 0; text-align: center; line-height: 1.5; }
+  .tz output { font-size: 14px; display: block; color: #634437; background: #f5eee7; padding: 12px 15px; border-radius: 4px; line-height: 1.45; }
   .tz output:empty { display: none; }
-  .tz #tz-clear { font-size: 13px; text-decoration: underline; margin-left: auto; display: block; }
+  .tz #tz-clear { font-size: 13px; text-decoration: underline; justify-self: end; margin: -8px 0 -4px; padding: 4px 0; }
   .tz #tz-clear[hidden] { display: none; }
   .tz input[aria-invalid='true'] { border-color: var(--tz-red); }
 
@@ -641,12 +636,12 @@ const config = { treatments: treatmentData, note: ESTIMATE_NOTE, askDrafts, wa: 
     .tz .tz-btn { padding: 14px 17px; font-size: 14px; gap: 8px; }
     .tz-hero-copy .tz-flex { gap: 10px; }
     .tz-info { margin-top: 22px; padding-top: 18px; }
-    .tz-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .tz-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .tz-doctors h3 { font-size: 1.375rem; }
     .tz-doctors { gap: 23px 15px; }
     .tz-doctors p { font-size: 14px; }
     .tz-doctors .tz-link { font-size: 14px; }
-    .tz-form { padding: 19px; }
+    .tz-form { padding: 19px; gap: 18px; }
     .tz-map text { font-size: 19px; }
     .tz-contact .tz-grid { gap: 32px; }
     .tz-hero-bottom .tz-flex { gap: 6px; }

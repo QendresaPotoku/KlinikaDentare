@@ -8,7 +8,6 @@
 import Base from '../../layouts/Base.astro';
 import TreatmentIndex from '../../components/pages/TreatmentIndex.astro';
 import TreatmentDetail from '../../components/pages/TreatmentDetail.astro';
-import DiasporaPage from '../../components/pages/DiasporaPage.astro';
 import TurizmiPage from '../../components/pages/TurizmiPage.astro';
 import GalleryPage from '../../components/pages/GalleryPage.astro';
 import TeamPage from '../../components/pages/TeamPage.astro';
@@ -94,7 +93,7 @@ switch (props.kind) {
 <Base lang={lang} title={title} description={description} alternates={alternates} headerVariant={headerVariant}>
   {props.kind === 'treatments' && <TreatmentIndex lang={lang} />}
   {props.kind === 'treatment' && <TreatmentDetail lang={lang} treatment={props.treatment} sub={props.sub} />}
-  {props.kind === 'diaspora' && (lang === 'sq' ? <TurizmiPage lang={lang} /> : <DiasporaPage lang={lang} />)}
+  {props.kind === 'diaspora' && <TurizmiPage lang={lang} />}
   {props.kind === 'gallery' && <GalleryPage lang={lang} />}
   {props.kind === 'team' && <TeamPage lang={lang} />}
 </Base>
