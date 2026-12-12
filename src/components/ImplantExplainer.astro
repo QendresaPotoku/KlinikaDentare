@@ -1,7 +1,8 @@
 ---
 // "How a dental implant works": a looping 3D animation beside the four stages explained.
-// The GIF and its still first frame live in public/media/ (implant.gif, implant-poster.jpg).
-// With reduced motion the still frame is shown instead.
+// A silent 8 s H.264 clip (public/media/implant.mp4, 0.5 MB) with its first frame as the poster
+// (implant-poster.jpg). It plays only while on screen, has a pause button, and with reduced motion
+// it stays on the still frame. A simplified illustration, not a clinical simulation.
 import { useT, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
@@ -12,18 +13,22 @@ const x = useT(lang).implantExplainer;
 <section class="explainer section container" aria-labelledby="implant-explainer-title" data-implant>
   <div class="grid">
     <figure class="stage" data-reveal="fade">
-      <img
-        src="/media/implant-poster.jpg"
-        width="384"
-        height="216"
-        alt={x.figureLabel}
-        loading="lazy"
-        decoding="async"
-        data-implant-anim
-        data-anim="/media/implant.gif"
-        data-still="/media/implant-poster.jpg"
-      />
-
+      <video
+        src="/media/implant.mp4"
+        poster="/media/implant-poster.jpg"
+        width="1152"
+        height="720"
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-label={x.figureLabel}
+        data-implant-video
+      ></video>
+      <button type="button" class="toggle" data-implant-toggle aria-pressed="false" data-pause-label={x.pause} data-play-label={x.play} aria-label={x.pause}>
+        <span class="toggle-icon" aria-hidden="true"></span>
+      </button>
+      <figcaption class="caption">{x.caption}</figcaption>
     </figure>
 
     <div class="copy">
@@ -47,23 +52,47 @@ const x = useT(lang).implantExplainer;
 </section>
 
 <script>
-  // Animate only while visible; with reduced motion the still first frame stays.
+  // Plays only while visible. The visitor can pause it; with reduced motion (or Save-Data, or if the
+  // browser refuses autoplay) the still first frame stays and the button starts it on request.
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
 
   document.querySelectorAll<HTMLElement>('[data-implant]').forEach((root) => {
-    const anim = root.querySelector<HTMLImageElement>('[data-implant-anim]');
-    if (!anim || reduced) return;
+    const video = root.querySelector<HTMLVideoElement>('[data-implant-video]');
+    const btn = root.querySelector<HTMLButtonElement>('[data-implant-toggle]');
+    if (!video || !btn) return;
 
-    const show = (playing: boolean) => {
-      const src = (playing ? anim.dataset.anim : anim.dataset.still) ?? '';
-      if (!anim.src.endsWith(src)) anim.src = src;
+    let visible = false;
+    let userPaused = reduced || saveData;
+    const sync = () => {
+      const paused = video.paused;
+      btn.setAttribute('aria-pressed', String(paused));
+      btn.setAttribute('aria-label', (paused ? btn.dataset.playLabel : btn.dataset.pauseLabel) ?? '');
+      btn.classList.toggle('is-paused', paused);
     };
+    const play = () => video.play().then(sync, sync); // autoplay refused: stays on the poster
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
 
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => show(entry.isIntersecting), { threshold: 0.25 }).observe(anim);
-    } else {
-      show(true);
-    }
+    btn.addEventListener('click', () => {
+      if (video.paused) {
+        userPaused = false;
+        void play();
+      } else {
+        userPaused = true;
+        video.pause();
+      }
+    });
+
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible && !userPaused) void play();
+        else if (!visible) video.pause();
+      },
+      { threshold: 0.25 },
+    ).observe(video);
+    sync();
   });
 </script>
 
@@ -78,15 +107,54 @@ const x = useT(lang).implantExplainer;
     position: sticky;
     top: calc(var(--header-h) + 24px);
   }
-  /* The clip has a white background; multiply blends it into the page colour. The stage
-     carries that colour itself, because the reveal animation isolates it from the page. */
+  /* The clip is shot on a near-black background: it sits in a dark card, in line with the site's dark hero */
   .stage {
-    background: var(--paper);
+    background: #0e0c0c;
   }
-  .stage img {
+  .stage video {
+    display: block;
     width: 100%;
     height: auto;
-    mix-blend-mode: multiply;
+    aspect-ratio: 1152 / 720;
+  }
+  .caption {
+    position: absolute;
+    left: 16px;
+    bottom: 12px;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: rgb(250 249 247 / 0.6);
+  }
+  /* Pause / play, 44px tap area */
+  .toggle {
+    position: absolute;
+    right: 8px;
+    bottom: 4px;
+    width: 44px;
+    height: 44px;
+    color: rgb(250 249 247 / 0.85);
+  }
+  .toggle:hover,
+  .toggle:focus-visible {
+    color: #fff;
+  }
+  .toggle-icon {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 12px;
+    height: 14px;
+    transform: translate(-50%, -50%);
+    border-left: 3px solid currentColor;
+    border-right: 3px solid currentColor;
+  }
+  .toggle.is-paused .toggle-icon {
+    width: 0;
+    height: 0;
+    border-left: 12px solid currentColor;
+    border-right: 0;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
   }
   .copy {
     grid-column: 8 / span 5;

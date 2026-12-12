@@ -97,6 +97,7 @@ function openMenu() {
   header?.classList.add('menu-open');
   header?.classList.remove('is-hidden');
   toggle.setAttribute('aria-expanded', 'true');
+  toggle.setAttribute('aria-label', toggle.dataset.closeAria ?? '');
   if (toggleLabel) toggleLabel.textContent = toggleLabel.dataset.closeLabel ?? '';
   lenis?.stop();
   document.documentElement.style.overflow = 'hidden';
@@ -115,6 +116,7 @@ function closeMenu() {
   menu.classList.remove('is-open');
   header?.classList.remove('menu-open');
   toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-label', toggle.dataset.openAria ?? '');
   if (toggleLabel) toggleLabel.textContent = toggleLabel.dataset.openLabel ?? '';
   lenis?.start();
   document.documentElement.style.overflow = '';
@@ -540,6 +542,47 @@ if (booking) {
     // Let the mobile menu finish closing before the popup takes over scrolling
     if (trigger.hasAttribute('data-menu-link')) window.setTimeout(openBooking, 350);
     else openBooking();
+  });
+}
+
+/* ------------------------------------------------------------------ contact dialog */
+// While online booking is off, [data-book] opens a small dialog: call, WhatsApp, Viber and the
+// hours. <dialog>.showModal() traps focus, Escape closes it and focus returns to the button.
+const contactDialog = $<HTMLDialogElement>('[data-contact-dialog]');
+if (contactDialog) {
+  const openContact = () => {
+    contactDialog.showModal();
+    lenis?.stop();
+    document.documentElement.style.overflow = 'hidden';
+  };
+  contactDialog.addEventListener('close', () => {
+    lenis?.start();
+    document.documentElement.style.overflow = '';
+    const status = $('[data-copy-status]', contactDialog);
+    if (status) status.textContent = '';
+  });
+  contactDialog.addEventListener('click', (e) => e.target === contactDialog && contactDialog.close());
+  $$('[data-contact-close]', contactDialog).forEach((btn) => btn.addEventListener('click', () => contactDialog.close()));
+
+  document.addEventListener('click', (e) => {
+    const trigger = (e.target as Element).closest('[data-book]');
+    if (!trigger || contactDialog.open) return;
+    e.preventDefault();
+    // Let the mobile menu finish closing before the dialog takes over scrolling
+    if (trigger.hasAttribute('data-menu-link')) window.setTimeout(openContact, 350);
+    else openContact();
+  });
+
+  // Copy the number (for phones without Viber or a call app); the result is announced to screen readers
+  const copyBtn = $<HTMLButtonElement>('[data-copy-number]', contactDialog);
+  copyBtn?.addEventListener('click', async () => {
+    const status = $('[data-copy-status]', contactDialog);
+    try {
+      await navigator.clipboard.writeText(copyBtn.dataset.copyNumber ?? '');
+      if (status) status.textContent = copyBtn.dataset.copied ?? '';
+    } catch {
+      // Clipboard blocked: select nothing, the number stays visible on the call button
+    }
   });
 }
 

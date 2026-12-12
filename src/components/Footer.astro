@@ -1,5 +1,4 @@
 ---
-import LogoMark from './LogoMark.astro';
 import Icon from './Icon.astro';
 import { useT, paths, ph, type Lang } from '../i18n';
 import { site, links } from '../config/site';
@@ -14,10 +13,22 @@ const name = `${t.hero.eyebrow} ${site.shortName}`;
 
 <footer class="footer on-dark">
   <div class="container">
+    <a class="signature" href={paths.home(lang)} aria-label={name}>
+      <video
+        muted
+        playsinline
+        preload="none"
+        poster="/media/signature-poster.jpg"
+        width="880"
+        height="560"
+        aria-hidden="true"
+        tabindex="-1"
+        data-signature
+      >
+        <source src="/media/signature.mp4" type="video/mp4" />
+      </video>
+    </a>
     <div class="cols">
-      <a class="mark" href={paths.home(lang)} aria-label={name}>
-        <LogoMark />
-      </a>
       <div class="col col--pages">
         <p class="col-title">{t.footer.explore}</p>
         <ul>
@@ -69,6 +80,28 @@ const name = `${t.hero.eyebrow} ${site.shortName}`;
   </div>
 </footer>
 
+<script>
+  // Play the signature once when the footer reaches the viewport. With reduced motion or
+  // Save-Data the poster (the finished logo) simply stays.
+  const sig = document.querySelector<HTMLVideoElement>('[data-signature]');
+  if (sig) {
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches || conn?.saveData;
+    if (!still && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            sig.play().catch(() => {});
+            io.disconnect();
+          }
+        },
+        { threshold: 0.4 },
+      );
+      io.observe(sig);
+    }
+  }
+</script>
+
 <style>
   .footer {
     background: var(--ink);
@@ -76,16 +109,23 @@ const name = `${t.hero.eyebrow} ${site.shortName}`;
     padding: clamp(56px, 7vw, 104px) 0 calc(28px + var(--mobile-bar, 0px));
     font-size: 0.9375rem;
   }
-  /* Logo leads the columns row, aligned with the column titles */
-  .mark {
-    align-self: start;
-    color: var(--crimson);
-    width: clamp(56px, 5vw, 80px);
+  /* Animated signature: plays once when it scrolls into view, then rests on the final frame */
+  .signature {
+    display: block;
+    width: clamp(168px, 20vw, 260px);
+    margin-bottom: clamp(32px, 4vw, 56px);
+    border-radius: 14px;
+    overflow: hidden;
   }
-  /* One row: logo, pages, address, contact, hours */
+  .signature video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* One row: pages, address, contact, hours */
   .cols {
     display: grid;
-    grid-template-columns: minmax(56px, 0.7fr) minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.3fr);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.3fr);
     column-gap: var(--col-gap);
     row-gap: 40px;
     padding-bottom: clamp(44px, 5vw, 72px);
@@ -171,9 +211,6 @@ const name = `${t.hero.eyebrow} ${site.shortName}`;
     .cols {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .mark {
-      grid-column: 1 / -1;
-    }
   }
   /* Phones: logo, then pages beside address, then contact and hours full width */
   @media (max-width: 600px) {
@@ -185,8 +222,8 @@ const name = `${t.hero.eyebrow} ${site.shortName}`;
       row-gap: 32px;
       padding-bottom: 36px;
     }
-    .mark {
-      width: 44px;
+    .signature {
+      width: 148px;
     }
     .col-title {
       margin-bottom: 12px;

@@ -18,7 +18,8 @@ const t = useT(lang);
 const nav = [
   { label: t.nav.treatments, href: paths.treatments(lang) },
   { label: t.nav.doctors, href: paths.team(lang) },
-  { label: t.nav.gallery, href: paths.gallery(lang) },
+  // "Results" leads to the before/after cases on the home page until a results page of its own exists
+  { label: t.nav.results, href: paths.section(lang, 'cases') },
   { label: t.nav.diaspora, href: paths.diaspora(lang) },
   { label: t.nav.contact, href: paths.section(lang, 'contact') },
 ];
@@ -63,7 +64,16 @@ const currentState = (href: string) =>
       <a class="btn btn--primary book" href={links.tel} data-book>
         {t.common.book}
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label={t.nav.openMenu}
+        data-open-aria={t.nav.openMenu}
+        data-close-aria={t.nav.closeMenu}
+        data-menu-toggle
+      >
         <span class="menu-label" data-open-label={t.nav.menu} data-close-label={t.nav.close}>{t.nav.menu}</span>
         <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
       </button>

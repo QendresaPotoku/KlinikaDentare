@@ -1,0 +1,237 @@
+---
+/**
+ * "Book an appointment" dialog: call, WhatsApp or Viber, the opening hours, and a copy-number
+ * fallback. Opened by any element with `data-book` (see main.ts). The clinic confirms the time;
+ * nothing is sent from here: WhatsApp opens with a message the visitor can edit first.
+ * Used while online booking is switched off (site.onlineBooking); the tel: links stay as the no-JS fallback.
+ */
+import Icon from './Icon.astro';
+import { useT, ph, type Lang } from '../i18n';
+import { links, site } from '../config/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const d = t.contactDialog;
+---
+
+<dialog class="cd" aria-labelledby="cd-title" data-contact-dialog data-lenis-prevent>
+  <div class="panel">
+    <button type="button" class="close" data-contact-close aria-label={d.close}>
+      <span aria-hidden="true"></span>
+    </button>
+    <h2 id="cd-title" class="title">{d.title}</h2>
+    <p class="help">{d.help}</p>
+
+    <ul class="options">
+      <li>
+        <a class="opt opt--primary" href={links.tel}>
+          <Icon name="phone" class="ic" />
+          <span class="opt-text">
+            <span class="opt-name">{d.call}</span>
+            <span class="opt-sub" set:html={ph(site.phone.display, lang)} />
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="opt" href={links.whatsappWith(d.message)} target="_blank" rel="noopener">
+          <Icon name="whatsapp" class="ic" />
+          <span class="opt-text"><span class="opt-name">{d.whatsapp}</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="opt" href={links.viber}>
+          <Icon name="viber" class="ic" />
+          <span class="opt-text"><span class="opt-name">{d.viber}</span></span>
+        </a>
+      </li>
+    </ul>
+
+    <p class="copy-row">
+      <button type="button" class="copy" data-copy-number={`+${site.phone.number}`} data-copied={d.copied}>{d.copy}</button>
+      <span class="copy-status" role="status" aria-live="polite" data-copy-status></span>
+    </p>
+
+    <div class="hours">
+      <p class="hours-title">{d.hours}</p>
+      <dl>
+        {site.hours.map((h) => (
+          <div>
+            <dt>{t.contact.days[h.days]}</dt>
+            <dd>
+              {h.time === 'closed' ? t.common.closed : h.time}
+              {h.byAppointment && <small>{t.contact.byAppointment}</small>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .cd {
+    border: 0;
+    padding: 0;
+    margin: auto;
+    width: min(440px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 30px 80px -20px rgb(14 12 12 / 0.55);
+  }
+  .cd::backdrop {
+    background: rgb(14 12 12 / 0.55);
+  }
+  .cd[open] {
+    animation: cd-in 0.4s var(--ease);
+  }
+  @keyframes cd-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  .panel {
+    position: relative;
+    display: grid;
+    gap: 18px;
+    padding: 36px 28px 28px;
+  }
+  .close {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 44px;
+    height: 44px;
+  }
+  .close span,
+  .close span::before {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 18px;
+    height: 1.5px;
+    background: currentColor;
+    content: '';
+  }
+  .close span {
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+  .close span::before {
+    left: 0;
+    top: 0;
+    transform: rotate(90deg);
+  }
+  .title {
+    font-size: 1.75rem;
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    padding-right: 36px;
+  }
+  .help {
+    color: var(--muted);
+  }
+  .options {
+    display: grid;
+    gap: 10px;
+  }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 60px;
+    padding: 10px 18px;
+    border: 1px solid var(--line);
+    transition: border-color 0.4s var(--ease), background-color 0.4s var(--ease), color 0.4s var(--ease);
+  }
+  .opt:hover,
+  .opt:focus-visible {
+    border-color: var(--ink);
+  }
+  .opt--primary {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    color: #fff;
+  }
+  .opt--primary:hover,
+  .opt--primary:focus-visible {
+    background: var(--crimson-deep);
+    border-color: var(--crimson-deep);
+  }
+  .opt :global(.ic) {
+    width: 22px;
+    height: 22px;
+    flex: none;
+  }
+  .opt:not(.opt--primary) :global(.ic) {
+    color: var(--crimson);
+  }
+  .opt-text {
+    display: grid;
+    gap: 2px;
+  }
+  .opt-name {
+    font-weight: 500;
+  }
+  .opt-sub {
+    font-size: 0.875rem;
+    opacity: 0.85;
+  }
+  .copy-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-top: -4px;
+  }
+  .copy {
+    min-height: 44px;
+    padding: 0 2px;
+    font-size: 0.875rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    color: var(--muted);
+  }
+  .copy:hover {
+    color: var(--ink);
+  }
+  .copy-status {
+    font-size: 0.875rem;
+    color: var(--crimson);
+  }
+  .hours {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .hours-title {
+    margin-bottom: 8px;
+    font-size: var(--fs-label);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-light);
+  }
+  .hours dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 4px 0;
+    font-size: 0.9375rem;
+  }
+  .hours dd {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .hours small {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cd[open] {
+      animation: none;
+    }
+  }
+</style>

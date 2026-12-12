@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileBar from '../components/MobileBar.astro';
 import BookingModal from '../components/BookingModal.astro';
+import ContactDialog from '../components/ContactDialog.astro';
 import { languages, htmlLang, useT, defaultLang, type Lang, type Alternates } from '../i18n';
 import { site } from '../config/site';
 
@@ -60,9 +61,10 @@ const xDefault = new URL(isHome ? '/' : alternates[defaultLang], Astro.site);
     </main>
     <Footer lang={lang} />
     <MobileBar lang={lang} />
-    {/* Booking form is switched off in src/config/site.ts (onlineBooking). Without the popup on the page,
-        "Book appointment" buttons are plain tel: links and nothing touches the database. */}
-    {site.onlineBooking && <BookingModal lang={lang} />}
+    {/* Online booking is switched off in src/config/site.ts (onlineBooking): "Book appointment" buttons open
+        the contact dialog (call, WhatsApp, Viber) and nothing touches the database. Without JavaScript
+        they stay plain tel: links. */}
+    {site.onlineBooking ? <BookingModal lang={lang} /> : <ContactDialog lang={lang} />}
 
     <script>
       import '../scripts/main';

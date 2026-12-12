@@ -53,6 +53,8 @@ export const site = {
 export const links = {
   tel: `tel:+${site.phone.number}`,
   whatsapp: `https://wa.me/${site.phone.number}`,
+  /** WhatsApp with a ready-to-edit first message. Nothing is sent until the visitor presses send. */
+  whatsappWith: (text: string) => `https://wa.me/${site.phone.number}?text=${encodeURIComponent(text)}`,
   viber: `viber://chat?number=%2B${site.phone.number}`,
   maps: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`,
   // Centred with `ll` rather than `q`, so Google adds no pin of its own under the site's red dot.

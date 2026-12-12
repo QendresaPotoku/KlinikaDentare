@@ -1,18 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/home/Hero.astro';
-// import Intro from '../../components/home/Intro.astro';
 import Treatments from '../../components/home/Treatments.astro';
-import Approach from '../../components/home/Approach.astro';
 import CrewCards from '../../components/home/CrewCards.astro';
-// import Video from '../../components/home/Video.astro';
 import Testimonials from '../../components/home/Testimonials.astro';
 import Cases from '../../components/home/Cases.astro';
-import GalleryPreview from '../../components/home/GalleryPreview.astro';
 import Diaspora from '../../components/home/Diaspora.astro';
 import Faq from '../../components/Faq.astro';
 import Contact from '../../components/home/Contact.astro';
-import ClosingCta from '../../components/ClosingCta.astro';
 import { cases } from '../../data/cases';
 import { languages, useT, paths, alternatesFor, type Lang } from '../../i18n';
 
@@ -31,22 +26,19 @@ const t = useT(lang);
   alternates={alternatesFor(paths.home)}
   headerVariant="overlay"
 >
+  {/* Order: hero, treatments, doctors, results, reviews, patients from abroad, FAQ, contact and map.
+      The Approach block, the gallery preview and the closing banner are no longer on the home page
+      (the first visit is explained in the FAQ). Their components stay in the project. */}
   <div class="hero-wrap">
     <Hero lang={lang} />
-    {/* <Intro lang={lang} /> */}
   </div>
   <Treatments lang={lang} />
-  <Approach lang={lang} />
   <CrewCards lang={lang} />
-  <GalleryPreview lang={lang} />
-  {/* "A look inside the clinic" (Video) is off until the clinic supplies its video */}
-  {/* <Video lang={lang} /> */}
-  <Testimonials lang={lang} />
   {cases.length > 0 && <Cases lang={lang} />}
+  <Testimonials lang={lang} />
   <Diaspora lang={lang} />
   <Faq lang={lang} id="faq" label={t.faq.label} heading={t.faq.heading} items={t.faq.items} />
   <Contact lang={lang} />
-  <ClosingCta lang={lang} />
 </Base>
 
 <style>

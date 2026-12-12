@@ -11,7 +11,7 @@ const sq = {
   common: {
     placeholder: "Për t'u plotësuar nga klinika",
     sample: 'Tekst shembull',
-    book: 'Rezervo termin',
+    book: 'Rezervo terminin',
     call: 'Telefononi',
     whatsapp: 'WhatsApp',
     viber: 'Viber',
@@ -101,6 +101,19 @@ const sq = {
       tooFast: 'Ju lutemi prisni një çast dhe konfirmoni përsëri.',
     },
   },
+  // Contact dialog opened by the "Book an appointment" buttons (while online booking is off)
+  contactDialog: {
+    title: 'Rezervo terminin',
+    help: 'Zgjidhni si dëshironi të na kontaktoni. Terminin e konfirmon klinika.',
+    call: 'Telefononi',
+    whatsapp: 'Na shkruani në WhatsApp',
+    viber: 'Na shkruani në Viber',
+    copy: 'Kopjo numrin',
+    copied: 'Numri u kopjua',
+    close: 'Mbyll',
+    hours: 'Orari i punës',
+    message: 'Përshëndetje, dëshiroj të rezervoj një kontroll stomatologjik. Kur keni termin të lirë?',
+  },
   manage: {
     title: 'Termini juaj',
     status: { scheduled: 'I rezervuar', completed: 'I kryer', cancelled: 'I anuluar', no_show: 'Mungesë' },
@@ -122,20 +135,23 @@ const sq = {
   nav: {
     treatments: 'Trajtimet',
     clinic: 'Klinika',
-    doctors: 'Ekipi',
+    doctors: 'Mjekët',
     gallery: 'Galeria',
-    diaspora: 'Turizmi Dentar',
+    results: 'Rezultatet',
+    diaspora: 'Turizmi dentar',
     contact: 'Kontakti',
     menu: 'Menu',
     close: 'Mbyll',
+    openMenu: 'Hap menynë',
+    closeMenu: 'Mbyll menynë',
     language: 'Gjuha',
   },
   hero: {
     eyebrow: 'Klinika Dentare',
     headline: 'Buzëqeshni me gjithë zemër.',
     //   (non-breaking space) keeps "Dr. Petriti & Dr. Vlera" together on one line
-    sub: "Implantologji, protetikë dhe stomatologji estetike nga Dr. Petriti & Dr. Vlera, që gjejnë kohë t'ju shpjegojnë çdo hap.",
-    cta1: 'Rezervo termin',
+    sub: 'Kujdes dentar nga Dr. Petrit Hoxha dhe Dr. Vlera Hoxha, specialistë në kirurgji orale dhe protetikë stomatologjike.',
+    cta1: 'Rezervo terminin',
     location: 'Prishtinë, Kosovë',
   },
   intro: {
@@ -346,19 +362,31 @@ const sq = {
     items: [
       {
         q: 'Si mund të rezervoj një termin?',
-        a: 'Mund të na telefononi ose të na shkruani në WhatsApp apo Viber. Numrat gjenden në fund të kësaj faqeje dhe në shiritin e kontaktit në telefon.',
+        a: 'Telefononi ose na shkruani në WhatsApp apo Viber. Na tregoni kur ju përshtatet të vini dhe do t’ju konfirmojmë terminin sipas orarit të disponueshëm.',
       },
       {
-        q: 'A mund të konsultohem para se të vij nga jashtë?',
-        a: 'Po. Na dërgoni në WhatsApp ose Viber disa foto të dhëmbëve dhe, nëse e keni, një rëntgen panoramik. Ju japim një orientim të parë dhe ju tregojmë sa ditë të planifikoni. Plani i saktë caktohet pas kontrollit në klinikë.',
-      },
-      {
-        q: 'Sa zgjat trajtimi me implante dentare?',
-        a: 'Zakonisht kryhet në dy faza. Pas kontrollit dhe radiografisë, implanti vendoset gjatë ardhjes së parë, pastaj kocka shërohet rreth 3–6 muaj. Në ardhjen e dytë vendoset kurora. Nëse duhet shtim kocke, koha mund të zgjatet.',
+        q: 'Çfarë ndodh gjatë vizitës së parë?',
+        a: 'Bisedojmë për shqetësimet tuaja, bëjmë kontrollin dhe ju shpjegojmë mundësitë e trajtimit.',
       },
       {
         q: 'Çfarë duhet të sjell në vizitën e parë?',
         a: 'Një dokument identifikimi, listën e barnave që merrni (sidomos barnat për hollimin e gjakut) dhe rëntgenët ose raportet e mëparshme dentare, nëse i keni. Na tregoni edhe për sëmundje, alergji ose shtatzëni.',
+      },
+      {
+        q: 'A mund të rezervoj një kontroll nëse nuk e di çfarë trajtimi më duhet?',
+        a: 'Po. Mund të rezervoni një kontroll të përgjithshëm dhe të diskutoni me mjekun për shqetësimet tuaja.',
+      },
+      {
+        q: 'A mund ta planifikoj vizitën nga jashtë Kosovës?',
+        a: 'Po. Na tregoni datat e udhëtimit dhe do t’ju ndihmojmë të planifikoni vizitën. Plani i saktë caktohet pas kontrollit në klinikë.',
+      },
+      {
+        q: 'A mund të caktoj termin për fëmijën tim?',
+        a: 'Na tregoni moshën e fëmijës kur të na kontaktoni për të caktuar vizitën.',
+      },
+      {
+        q: 'Ku ndodhet klinika?',
+        a: 'Na gjeni në Rrugën Muharrem Fejza, Royal City, Lamela B, nr. 3, Prishtinë.',
       },
     ],
   },
@@ -476,7 +504,8 @@ const sq = {
       },
     ],
     figureLabel:
-      'Animacion: katër implante titani në nofullën e poshtme, mbi të cilat vendosen lidhësit dhe një urë e plotë dhëmbësh.',
+      'Animacion: një implant titani, lidhësi i implantit dhe kurora ndahen dhe bashkohen përsëri.',
+    caption: 'Ilustrim i thjeshtuar',
     pause: 'Ndalo animacionin',
     play: 'Luaj animacionin',
     note: 'Informacion i përgjithshëm. Dentisti juaj ju shpjegon çfarë vlen për rastin tuaj.',
