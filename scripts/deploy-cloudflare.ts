@@ -15,6 +15,8 @@ import { readFileSync } from 'node:fs';
 
 const SITE_URL = 'https://drpetriti-drvlera.com';
 const PROJECT = 'klinika-dentare';
+// The Cloudflare account that holds the drpetriti-drvlera.com zone (an ID, not a secret).
+const ACCOUNT_ID = 'af35dc738754a100cb46e49a67d38e60';
 
 // Online booking needs the server; a static upload with it switched on would show a broken form.
 if (/onlineBooking:\s*true/.test(readFileSync('src/config/site.ts', 'utf8'))) {
@@ -35,7 +37,12 @@ console.log(`Built for ${SITE_URL}`);
 
 if (process.argv.includes('--build-only')) process.exit(0);
 
-execSync(`npx --yes wrangler@4 pages deploy dist/client --project-name=${PROJECT} --branch=main --commit-dirty=true`, {
+const cfEnv = { ...env, CLOUDFLARE_ACCOUNT_ID: ACCOUNT_ID, WRANGLER_HIDE_BANNER: 'true' };
+
+// The Pages project already exists (created once in the Cloudflare account). Do NOT run
+// `wrangler pages project create` or `wrangler deploy` here: in this folder Wrangler detects Astro and
+// rewrites astro.config.mjs, package.json and tsconfig.json for its own Cloudflare adapter.
+execSync(`npx wrangler pages deploy dist/client --project-name=${PROJECT} --branch=main --commit-dirty=true`, {
   stdio: 'inherit',
-  env,
+  env: cfEnv,
 });
