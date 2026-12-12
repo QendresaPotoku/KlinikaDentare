@@ -27,7 +27,22 @@ inbox at http://localhost:8025. Development-only tools (Docker database, Mailpit
 `klinika_test`/`klinika_e2e`, the console email and SMS providers) are never used by a production deployment.
 `SMS_PROVIDER=console` in `.env` logs patient SMS locally (masked number, no text) instead of skipping them.
 
-## Production checklist (details in DEPLOYMENT.md)
+## Live site (Cloudflare Pages)
+
+The public site is live at **https://drpetriti-drvlera.com** as static pages on Cloudflare Pages (free plan):
+
+- Domain bought at Namecheap; its nameservers point to Cloudflare, where the DNS is managed.
+- Pages project `klinika-dentare` (also at `klinika-dentare.pages.dev`), with custom domain `drpetriti-drvlera.com`.
+  `www.` redirects to it (Cloudflare redirect rule), and `http` goes to `https` ("Always Use HTTPS").
+- **Update the site:** `npm run deploy` builds for the real domain and uploads `dist/client`
+  ([scripts/deploy-cloudflare.ts](scripts/deploy-cloudflare.ts)). The first time on a computer, `npx wrangler login`.
+- Do **not** run `wrangler deploy`, `wrangler pages project create` or `wrangler setup` in this folder: Wrangler
+  detects Astro and rewrites `astro.config.mjs`, `package.json` and `tsconfig.json` for its own adapter.
+- Only the static pages are hosted. The staff panel (`/admin/`) and online booking need the Node server and
+  PostgreSQL (checklist below); the deploy script refuses to run while `onlineBooking` is on.
+- Response headers for the static pages: [public/_headers](public/_headers).
+
+## Production checklist for online booking and the staff panel (details in DEPLOYMENT.md)
 
 1. Provision PostgreSQL 15+ (managed service recommended) and **enable automatic backups**.
 2. Set the environment variables (see DEPLOYMENT.md); `NODE_ENV=production`.
