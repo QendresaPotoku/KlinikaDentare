@@ -660,7 +660,15 @@ function initMotion() {
 
   // Split headings into masked lines that rise into place
   $$('[data-split]').forEach((el) => {
-    const split = SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'split-line' });
+    // SplitText turns every whitespace into a plain space by default, so a non-breaking space
+    // (e.g. "Dr. Petriti & Dr. Vlera" kept on one line) would lose its effect. Keep it where present.
+    const keepNbsp = el.textContent?.includes(' ');
+    const split = SplitText.create(el, {
+      type: 'lines',
+      mask: 'lines',
+      linesClass: 'split-line',
+      ...(keepNbsp && { reduceWhiteSpace: false }),
+    });
     gsap.set(el, { visibility: 'visible' });
     const delay = parseFloat(el.dataset.delay ?? '0');
     const tween = {
@@ -824,26 +832,6 @@ function initMotion() {
     $$('[data-expand] .expand-text').forEach((text) =>
       gsap.from(text, { opacity: 0, y: 30, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: text, start: 'top 85%', once: true } }),
     );
-  });
-
-  /* ---------- Approach steps: sticky image changes with each step ---------- */
-  $$('[data-steps]').forEach((root) => {
-    const steps = $$('[data-step]', root);
-    const images = $$('[data-step-image]', root);
-    const counter = $('[data-step-current]', root);
-    steps.forEach((step, i) => {
-      ScrollTrigger.create({
-        trigger: step,
-        start: 'top 60%',
-        end: 'bottom 60%',
-        onToggle: (self) => {
-          if (!self.isActive) return;
-          steps.forEach((s, j) => s.classList.toggle('is-active', j === i));
-          images.forEach((im, j) => im.classList.toggle('is-active', j <= i));
-          if (counter) counter.textContent = String(i + 1).padStart(2, '0');
-        },
-      });
-    });
   });
 
   // Recalculate once images have loaded and layout is final

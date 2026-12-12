@@ -1,6 +1,8 @@
 import type { ImageMetadata } from 'astro';
-import petritiPhoto from '../assets/team/Petriti.webp';
-import vleraPhoto from '../assets/team/Vlera.png';
+// Same portraits as before, in the full resolution the clinic published on Google Maps
+// (same framing, so the focus values below still apply).
+import petritiPhoto from '../assets/team/petrit.jpg';
+import vleraPhoto from '../assets/team/vlera.jpg';
 
 /**
  * Team page. Text lives in src/i18n (team.* and doctors.people); this file holds structure and photos.

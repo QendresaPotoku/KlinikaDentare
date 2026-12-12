@@ -64,8 +64,24 @@ inbox at http://localhost:8025. Development-only tools (Docker database, Mailpit
 Anything the clinic has not supplied yet is written as `[[text]]` and shows on the page with a
 crimson underline. Search the project for `[[` to find every one. Other items to replace:
 
-- **All photos are illustrative Unsplash stock images**, marked "Foto ilustruese" on the page. This includes the two doctor portraits.
-- The testimonials are sample text, marked "Tekst shembull".
+- **No patient faces without consent.** The site shows the doctors, their daughter Narta (`src/assets/clinic/narta.jpg`),
+  close-ups of teeth, and two patients who agreed to be photographed (`patient-mirror.jpg`, `aligner-hand.jpg` in
+  `src/assets/clinic/`). Never add a photo with a recognisable patient or child without written consent.
+  - The clinic's own photos, as published on its Google Maps, Facebook and Instagram pages: `src/assets/clinic/`,
+    `src/assets/team/`, `src/assets/cases/` and `braces-progress-wide.jpg` in `src/assets/photos/`. Originals and the post
+    each one came from: `../clinic-photos-originals/SOURCES.md`. `veneer-kit.jpg` is the manufacturer's product image.
+    In `prosthetics-model.jpg` and `aligner-case.jpg` the old phone number and email on the business card are
+    retouched out; the originals still have them.
+  - Stock photos, in `src/assets/stock/`:
+    - From Marina Dentistry, used with their permission: `consultation-desk`, `implant-teal`, `veneer-shades`, `white-smile`.
+    - From Pexels (free licence): `implant-model-white` (photo 6502343), `handpieces` (photo 6812476),
+      `crown-bridge` (photo 12712256), `plan-tablet` (photo 3952125, the only stock photo with faces: models, not patients).
+  - Free stock photos without people, where the clinic has none yet: `hero-instruments`, `chair-window`,
+    `instruments-still`, `mirror-blur`, `implant-model` in `src/assets/photos/`, and `src/assets/treatments/`.
+    Replace them when the clinic supplies photos of its empty rooms, reception, entrance and equipment.
+- The Prishtina photos (`src/assets/photos/prishtina-*.jpg`) are original photos by Vlera Hoxha, credited on the page; the name is set in `cityPhotoCredit` in `src/config/site.ts`.
+- The testimonials (`src/data/testimonials.ts`) are real Facebook recommendations, kept in their original wording.
+- The heading font (Cormorant Garamond) is self-hosted from `public/fonts/`, so no request goes to Google Fonts.
 - Canonical and hreflang URLs come from `PUBLIC_SITE_URL` at build time; build with the real domain.
 - The clinic video: put the file in `public/video/` and set `video.src` in `src/config/site.ts`.
 - The map shows Prishtina until `mapQuery` is set to the exact address.
@@ -73,7 +89,10 @@ crimson underline. Search the project for `[[` to find every one. Other items to
 ## Adding a treatment
 
 Append an entry to `treatments` in `src/data/treatments.ts` with `name`, `slug` and `summary` for each
-language, plus an image. Optional `intro`, `body`, `steps` and `faq` replace the placeholders on its page.
+language, plus an image and `doctors` (who treats it, shown as "Who treats you"). Optional `intro`, `body`,
+`steps` and `faq` replace the placeholders on its page. Optional `facts`, `suitable`, `alternatives`,
+`aftercare` and `compare` add the practical blocks; a sub-treatment without them shows its category's.
+Treatment text lives in `src/data/content/` (rules in `WRITING-BRIEF.md`).
 
 Copy rule: no em dashes in site copy.
 

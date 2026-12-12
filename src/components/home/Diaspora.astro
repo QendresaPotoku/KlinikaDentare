@@ -4,8 +4,8 @@ import Arrow from '../Arrow.astro';
 import Icon from '../Icon.astro';
 import Ph from '../Ph.astro';
 import { useT, paths, type Lang } from '../../i18n';
-import { links } from '../../config/site';
-import library from '../../assets/photos/prishtina-library.jpg';
+import { links, site } from '../../config/site';
+import rainbow from '../../assets/photos/prishtina-rainbow.jpg';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -17,13 +17,13 @@ const t = useT(lang);
     <figure class="img media" data-reveal="mask-side">
       <div data-parallax="8">
         <Image
-          src={library}
-          alt="Prishtinë"
+          src={rainbow}
+          alt={t.diaspora.imageAlt}
           widths={[600, 900, 1300, 1800]}
           sizes="(max-width: 900px) 100vw, 50vw"
         />
       </div>
-      <figcaption class="img-cap">Prishtinë</figcaption>
+      <figcaption class="img-cap">Prishtinë<span class="img-credit">{t.common.photo}: {site.cityPhotoCredit}</span></figcaption>
     </figure>
 
     <div class="content">
@@ -78,6 +78,16 @@ const t = useT(lang);
     font-size: var(--fs-label);
     letter-spacing: 0.14em;
     text-transform: uppercase;
+    text-shadow: 0 1px 8px rgb(12 10 10 / 0.45);
+  }
+  /* Photographer credit under the place name, quieter and not in capitals */
+  .img-credit {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    opacity: 0.85;
   }
   .content {
     display: grid;

@@ -22,7 +22,9 @@ const crew = members.map((m) => {
     photo: m.photo,
     focus: m.focus,
   };
-  return { id: m.id, name: copy.name, tag: t.team.groups[m.kind === 'doctor' ? 'doctors' : 'staff'], person };
+  // A doctor's badge carries their own word (Mjek / Mjeke); staff badges carry the group name
+  const tag = m.kind === 'doctor' ? t.doctors.people[m.index].badge : t.team.groups.staff;
+  return { id: m.id, tag, person };
 });
 
 // Deliberately uneven, so the badges read as hung by hand rather than set on a grid
@@ -37,7 +39,6 @@ const at = <T,>(list: T[], i: number) => list[i % list.length];
     <div class="intro">
       <p class="label" data-reveal="fade">{t.doctors.label}</p>
       <h2 id="crew-title" class="h2" data-split>{t.doctors.heading}</h2>
-      <p class="names" data-reveal="fade">{crew.map((c) => c.name).join(' · ')}</p>
       <a class="link link--crimson" href={paths.team(lang)} data-reveal="fade">{t.doctors.cta}<Arrow /></a>
     </div>
 
@@ -80,11 +81,6 @@ const at = <T,>(list: T[], i: number) => list[i % list.length];
   }
   .intro .h2 {
     margin-top: 8px;
-  }
-  .names {
-    font-size: var(--fs-small);
-    font-weight: 500;
-    color: var(--ink);
   }
   .intro .link {
     margin-top: 12px;

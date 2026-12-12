@@ -43,7 +43,7 @@ const t = useT(lang);
         <div>
           <dt>{t.contact.address}</dt>
           <dd>
-            <span set:html={ph(site.address.line1, lang)} /><br />{site.address.line2}
+            <span set:html={ph(site.address.line1, lang)} /><br />{site.address.line2[lang]}
             <a class="directions" href={links.maps} target="_blank" rel="noopener">
               {t.contact.directions}<Arrow />
             </a>
@@ -60,7 +60,10 @@ const t = useT(lang);
               {site.hours.map((h) => (
                 <li>
                   <span>{t.contact.days[h.days]}</span>
-                  <span set:html={h.time === 'closed' ? ph(`[[${t.common.closed}]]`, lang) : ph(h.time, lang)} />
+                  <span>
+                    {h.time === 'closed' ? t.common.closed : h.time}
+                    {h.byAppointment && <small class="hours-note">{t.contact.byAppointment}</small>}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -189,6 +192,12 @@ const t = useT(lang);
   }
   .hours li span:last-child {
     white-space: nowrap;
+    text-align: right;
+  }
+  .hours-note {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--muted);
   }
   .hours li {
     display: flex;

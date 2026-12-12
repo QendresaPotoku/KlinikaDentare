@@ -4,10 +4,12 @@ import { Image } from 'astro:assets';
 import Arrow from '../Arrow.astro';
 import { useT, paths, type Lang } from '../../i18n';
 import { gallery } from '../../data/gallery';
-import roomLight from '../../assets/photos/room-light.jpg';
-import roomWide from '../../assets/photos/room-wide.jpg';
-import surgeryClinic from '../../assets/photos/surgery-clinic.webp';
-import mirror from '../../assets/photos/mirror-blur.jpg';
+// Surgery and the patient with the mirror are already in the Approach section above, so they are
+// not repeated here. The laser-glasses portrait stays on the gallery page only.
+import doctorsTogether from '../../assets/clinic/doctors-together.jpg';
+import alignerHand from '../../assets/clinic/aligner-hand.jpg';
+import prostheticsModel from '../../assets/clinic/prosthetics-model.jpg';
+import alignerCase from '../../assets/clinic/aligner-case.jpg';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -15,13 +17,13 @@ const t = useT(lang);
 const c = t.gallery.categories;
 
 // Alt text is shared with the gallery page so both stay in sync.
-const altFor = (img: ImageMetadata) => gallery.find((g) => g.image === img)?.alt ?? '';
+const altFor = (img: ImageMetadata) => gallery.find((g) => g.image === img)?.alt[lang] ?? '';
 
 const tiles = [
-  { img: roomWide, cat: c.interior, cls: 'g1', sizes: '(max-width: 760px) 100vw, 50vw' },
-  { img: mirror, cat: c.treatment, cls: 'g2', sizes: '(max-width: 760px) 50vw, 25vw' },
-  { img: surgeryClinic, cat: c.team, cls: 'g3', sizes: '(max-width: 760px) 50vw, 25vw' },
-  { img: roomLight, cat: c.interior, cls: 'g4', sizes: '(max-width: 760px) 100vw, 25vw' },
+  { img: doctorsTogether, cat: c.team, cls: 'g1', sizes: '(max-width: 760px) 100vw, 50vw', focus: '50% 40%' },
+  { img: alignerHand, cat: c.treatment, cls: 'g2', sizes: '(max-width: 760px) 50vw, 25vw', focus: '50% 50%' },
+  { img: prostheticsModel, cat: c.treatment, cls: 'g3', sizes: '(max-width: 760px) 50vw, 25vw', focus: '62% 50%' },
+  { img: alignerCase, cat: c.treatment, cls: 'g4', sizes: '(max-width: 760px) 100vw, 25vw', focus: '50% 65%' },
 ];
 ---
 
@@ -39,7 +41,7 @@ const tiles = [
       {tiles.map((tile, i) => (
         <li class={`tile ${tile.cls}`}>
           <a href={paths.gallery(lang)} class="tile-media media" data-reveal="mask">
-            <Image src={tile.img} alt={altFor(tile.img)} widths={[500, 900, 1300, 1700]} sizes={tile.sizes} />
+            <Image src={tile.img} alt={altFor(tile.img)} style={`object-position: ${tile.focus}`} widths={[500, 900, 1300, 1700]} sizes={tile.sizes} />
             <span class="cap">
               <span class="cap-num">{String(i + 1).padStart(2, '0')}</span>
               <span class="cap-cat">{tile.cat}</span>

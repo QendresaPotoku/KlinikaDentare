@@ -2,20 +2,66 @@ import type { ImageMetadata } from 'astro';
 import type { Lang } from '../i18n';
 import type { TreatmentContent } from './content/types';
 
-// Free stock photos without people (Unsplash: Quang Tri Nguyen; Pexels: Marta Branco).
-import crownsPhoto from '../assets/treatments/crowns-bridges.jpg';
-import gumCarePhoto from '../assets/treatments/gum-care.jpg';
+// No patient faces without permission: each page shows its subject (teeth, models, instruments) or the doctors.
+// Free stock photos without people (Unsplash: Quang Tri Nguyen; Pexels: Marta Branco), plus the clinic's own photos.
+// aligner-hand.jpg: the clinic's patient, who agreed to the photo.
+// A ceramic bridge in front of a tooth model (Pexels 12712256)
+import crownsPhoto from '../assets/stock/crown-bridge.jpg';
+// Supplied by the clinic's side for the cleaning page
+import cleaningPhoto from '../assets/treatments/cleaning.png';
 import implantModel from '../assets/photos/implant-model.jpg';
-import surgeryClinic from '../assets/photos/surgery-clinic.webp';
+// Stock photos without faces (sources in README): Marina Dentistry (with their permission) and Pexels
+import implantTeal from '../assets/stock/implant-teal.jpg';
+import veneerShades from '../assets/stock/veneer-shades.jpg';
+import whiteSmile from '../assets/stock/white-smile.jpg';
+import handpieces from '../assets/stock/handpieces.jpg';
 import mirrorBlur from '../assets/photos/mirror-blur.jpg';
-import treatmentCamera from '../assets/photos/treatment-camera.jpg';
-import patientMirror from '../assets/photos/patient-mirror.jpg';
-import roomArt from '../assets/photos/room-art.jpg';
-import chairWindow from '../assets/photos/chair-window.jpg';
 import instrumentsStill from '../assets/photos/instruments-still.jpg';
-import alignerHand from '../assets/photos/aligner-hand.jpg';
-import bracesProgress from '../assets/photos/braces-progress.jpg';
+import chairWindow from '../assets/photos/chair-window.jpg';
 import bracesProgressWide from '../assets/photos/braces-progress-wide.jpg';
+import surgery from '../assets/clinic/surgery.jpg';
+import prostheticsModel from '../assets/clinic/prosthetics-model.jpg';
+import alignerCase from '../assets/clinic/aligner-case.jpg';
+import alignerHand from '../assets/clinic/aligner-hand.jpg';
+import whitening from '../assets/clinic/whitening.jpg';
+import narta from '../assets/clinic/narta.jpg';
+// Before (top) and after (bottom), cut from the clinic's posts without their baked-in text; the page labels them.
+import baGapClosed from '../assets/ba/case-1.jpg';
+import baCleaning from '../assets/ba/case-4.jpg';
+import baGapsClosed from '../assets/ba/case-6.jpg';
+import baCrowns from '../assets/ba/case-7.jpg';
+import baAligners from '../assets/ba/aligners.jpg';
+import baLowerArch from '../assets/ba/lower-arch.jpg';
+
+/** Images that hold a before (top half) and an after (bottom half); the page puts "Before" and "After" on them. */
+export const beforeAfterImages = new Set<ImageMetadata>([baGapClosed, baCleaning, baGapsClosed, baCrowns, baAligners, baLowerArch]);
+
+/** Alt text of every treatment page photo, in each language. */
+export const imageAlt = new Map<ImageMetadata, Record<Lang, string>>([
+  [mirrorBlur, { sq: 'Pasqyrë dentare para llambës së kolltukut', en: 'Dental mirror in front of the treatment light', de: 'Zahnspiegel vor der Behandlungsleuchte' }],
+  [instrumentsStill, { sq: 'Pasqyrë dentare dhe sondë', en: 'Dental mirror and probe', de: 'Zahnspiegel und Sonde' }],
+  [cleaningPhoto, { sq: 'Pastrim profesional i dhëmbëve me furçë polimi', en: 'Professional cleaning with a polishing brush', de: 'Professionelle Zahnreinigung mit Polierbürste' }],
+  [surgery, { sq: 'Dr. Petrit dhe Dr. Vlera gjatë një ndërhyrjeje kirurgjikale', en: 'Dr. Petrit and Dr. Vlera during oral surgery', de: 'Dr. Petrit und Dr. Vlera bei einem oralchirurgischen Eingriff' }],
+  [handpieces, { sq: 'Instrumentet e njësisë dentare', en: 'Instruments on the dental unit', de: 'Instrumente an der Behandlungseinheit' }],
+  [implantTeal, { sq: 'Implant dentar me kurorë pranë një dhëmbi natyral', en: 'A dental implant with its crown beside a natural tooth', de: 'Ein Zahnimplantat mit Krone neben einem natürlichen Zahn' }],
+  [veneerShades, { sq: 'Zgjedhja e ngjyrës së fasetave pranë dhëmbëve', en: 'Matching the veneer shade against the teeth', de: 'Abstimmung der Veneer-Farbe an den Zähnen' }],
+  [whiteSmile, { sq: 'Buzëqeshje me dhëmbë të bardhë', en: 'A smile with white teeth', de: 'Ein Lächeln mit weißen Zähnen' }],
+  [implantModel, { sq: 'Model i një implanti dentar me kurorë mes dy dhëmbëve natyralë', en: 'Model of a dental implant with a crown between two natural teeth', de: 'Modell eines Zahnimplantats mit Krone zwischen zwei natürlichen Zähnen' }],
+  [crownsPhoto, { sq: 'Urë qeramike me kurora pranë një modeli dhëmbi', en: 'A ceramic bridge of crowns beside a tooth model', de: 'Eine Keramikbrücke aus Kronen neben einem Zahnmodell' }],
+  [prostheticsModel, { sq: 'Model i dhëmbëve me kartën e Dr. Vlerës', en: 'Model of the teeth with Dr. Vlera’s card', de: 'Zahnmodell mit der Karte von Dr. Vlera' }],
+  [whitening, { sq: 'Dhëmbët para dhe pas zbardhimit, me shkallën e ngjyrave', en: 'Teeth before and after whitening, with a shade guide', de: 'Zähne vor und nach dem Bleaching, mit Farbskala' }],
+  [bracesProgressWide, { sq: 'Modele ortodontike dhe aparat fiks gjatë trajtimit', en: 'Orthodontic models and fixed braces during treatment', de: 'Kieferorthopädische Modelle und feste Zahnspange während der Behandlung' }],
+  [alignerCase, { sq: 'Maskerina transparente në kutinë e saj', en: 'Clear aligner in its case', de: 'Transparenter Aligner in seiner Box' }],
+  [alignerHand, { sq: 'Një pacientje mban maskerinën e saj transparente', en: 'A patient holding her clear aligner', de: 'Eine Patientin hält ihren transparenten Aligner' }],
+  [narta, { sq: 'Trajtimi i fëmijëve me kujdes', en: 'Gentle, careful treatment for children', de: 'Behutsame Behandlung für Kinder' }],
+  [chairWindow, { sq: 'Kolltuk dentar pranë dritares', en: 'Dental chair by the window', de: 'Zahnarztstuhl am Fenster' }],
+  [baGapClosed, { sq: 'Para dhe pas: hapësira mes dhëmbëve të përparmë e mbyllur', en: 'Before and after: gap between the front teeth closed', de: 'Vorher und nachher: Lücke zwischen den Frontzähnen geschlossen' }],
+  [baCleaning, { sq: 'Para dhe pas: dhëmbët e poshtëm të pastruar nga gurëzat', en: 'Before and after: tartar removed from the lower teeth', de: 'Vorher und nachher: Zahnstein an den unteren Zähnen entfernt' }],
+  [baGapsClosed, { sq: 'Para dhe pas: hapësirat mes dhëmbëve të mbyllura', en: 'Before and after: gaps between the teeth closed', de: 'Vorher und nachher: Lücken zwischen den Zähnen geschlossen' }],
+  [baCrowns, { sq: 'Para dhe pas: dhëmbët e sipërm me kurora të reja', en: 'Before and after: new crowns on the upper teeth', de: 'Vorher und nachher: neue Kronen an den oberen Zähnen' }],
+  [baAligners, { sq: 'Para dhe pas: hapësira mes dhëmbëve të përparmë e mbyllur me maskerina', en: 'Before and after: front-tooth gap closed with clear aligners', de: 'Vorher und nachher: Frontzahnlücke mit Alignern geschlossen' }],
+  [baLowerArch, { sq: 'Para dhe pas: dhëmbët që mungonin në nofullën e poshtme, të zëvendësuar me protezë të pjesshme', en: 'Before and after: missing lower teeth replaced with a partial denture', de: 'Vorher und nachher: fehlende untere Zähne durch eine Teilprothese ersetzt' }],
+]);
 
 /**
  * Treatments are grouped in categories (e.g. Dental implants), following the clinic's price list.
@@ -40,7 +86,29 @@ export interface TreatmentCopy {
   steps?: { title: string; text: string }[];
   faq?: { q: string; a: string }[];
   seoDescription?: string;
+  /** "At a glance" box under the title: short answers, a few words each. */
+  facts?: TreatmentFacts;
+  /** "Who it's for": 3–5 short bullets. */
+  suitable?: string[];
+  /** Other ways to solve the same problem, each with one line on when it is the better choice. */
+  alternatives?: { name: string; text: string }[];
+  /** "Aftercare": 3–5 short practical bullets. */
+  aftercare?: string[];
+  /** Side-by-side comparison of the options (first column = row label). */
+  compare?: { columns: string[]; rows: { label: string; values: string[] }[] };
 }
+
+/** The four quick facts every treatment page answers. Labels come from t.treatmentPage.facts. */
+export interface TreatmentFacts {
+  /** How many visits and over what time, e.g. "2–3 visits over 2 weeks". */
+  visits: string;
+  anaesthesia: string;
+  recovery: string;
+  lasts: string;
+}
+
+/** Doctors who carry out a treatment; ids match src/data/team.ts. */
+export type DoctorId = 'dr-petriti' | 'dr-vlera';
 
 export interface SubTreatment {
   id: string;
@@ -64,8 +132,12 @@ export interface Service {
 export interface Treatment {
   id: string;
   image: ImageMetadata;
+  /** Which part of the hero photo stays in view when the frame crops it (CSS object-position). Defaults to centre. */
+  imageFocus?: string;
   /** Secondary image used inside the treatment page. */
   detailImage: ImageMetadata;
+  /** "Who treats you" on the page (also used by its sub-treatments). To be confirmed by the clinic. */
+  doctors: DoctorId[];
   copy: Record<Lang, TreatmentCopy>;
   children: SubTreatment[];
   services: Service[];
@@ -80,8 +152,9 @@ const page = (sub: string): Service => ({ sub });
 export const treatments: Treatment[] = [
   {
     id: 'fillings-root-canals',
-    image: treatmentCamera,
+    image: mirrorBlur,
     detailImage: instrumentsStill,
+    doctors: ['dr-vlera', 'dr-petriti'],
     copy: {
       sq: { slug: 'mbushjet-dhe-kanalet', name: 'Mbushjet dhe kanalet', summary: 'Trajtimi i kariesit dhe i dhëmbëve të infektuar.' },
       en: { slug: 'fillings-and-root-canals', name: 'Fillings & root canals', summary: 'Treating decay and infected teeth.' },
@@ -90,8 +163,6 @@ export const treatments: Treatment[] = [
     children: [
       {
         id: 'root-canal-treatment',
-        image: mirrorBlur,
-        detailImage: treatmentCamera,
         copy: {
           sq: { slug: 'sherimi-i-dhembit-me-kanale', name: 'Shërimi i dhëmbit me kanale', summary: 'Pastrimi dhe mbushja e kanaleve për të ruajtur dhëmbin.' },
           en: { slug: 'root-canal-treatment', name: 'Root canal treatment', summary: 'Cleaning and sealing the canals to save the tooth.' },
@@ -100,10 +171,11 @@ export const treatments: Treatment[] = [
       },
     ],
     services: [
-      svc(['Vizita specialistike', 'Ekzaminimi i dhëmbëve dhe plani i trajtimit.'], ['Specialist examination', 'A full check of your teeth and a treatment plan.'], ['Fachärztliche Untersuchung', 'Gründliche Untersuchung und Behandlungsplan.']),
+      svc(['Vizita specialistike', 'Ekzaminimi i dhëmbëve dhe plani i trajtimit.'], ['Specialist examination', 'A full check of your teeth and a treatment plan.'], ['Zahnärztliche Untersuchung', 'Gründliche Untersuchung und Behandlungsplan.']),
       svc(['Mbushje e përkohshme', 'Mbyll dhëmbin përkohësisht deri në trajtimin përfundimtar.'], ['Temporary filling', 'Seals the tooth until the final treatment.'], ['Provisorische Füllung', 'Verschließt den Zahn bis zur endgültigen Behandlung.']),
       svc(['Mbushje me kompozit', 'Mbushje në ngjyrën e dhëmbit për dhëmbët e përhershëm.'], ['Composite filling', 'A tooth-coloured filling for permanent teeth.'], ['Kompositfüllung', 'Zahnfarbene Füllung für bleibende Zähne.']),
-      svc(['Mbushje me kompozit OM, OD, MOD', 'Për kavitete që përfshijnë dy ose tri sipërfaqe të dhëmbit.'], ['Composite filling (OM, OD, MOD)', 'For cavities that reach two or three surfaces of the tooth.'], ['Kompositfüllung (OM, OD, MOD)', 'Für Defekte an zwei oder drei Zahnflächen.']),
+      // The clinic's price list writes these as OM, OD, MOD (standard notation: MO, DO, MOD).
+      svc(['Mbushje me kompozit në 2–3 sipërfaqe', 'Për kavitete që përfshijnë dy ose tri sipërfaqe të dhëmbit.'], ['Composite filling, 2–3 surfaces', 'For cavities that reach two or three surfaces of the tooth.'], ['Kompositfüllung, 2–3 Flächen', 'Für Defekte an zwei oder drei Zahnflächen.']),
       svc(['Shërimi i dhëmbit me kanale', 'Pastrimi dhe mbushja e kanaleve kur nervi është i prekur.'], ['Root canal treatment', 'Cleaning and filling the canals when the nerve is affected.'], ['Wurzelkanalbehandlung', 'Reinigung und Füllung der Kanäle bei betroffenem Nerv.'], 'root-canal-treatment'),
       svc(['Shërimi i proceseve periapikale', 'Trajtimi i infeksionit në majën e rrënjës.'], ['Treatment of periapical lesions', 'Treating infection at the tip of the root.'], ['Behandlung periapikaler Entzündungen', 'Behandlung von Entzündungen an der Wurzelspitze.'], 'root-canal-treatment'),
       svc(['Nxjerrja e trupit të huaj nga kanali', 'Heqja e një instrumenti ose materiali të mbetur në kanal.'], ['Removing a foreign body from a canal', 'Removing a broken instrument or old material from the canal.'], ['Entfernung eines Fremdkörpers aus dem Kanal', 'Entfernung eines Instrumentenfragments oder alten Materials.'], 'root-canal-treatment'),
@@ -112,8 +184,9 @@ export const treatments: Treatment[] = [
   },
   {
     id: 'periodontology',
-    image: gumCarePhoto,
-    detailImage: instrumentsStill,
+    image: cleaningPhoto,
+    detailImage: baCleaning,
+    doctors: ['dr-vlera', 'dr-petriti'],
     copy: {
       sq: { slug: 'pastrimi-dhe-mishrat', name: 'Pastrimi dhe mishrat', summary: 'Pastrimi profesional dhe kujdesi për mishrat.' },
       en: { slug: 'cleaning-and-gum-care', name: 'Cleaning & gum care', summary: 'Professional cleaning and care for the gums.' },
@@ -122,15 +195,17 @@ export const treatments: Treatment[] = [
     children: [],
     services: [
       svc(['Largimi i depozitave të forta (gurëzave)', 'Heqja e gurëzave mbi dhe nën mishrat.'], ['Scaling (tartar removal)', 'Removing hard deposits above and below the gum line.'], ['Zahnsteinentfernung', 'Entfernung harter Beläge über und unter dem Zahnfleisch.']),
-      svc(['Air Flow', 'Pastrim me pluhur dhe ujë që heq njollat dhe pllakën.'], ['Air Flow', 'Polishing with powder and water to remove stains and plaque.'], ['Air Flow', 'Pulverstrahlreinigung gegen Verfärbungen und Beläge.']),
+      svc(['Pastrimi me pluhur polirues (air-polishing)', 'Pastrim me pluhur dhe ujë që heq njollat dhe pllakën.'], ['Air-polishing', 'Polishing with powder and water to remove stains and plaque.'], ['Pulverstrahlreinigung (Air-Polishing)', 'Entfernt Verfärbungen und Beläge mit Pulver und Wasser.']),
       svc(['Kyretazha e xhepave periodontalë', 'Pastrimi i thellë i rrënjëve nën mishrat.'], ['Periodontal pocket curettage', 'Deep cleaning of the roots below the gum line.'], ['Kürettage der Zahnfleischtaschen', 'Tiefenreinigung der Wurzeloberflächen unter dem Zahnfleisch.']),
       svc(['Kyretazha kirurgjike e xhepave', 'Për xhepa të thellë, me hapje të kujdesshme të mishit.'], ['Surgical pocket curettage', 'For deep pockets, with the gum carefully opened.'], ['Chirurgische Kürettage', 'Bei tiefen Taschen, mit schonender Eröffnung des Zahnfleischs.']),
     ],
   },
   {
     id: 'oral-surgery',
-    image: surgeryClinic,
-    detailImage: instrumentsStill,
+    image: surgery,
+    // Dr. Petrit's portrait is shown in "Who treats you" on this page
+    detailImage: handpieces,
+    doctors: ['dr-petriti'],
     copy: {
       sq: { slug: 'nxjerrja-e-dhembeve-dhe-kirurgjia', name: 'Nxjerrja e dhëmbëve dhe kirurgjia', summary: 'Nxjerrja e dhëmbëve dhe ndërhyrje të tjera kirurgjikale në gojë.' },
       en: { slug: 'extractions-and-oral-surgery', name: 'Extractions & oral surgery', summary: 'Tooth extractions and other surgical procedures in the mouth.' },
@@ -155,11 +230,11 @@ export const treatments: Treatment[] = [
       svc(['Nxjerrja kirurgjike e dhëmbëve të impaktuar', 'Dhëmbë të ngulur në kockë, të hequr me metodë kirurgjikale.'], ['Surgical removal of impacted teeth', 'Teeth trapped in the bone, removed surgically.'], ['Operative Entfernung retinierter Zähne', 'Im Knochen verlagerte Zähne, chirurgisch entfernt.']),
       svc(['Nxjerrja e rrënjës së mbetur', 'Heqja kirurgjikale e rrënjëve që kanë mbetur në kockë.'], ['Removal of a retained root', 'Surgically removing roots left in the bone.'], ['Entfernung von Wurzelresten', 'Chirurgische Entfernung verbliebener Wurzeln.']),
       svc(['Frenektomia e buzës dhe e gjuhës', 'Lirimi i frenulumit të shkurtër të buzës ose të gjuhës.'], ['Lip and tongue frenectomy', 'Releasing a short lip or tongue tie.'], ['Frenektomie', 'Lösen eines zu kurzen Lippen- oder Zungenbändchens.']),
-      svc(['Incizioni dhe drenazha intraorale', 'Hapja dhe pastrimi i një absesi brenda gojës.'], ['Intraoral incision and drainage', 'Opening and draining an abscess inside the mouth.'], ['Intraorale Inzision und Drainage', 'Eröffnung und Entlastung eines Abszesses im Mund.']),
-      svc(['Incizioni ekstraoral', 'Drenazha e absesit nga jashtë, kur nevojitet.'], ['Extraoral incision', 'Draining an abscess from outside the mouth when needed.'], ['Extraorale Inzision', 'Abszessentlastung von außen, wenn nötig.']),
-      svc(['Apikotomia', 'Heqja e majës së infektuar të rrënjës, te dhëmbët e përparmë dhe të pasmë.'], ['Apicoectomy', 'Removing an infected root tip, on front and back teeth.'], ['Wurzelspitzenresektion', 'Entfernung einer entzündeten Wurzelspitze, an Front- und Seitenzähnen.']),
-      svc(['Apikotomia me mbushje retrograde', 'Heqja e majës së rrënjës dhe mbyllja e kanalit nga maja.'], ['Apicoectomy with retrograde filling', 'Removing the root tip and sealing the canal from the tip.'], ['Wurzelspitzenresektion mit retrograder Füllung', 'Entfernung der Wurzelspitze und Verschluss des Kanals von der Spitze aus.']),
-      svc(['Heqja e cistave dentogjene', 'Heqja e cistave në nofull që lidhen me dhëmbët.'], ['Removal of dental cysts', 'Removing jaw cysts that start from a tooth.'], ['Entfernung von Kieferzysten', 'Entfernung zahnbedingter Zysten im Kiefer.']),
+      svc(['Incizioni dhe drenazha intraorale', 'Hapja dhe pastrimi i një abscesi brenda gojës.'], ['Intraoral incision and drainage', 'Opening and draining an abscess inside the mouth.'], ['Intraorale Inzision und Drainage', 'Eröffnung und Entlastung eines Abszesses im Mund.']),
+      svc(['Incizioni ekstraoral', 'Drenazha e abscesit nga jashtë, kur nevojitet.'], ['Extraoral incision', 'Draining an abscess from outside the mouth when needed.'], ['Extraorale Inzision', 'Abszessentlastung von außen, wenn nötig.']),
+      svc(['Apikoektomia', 'Heqja e majës së infektuar të rrënjës, te dhëmbët e përparmë dhe të pasmë.'], ['Apicoectomy', 'Removing an infected root tip, on front and back teeth.'], ['Wurzelspitzenresektion', 'Entfernung einer entzündeten Wurzelspitze, an Front- und Seitenzähnen.']),
+      svc(['Apikoektomia me mbushje retrograde', 'Heqja e majës së rrënjës dhe mbyllja e kanalit nga maja.'], ['Apicoectomy with retrograde filling', 'Removing the root tip and sealing the canal from the tip.'], ['Wurzelspitzenresektion mit retrograder Füllung', 'Entfernung der Wurzelspitze und Verschluss des Kanals von der Spitze aus.']),
+      svc(['Heqja e kisteve dentogjene', 'Heqja e kisteve në nofull që lidhen me dhëmbët.'], ['Removal of dental cysts', 'Removing jaw cysts that start from a tooth.'], ['Entfernung von Kieferzysten', 'Entfernung zahnbedingter Zysten im Kiefer.']),
       svc(['Kortikotomia', 'Ndërhyrje e vogël në kockë, shpesh për të ndihmuar lëvizjen ortodontike.'], ['Corticotomy', 'A minor bone procedure, often to help orthodontic tooth movement.'], ['Kortikotomie', 'Kleiner Knocheneingriff, oft zur Unterstützung der kieferorthopädischen Zahnbewegung.']),
       svc(['Modelimi i kreshtës alveolare', 'Formësimi i kockës, p.sh. para protezës ose implantit.'], ['Alveolar ridge shaping', 'Shaping the bone ridge, for example before a denture or implant.'], ['Modellierung des Kieferkamms', 'Formung des Kieferkamms, z. B. vor einer Prothese oder einem Implantat.']),
     ],
@@ -167,7 +242,9 @@ export const treatments: Treatment[] = [
   {
     id: 'implants',
     image: implantModel,
-    detailImage: treatmentCamera,
+    detailImage: surgery,
+    // Dr. Petrit places the implant, Dr. Vlera makes the crown on it
+    doctors: ['dr-petriti', 'dr-vlera'],
     copy: {
       sq: { slug: 'implantet-dentare', name: 'Implantet dentare', summary: 'Zëvendësimi i dhëmbëve që mungojnë.' },
       en: { slug: 'dental-implants', name: 'Dental implants', summary: 'Replacing missing teeth.' },
@@ -176,6 +253,7 @@ export const treatments: Treatment[] = [
     children: [
       {
         id: 'single-implant',
+        image: implantTeal,
         copy: {
           sq: { slug: 'implanti-i-vetem', name: 'Implanti i vetëm', summary: 'Një implant dhe një kurorë për një dhëmb që mungon.' },
           en: { slug: 'single-implants', name: 'Single implants', summary: 'One implant and one crown for a single missing tooth.' },
@@ -192,7 +270,10 @@ export const treatments: Treatment[] = [
   {
     id: 'crowns-bridges',
     image: crownsPhoto,
-    detailImage: implantModel,
+    // Keep the bridge (lower right) in frame when the photo is cropped
+    imageFocus: '70% 75%',
+    detailImage: baCrowns,
+    doctors: ['dr-vlera'],
     copy: {
       sq: { slug: 'kurorat-dhe-urat', name: 'Kurorat dhe urat', summary: 'Restaurimi i dhëmbëve të dëmtuar ose që mungojnë.' },
       en: { slug: 'crowns-and-bridges', name: 'Crowns & bridges', summary: 'Restoring damaged or missing teeth.' },
@@ -230,15 +311,16 @@ export const treatments: Treatment[] = [
       svc(['Kurora të përkohshme', 'Mbrojnë dhëmbin derisa të gatitet kurora përfundimtare.'], ['Temporary crowns', 'Protect the tooth until the final crown is ready.'], ['Provisorische Kronen', 'Schützen den Zahn bis zur endgültigen Krone.']),
       svc(['Rindërtim protetik me kunj', 'Përforcimi i dhëmbit të trajtuar me kanale para kurorës.'], ['Post build-up', 'Reinforcing a root-treated tooth before a crown.'], ['Stiftaufbau', 'Verstärkung eines wurzelbehandelten Zahns vor der Krone.']),
       svc(['Rindërtim i derdhur ose prej zirkoni', 'Bazë e punuar me porosi nga metali ose zirkoni, për dhëmbë shumë të dëmtuar.'], ['Cast or zirconia core', 'A custom metal or zirconia core for badly damaged teeth.'], ['Gegossener oder Zirkon-Stumpfaufbau', 'Individueller Aufbau aus Metall oder Zirkon für stark zerstörte Zähne.']),
-      svc(['Kurora metal-porcelan', 'Edhe pa nikel, me metal të printuar 3D ose të sinterizuar me lazer.'], ['Metal-ceramic crowns', 'Also nickel-free, with a 3D-printed or laser-sintered metal base.'], ['Metallkeramikkronen', 'Auch nickelfrei, mit 3D-gedrucktem oder lasergesintertem Gerüst.'], 'metal-ceramic-crowns'),
+      svc(['Kurora metal-qeramike', 'Edhe pa nikel, me metal të printuar 3D ose të sinterizuar me lazer.'], ['Metal-ceramic crowns', 'Also nickel-free, with a 3D-printed or laser-sintered metal base.'], ['Metallkeramikkronen', 'Auch nickelfrei, mit 3D-gedrucktem oder lasergesintertem Gerüst.'], 'metal-ceramic-crowns'),
       page('zirconia-crowns'),
       page('emax-crowns'),
     ],
   },
   {
     id: 'dentures',
-    image: patientMirror,
-    detailImage: mirrorBlur,
+    image: prostheticsModel,
+    detailImage: baLowerArch,
+    doctors: ['dr-vlera'],
     copy: {
       sq: { slug: 'protezat', name: 'Protezat', summary: 'Dhëmbë të lëvizshëm në vend të dhëmbëve që mungojnë.' },
       en: { slug: 'dentures', name: 'Dentures', summary: 'Removable replacements for missing teeth.' },
@@ -249,14 +331,15 @@ export const treatments: Treatment[] = [
       svc(['Riparimi i protezës', 'Rregullimi i një proteze të thyer ose të dëmtuar.'], ['Denture repair', 'Fixing a broken or damaged denture.'], ['Prothesenreparatur', 'Reparatur einer gebrochenen oder beschädigten Prothese.']),
       svc(['Protezë me dhëmbë akrilikë', 'Protezë e plotë ose e pjesshme me dhëmbë akrilikë.'], ['Denture with acrylic teeth', 'A full or partial denture with acrylic teeth.'], ['Prothese mit Kunststoffzähnen', 'Voll- oder Teilprothese mit Kunststoffzähnen.']),
       svc(['Protezë me dhëmbë porcelani', 'Dhëmbë porcelani, më rezistentë ndaj konsumimit.'], ['Denture with porcelain teeth', 'Porcelain teeth that resist wear better.'], ['Prothese mit Porzellanzähnen', 'Porzellanzähne, widerstandsfähiger gegen Abnutzung.']),
-      svc(['Protezë skeletore', 'Protezë e pjesshme mbi një skelet të hollë metalik.'], ['Skeletal partial denture', 'A partial denture on a thin metal framework.'], ['Modellgussprothese', 'Teilprothese auf einem dünnen Metallgerüst.']),
-      svc(['Protezë Valplast (elastike)', 'Protezë e pjesshme fleksibile, pa metal.'], ['Valplast flexible denture', 'A flexible, metal-free partial denture.'], ['Valplast-Prothese (flexibel)', 'Flexible, metallfreie Teilprothese.']),
+      svc(['Protezë skeletike', 'Protezë e pjesshme mbi një skelet të hollë metalik.'], ['Skeletal partial denture', 'A partial denture on a thin metal framework.'], ['Modellgussprothese', 'Teilprothese auf einem dünnen Metallgerüst.']),
+      svc(['Protezë fleksibile', 'Protezë e pjesshme fleksibile, pa metal.'], ['Flexible denture', 'A flexible, metal-free partial denture.'], ['Flexible Prothese', 'Flexible, metallfreie Teilprothese.']),
     ],
   },
   {
     id: 'aesthetics',
-    image: patientMirror,
-    detailImage: roomArt,
+    image: veneerShades,
+    detailImage: baGapClosed,
+    doctors: ['dr-vlera'],
     copy: {
       sq: { slug: 'estetika-dhe-zbardhimi', name: 'Estetika dhe zbardhimi', summary: 'Zbardhimi, fasetat dhe pamja e buzëqeshjes.' },
       en: { slug: 'aesthetic-dentistry-and-whitening', name: 'Aesthetic dentistry & whitening', summary: 'Whitening, veneers and the look of your smile.' },
@@ -265,8 +348,9 @@ export const treatments: Treatment[] = [
     children: [
       {
         id: 'teeth-whitening',
-        image: patientMirror,
-        detailImage: treatmentCamera,
+        image: whiteSmile,
+        // The clinic's own result, with the shade guide
+        detailImage: whitening,
         copy: {
           sq: { slug: 'zbardhimi-i-dhembeve', name: 'Zbardhimi i dhëmbëve', summary: 'Zbardhim profesional i ngjyrës natyrale të dhëmbëve.' },
           en: { slug: 'teeth-whitening', name: 'Teeth whitening', summary: 'Professional lightening of your natural tooth colour.' },
@@ -283,6 +367,7 @@ export const treatments: Treatment[] = [
       },
       {
         id: 'composite-veneers',
+        detailImage: baGapsClosed,
         copy: {
           sq: { slug: 'fasetat-kompozite', name: 'Fasetat kompozite', summary: 'Faseta nga materiali kompozit, të modeluara drejtpërdrejt në dhëmb.' },
           en: { slug: 'composite-veneers', name: 'Composite veneers', summary: 'Composite resin veneers shaped directly on the tooth.' },
@@ -302,8 +387,11 @@ export const treatments: Treatment[] = [
   },
   {
     id: 'orthodontics',
-    image: bracesProgress,
-    detailImage: chairWindow,
+    image: alignerHand,
+    // Portrait photo: keep the aligner in the middle of wide crops
+    imageFocus: '50% 52%',
+    detailImage: baAligners,
+    doctors: ['dr-vlera', 'dr-petriti'],
     copy: {
       sq: { slug: 'ortodoncia', name: 'Ortodoncia', summary: 'Drejtimi i dhëmbëve dhe i kafshimit.' },
       en: { slug: 'orthodontics', name: 'Orthodontics', summary: 'Straightening teeth and correcting the bite.' },
@@ -314,7 +402,7 @@ export const treatments: Treatment[] = [
         id: 'braces',
         image: bracesProgressWide,
         copy: {
-          sq: { slug: 'aparatet-fikse', name: 'Aparatet fikse', summary: 'Aparate ortodontike fikse me brikete metalike ose porcelani.' },
+          sq: { slug: 'aparatet-fikse', name: 'Aparatet fikse', summary: 'Aparate ortodontike fikse me braketa metalike ose porcelani.' },
           en: { slug: 'braces', name: 'Braces', summary: 'Fixed orthodontic braces with metal or ceramic brackets.' },
           de: { slug: 'feste-zahnspangen', name: 'Feste Zahnspangen', summary: 'Festsitzende Zahnspangen mit Metall- oder Keramikbrackets.' },
         },
@@ -322,10 +410,9 @@ export const treatments: Treatment[] = [
       {
         // Id kept for its animation (public/media/treatments/invisalign.*); the page is about clear aligners in general.
         id: 'invisalign',
-        image: alignerHand,
-        imageFocus: '50% 70%',
+        image: alignerCase,
         copy: {
-          sq: { slug: 'maskerinat-transparente', name: 'Maskerinat transparente', summary: 'Mbajtëse transparente, pothuajse të padukshme.' },
+          sq: { slug: 'maskerinat-transparente', name: 'Maskerinat transparente', summary: 'Maskerina transparente, pothuajse të padukshme.' },
           en: { slug: 'clear-aligners', name: 'Clear aligners', summary: 'Clear, almost invisible aligners.' },
           de: { slug: 'transparente-aligner', name: 'Transparente Aligner', summary: 'Transparente, nahezu unsichtbare Schienen.' },
         },
@@ -333,17 +420,21 @@ export const treatments: Treatment[] = [
     ],
     services: [
       svc(['Aparat ortodontik i lëvizshëm', 'Aparat që hiqet e vihet, shpesh për fëmijët.'], ['Removable orthodontic appliance', 'A brace you can take out, often used for children.'], ['Herausnehmbare Zahnspange', 'Ein herausnehmbares Gerät, häufig bei Kindern.']),
-      svc(['Aparat fiks me brikete metalike', 'Brikete metalike të ngjitura në dhëmbë, për një nofull.'], ['Fixed braces with metal brackets', 'Metal brackets bonded to the teeth, per jaw.'], ['Feste Zahnspange mit Metallbrackets', 'Metallbrackets auf den Zähnen, pro Kiefer.'], 'braces'),
-      svc(['Aparat fiks me brikete porcelani', 'Brikete në ngjyrën e dhëmbit, më pak të dukshme.'], ['Fixed braces with ceramic brackets', 'Tooth-coloured brackets that are less visible.'], ['Feste Zahnspange mit Keramikbrackets', 'Zahnfarbene, unauffälligere Brackets.'], 'braces'),
-      svc(['Vendosja e briketës ose e unazës', 'Zëvendësimi i një brikete, vendosja e unazës ose ndërhyrje ortodontike.'], ['Bracket, band or adjustment', 'Replacing a bracket, fitting a band or an orthodontic adjustment.'], ['Bracket, Band oder Anpassung', 'Ersatz eines Brackets, Setzen eines Bandes oder Nachjustierung.']),
+      svc(['Aparat fiks me braketa metalike', 'Braketa metalike të ngjitura në dhëmbë, për një nofull.'], ['Fixed braces with metal brackets', 'Metal brackets bonded to the teeth, per jaw.'], ['Feste Zahnspange mit Metallbrackets', 'Metallbrackets auf den Zähnen, pro Kiefer.'], 'braces'),
+      svc(['Aparat fiks me braketa porcelani', 'Braketa në ngjyrën e dhëmbit, më pak të dukshme.'], ['Fixed braces with ceramic brackets', 'Tooth-coloured brackets that are less visible.'], ['Feste Zahnspange mit Keramikbrackets', 'Zahnfarbene, unauffälligere Brackets.'], 'braces'),
+      svc(['Vendosja e braketës ose e unazës', 'Zëvendësimi i një brakete, vendosja e unazës ose ndërhyrje ortodontike.'], ['Bracket, band or adjustment', 'Replacing a bracket, fitting a band or an orthodontic adjustment.'], ['Bracket, Band oder Anpassung', 'Ersatz eines Brackets, Setzen eines Bandes oder Nachjustierung.']),
       page('invisalign'),
       svc(['Folia për bruksizëm', 'Mbrojtëse nate për ata që shtrëngojnë ose kërcasin dhëmbët.'], ['Bruxism splint', 'A night guard for people who clench or grind their teeth.'], ['Knirscherschiene', 'Eine Nachtschiene bei Zähnepressen oder -knirschen.']),
     ],
   },
   {
     id: 'children',
-    image: chairWindow,
-    detailImage: patientMirror,
+    // The doctors' daughter Narta: the only child shown on the site.
+    image: narta,
+    // Portrait photo: keep her face and the teeth model in wide crops
+    imageFocus: '50% 45%',
+    detailImage: chairWindow,
+    doctors: ['dr-vlera', 'dr-petriti'],
     copy: {
       sq: { slug: 'dentistria-per-femije', name: 'Dentistria për fëmijë', summary: 'Kujdes dhe parandalim për dhëmbët e fëmijëve.' },
       en: { slug: 'childrens-dentistry', name: 'Children’s dentistry', summary: 'Care and prevention for children’s teeth.' },
@@ -352,7 +443,7 @@ export const treatments: Treatment[] = [
     children: [],
     services: [
       svc(['Fluorizimi i dhëmbëve', 'Llak me fluor që forcon smaltin.'], ['Fluoride application', 'A fluoride varnish that strengthens the enamel.'], ['Fluoridierung', 'Fluoridlack, der den Zahnschmelz stärkt.']),
-      svc(['Vulosja e fisurave (silanimi)', 'Mbyllja e brazdave të dhëmbëve për të parandaluar kariesin.'], ['Fissure sealants', 'Sealing the grooves of the teeth to help prevent decay.'], ['Fissurenversiegelung', 'Versiegelung der Zahnfurchen zum Schutz vor Karies.']),
+      svc(['Vulosja e fisurave (vendosja e silantëve)', 'Mbyllja e brazdave të dhëmbëve për të parandaluar kariesin.'], ['Fissure sealants', 'Sealing the grooves of the teeth to help prevent decay.'], ['Fissurenversiegelung', 'Versiegelung der Zahnfurchen zum Schutz vor Karies.']),
       svc(['Mbushja e dhëmbëve të qumështit', 'Trajtimi i kariesit te dhëmbët e qumështit.'], ['Fillings in baby teeth', 'Treating decay in baby teeth.'], ['Füllungen an Milchzähnen', 'Behandlung von Karies an Milchzähnen.']),
       svc(['Pulpektomia e dhëmbëve të qumështit', 'Trajtimi i nervit të një dhëmbi qumështi.'], ['Pulpectomy of baby teeth', 'Treating the nerve of a baby tooth.'], ['Pulpektomie an Milchzähnen', 'Behandlung des Nervs eines Milchzahns.']),
       svc(['Nxjerrja e dhëmbëve të qumështit', 'Heqja e kujdesshme e dhëmbëve të qumështit kur është e nevojshme.'], ['Baby tooth extraction', 'Gentle removal of baby teeth when needed.'], ['Entfernung von Milchzähnen', 'Schonende Entfernung von Milchzähnen, wenn nötig.']),

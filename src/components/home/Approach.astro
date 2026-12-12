@@ -1,22 +1,31 @@
 ---
 import { Image } from 'astro:assets';
+import Arrow from '../Arrow.astro';
 import { useT, type Lang } from '../../i18n';
-import room from '../../assets/photos/room-light.jpg';
-import step1 from '../../assets/photos/patient-mirror.jpg';
-import step2 from '../../assets/photos/implant-model.jpg';
-import step3 from '../../assets/photos/surgery-clinic.webp';
+import { links } from '../../config/site';
+// The clinic's own room: Dr. Vlera shows a patient her new smile (the patient agreed to this photo).
+// Then one photo per step, none with faces: the X-ray and model on the desk where the talk happens,
+// an implant model for the plan, and the treatment itself in the clinic.
+import room from '../../assets/clinic/patient-mirror.jpg';
+import step1 from '../../assets/stock/consultation-desk.jpg';
+import step2 from '../../assets/stock/implant-model-white.jpg';
+import step3 from '../../assets/clinic/surgery.jpg';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
-const stepImages = [step1, step2, step3];
-const total = String(t.approach.steps.length).padStart(2, '0');
+// Which part of each photo stays in view in the card frame (CSS object-position)
+const stepImages = [
+  { img: step1, focus: '50% 50%' },
+  { img: step2, focus: '50% 50%' },
+  { img: step3, focus: '50% 30%' },
+];
 ---
 
 <section class="approach" aria-labelledby="approach-title">
   <div class="expand on-dark" data-expand>
     <div class="expand-frame">
-      <Image src={room} alt="" widths={[800, 1200, 1600, 2000, 2400]} sizes="100vw" />
+      <Image src={room} alt={t.approach.imageAlt} widths={[800, 1200, 1600, 2000, 2400]} sizes="100vw" />
       <div class="expand-shade" aria-hidden="true"></div>
     </div>
     <div class="expand-text container">
@@ -25,34 +34,37 @@ const total = String(t.approach.steps.length).padStart(2, '0');
     </div>
   </div>
 
-  <div class="steps section container" data-steps>
-    <div class="grid">
-      <div class="steps-media">
-        <div class="steps-frame media">
-          {stepImages.map((img, i) => (
-            <div class={`step-img${i === 0 ? ' is-active' : ''}`} data-step-image>
-              <Image src={img} alt="" widths={[600, 900, 1300]} sizes="(max-width: 760px) 100vw, 45vw" />
-            </div>
-          ))}
-        </div>
-        <p class="steps-count index-num" aria-hidden="true">
-          <span data-step-current>01</span> / {total}
-        </p>
+  <!-- The first visit in three steps, all readable at once: photo, numbered marker on one line, title, text -->
+  <div class="steps section container">
+    <header class="head">
+      <div>
+        <p class="label" data-reveal="fade">{t.approach.stepsLabel}</p>
+        <h3 id="steps-title" class="h2" data-split>{t.approach.stepsHeading}</h3>
       </div>
+      <a class="link link--crimson" href={links.tel} data-book data-reveal="fade">{t.common.book}<Arrow /></a>
+    </header>
 
-      <ol class="steps-list">
-        {t.approach.steps.map((s, i) => (
-          <li class={`step${i === 0 ? ' is-active' : ''}`} data-step>
-            <span class="index-num">{String(i + 1).padStart(2, '0')}</span>
-            <h3 class="h2 step-title">{s.title}</h3>
-            <p class="lead">{s.text}</p>
-            <div class="step-img-mobile media">
-              <Image src={stepImages[i]} alt="" widths={[600, 900]} sizes="100vw" />
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
+    <ol class="step-list" role="list">
+      {t.approach.steps.map((s, i) => (
+        <li class="step" data-reveal="fade">
+          <div class="step-media media">
+            <Image
+              src={stepImages[i].img}
+              alt=""
+              style={`object-position: ${stepImages[i].focus}`}
+              widths={[500, 800, 1100]}
+              sizes="(max-width: 760px) 100vw, 30vw"
+            />
+          </div>
+          <div class="step-marker" aria-hidden="true">
+            <span class="step-num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="step-line"></span>
+          </div>
+          <h4 class="step-title">{s.title}</h4>
+          <p class="step-text">{s.text}</p>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>
 
@@ -62,13 +74,14 @@ const total = String(t.approach.steps.length).padStart(2, '0');
   }
 
   /* Expanding image */
+  /* The statement sits low on the left, so the faces in the photo stay clear */
   .expand {
     position: relative;
     height: 100vh;
     height: 100svh;
     overflow: hidden;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     color: var(--paper);
   }
   .expand-frame {
@@ -81,112 +94,128 @@ const total = String(t.approach.steps.length).padStart(2, '0');
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 40%;
   }
+  /* Dark only along the bottom, where the text is; the people above stay bright */
   .expand-shade {
     position: absolute;
     inset: 0;
-    background: rgb(14 12 12 / 0.42);
+    background: linear-gradient(to top, rgb(14 12 12 / 0.78) 0%, rgb(14 12 12 / 0.45) 32%, rgb(14 12 12 / 0) 62%);
   }
   .expand-text {
     position: relative;
     z-index: 2;
     display: grid;
-    gap: 32px;
-    justify-items: center;
-    text-align: center;
+    gap: 24px;
+    justify-items: start;
+    padding-bottom: clamp(40px, 8vh, 88px);
   }
   .expand-text .h1 {
-    max-width: 16em;
+    max-width: 14em;
     font-weight: 300;
     color: var(--paper);
   }
 
-  /* Sticky steps */
-  .steps {
-    padding-block: clamp(40px, 4vw, 64px);
+  /* Steps */
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px 32px;
+    flex-wrap: wrap;
+    margin-bottom: clamp(32px, 4vw, 56px);
   }
-  .steps .grid {
-    align-items: start;
-  }
-  .steps-media {
-    grid-column: 1 / span 6;
-    position: sticky;
-    top: calc(var(--header-h) + 24px);
+  .head > div {
     display: grid;
-    gap: 16px;
+    gap: 28px;
   }
-  .steps-frame {
-    height: min(60vh, 560px);
-  }
-  .step-img {
-    position: absolute;
-    inset: 0;
-    clip-path: inset(100% 0 0 0);
-    transition: clip-path 1.2s var(--ease-in-out);
-  }
-  .step-img:global(.is-active) {
-    clip-path: inset(0 0 0 0);
-  }
-  .step-img :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .steps-list {
-    grid-column: 8 / span 4;
+  .step-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--col-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
   .step {
-    min-height: min(40vh, 400px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 20px;
-    border-top: 1px solid var(--line);
-    opacity: 0.28;
-    transition: opacity 0.8s var(--ease);
+    display: grid;
+    align-content: start;
+    gap: 14px;
   }
-  .step:global(.is-active) {
-    opacity: 1;
+  .step-media {
+    aspect-ratio: 4 / 3;
+    margin-bottom: 14px;
+  }
+  .step-media :global(img) {
+    transition: transform 1.2s var(--ease);
+  }
+  .step:hover .step-media :global(img) {
+    transform: scale(1.04);
+  }
+  /* Number in a ring, with a line running on to the next step */
+  .step-marker {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .step-num {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--crimson);
+    border-radius: 50%;
+    color: var(--crimson);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .step-line {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+    /* Reaches across the gap to the next step's marker */
+    margin-right: calc(-1 * var(--col-gap));
+  }
+  .step:last-child .step-line {
+    margin-right: 0;
   }
   .step-title {
+    font-size: var(--fs-h3);
     font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    margin-top: 6px;
   }
-  .step-img-mobile {
-    display: none;
-  }
-
-  /* Without motion the steps are a plain readable list */
-  :global(html:not(.motion)) .step {
-    opacity: 1;
+  .step-text {
+    color: var(--muted);
+    max-width: 36ch;
   }
 
   @media (max-width: 760px) {
     .expand {
       height: 88svh;
     }
-    .expand-text {
-      justify-items: start;
-      text-align: left;
+    /* Portrait crop: keep the patient's face in frame */
+    .expand-frame :global(img) {
+      object-position: 36% 50%;
     }
     .expand-text .h1 {
       font-size: clamp(2rem, 8.6vw, 2.5rem);
     }
-    .steps-media {
-      display: none;
+    /* One column: each step is photo, marker, title, text; the line runs down to the next step */
+    .step-list {
+      grid-template-columns: 1fr;
+      row-gap: 48px;
     }
-    .steps-list {
-      grid-column: 1 / -1;
+    .step-media {
+      aspect-ratio: 16 / 10;
     }
-    .step {
-      min-height: 0;
-      opacity: 1;
-      padding: 40px 0 8px;
-      gap: 16px;
-    }
-    .step-img-mobile {
-      display: block;
-      aspect-ratio: 4 / 3;
-      margin-top: 12px;
+    .step-line,
+    .step:last-child .step-line {
+      margin-right: 0;
     }
   }
 </style>

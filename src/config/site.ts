@@ -16,18 +16,21 @@ export const site = {
   },
   email: 'klinikadentaredrpetritidrvlera@gmail.com',
   address: {
-    line1: 'Rruga Muharrem Fejza, Royal City, Lamela B, nr. 3',
-    line2: '10000 Prishtinë, Kosovë',
+    // The street stays in Albanian (as on signs and maps); the city line follows the page language.
+    // Non-breaking spaces keep "Lamela B, nr. 3" together on narrow screens
+    line1: 'Rruga Muharrem Fejza, Royal City, Lamela B, nr. 3',
+    line2: { sq: '10000 Prishtinë, Kosovë', en: '10000 Prishtina, Kosovo', de: '10000 Prishtina, Kosovo' },
   },
   // Exact location of the clinic (latitude,longitude), used for the embedded map and the
   // "open in Google Maps" link. The embed is centred here, where the site draws its own red dot.
   mapQuery: '42.646378,21.172317',
 
-  // Opening hours. `days` keys are translated in src/i18n.
+  // Opening hours, confirmed by the clinic. `days` keys are translated in src/i18n.
+  // `byAppointment` adds the "appointments recommended" note under that day.
   hours: [
-    { days: 'weekdays', time: '[[08:00–20:00]]' },
-    { days: 'saturday', time: '[[09:00–15:00]]' },
-    { days: 'sunday', time: 'closed' },
+    { days: 'weekdays', time: '10:00–19:00', byAppointment: false },
+    { days: 'saturday', time: '11:00–14:00', byAppointment: true },
+    { days: 'sunday', time: 'closed', byAppointment: false },
   ],
 
   social: {
@@ -39,6 +42,9 @@ export const site = {
   // OFF for now: every "Book appointment" button just calls the clinic's phone number.
   // Set to `true` to bring the form back — all its code is kept untouched.
   onlineBooking: false,
+
+  // Photographer of the Prishtina photos (src/assets/photos/prishtina-*.jpg), credited on the page.
+  cityPhotoCredit: 'Vlera Hoxha',
 
   // Introductory clinic video. Leave `src` empty until the clinic supplies the file (e.g. /video/klinika.mp4).
   video: { src: '' },

@@ -3,8 +3,9 @@ import { Image } from 'astro:assets';
 import Arrow from './Arrow.astro';
 import Icon from './Icon.astro';
 import { useT, type Lang } from '../i18n';
-import { links } from '../config/site';
-import bg from '../assets/photos/mirror-blur.jpg';
+import { links, site } from '../config/site';
+// Prishtina at golden hour: ends every page on the city, just before the contact details.
+import bg from '../assets/photos/prishtina-golden-hour.jpg';
 
 interface Props {
   lang: Lang;
@@ -20,10 +21,11 @@ const text = Astro.props.text ?? t.cta.text;
 <section class="cta on-dark" aria-labelledby="cta-title">
   <div class="bg media">
     <div data-parallax="10">
-      <Image src={bg} alt="" widths={[800, 1200, 1600, 2000]} sizes="100vw" />
+      <Image src={bg} alt={t.diasporaPage.heroAlt} widths={[800, 1200, 1600, 1920]} sizes="100vw" />
     </div>
   </div>
   <div class="shade" aria-hidden="true"></div>
+  <p class="credit">{t.common.photo}: {site.cityPhotoCredit}</p>
 
   <div class="inner container">
     <h2 id="cta-title" class="h1 heading" data-split>{heading}</h2>
@@ -53,6 +55,16 @@ const text = Astro.props.text ?? t.cta.text;
     position: absolute;
     inset: 0;
     background: linear-gradient(to bottom, rgb(14 12 12 / 0.55), rgb(14 12 12 / 0.72));
+  }
+  /* Photographer credit, small in the bottom right corner */
+  .credit {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 16px;
+    z-index: 2;
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: rgb(250 249 247 / 0.6);
   }
   .inner {
     position: relative;

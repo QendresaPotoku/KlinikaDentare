@@ -56,6 +56,8 @@ const t = useT(lang);
         })}
       </ol>
     </div>
+    <!-- Phones: after scrolling the whole list, the way on to all treatments is right here -->
+    <a class="link link-end" href={paths.treatments(lang)}>{t.treatments.all}<Arrow /></a>
   </div>
 </section>
 
@@ -164,6 +166,9 @@ const t = useT(lang);
   .row-thumb {
     display: none;
   }
+  .link-end {
+    display: none;
+  }
   .row:global(.is-active) .row-name,
   .row a:focus-visible .row-name {
     color: var(--crimson);
@@ -208,6 +213,16 @@ const t = useT(lang);
       aspect-ratio: 1;
     }
     .row-go {
+      display: none;
+    }
+  }
+  @media (max-width: 760px) {
+    .link-end {
+      display: inline-flex;
+      margin-top: 28px;
+    }
+    /* One link is enough on phones: keep the one after the list */
+    .head-r {
       display: none;
     }
   }

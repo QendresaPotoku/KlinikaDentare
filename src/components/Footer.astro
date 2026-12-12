@@ -8,12 +8,14 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
 const year = new Date().getFullYear();
+// The clinic's name in the page language, as in the header ("Dental Clinic Dr. Petriti & Dr. Vlera")
+const name = `${t.hero.eyebrow} ${site.shortName}`;
 ---
 
 <footer class="footer on-dark">
   <div class="container">
     <div class="cols">
-      <a class="mark" href={paths.home(lang)} aria-label={site.name}>
+      <a class="mark" href={paths.home(lang)} aria-label={name}>
         <LogoMark />
       </a>
       <div class="col col--pages">
@@ -30,7 +32,7 @@ const year = new Date().getFullYear();
         <p class="col-title">{t.contact.address}</p>
         <address>
           <span set:html={ph(site.address.line1, lang)} /><br />
-          {site.address.line2}
+          {site.address.line2[lang]}
         </address>
       </div>
       <div class="col col--contact">
@@ -50,7 +52,10 @@ const year = new Date().getFullYear();
           {site.hours.map((h) => (
             <div>
               <dt>{t.contact.days[h.days]}</dt>
-              <dd set:html={h.time === 'closed' ? ph(`[[${t.common.closed}]]`, lang) : ph(h.time, lang)} />
+              <dd>
+                {h.time === 'closed' ? t.common.closed : h.time}
+                {h.byAppointment && <small class="hours-note">{t.contact.byAppointment}</small>}
+              </dd>
             </div>
           ))}
         </dl>
@@ -58,7 +63,7 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="bottom">
-      <p>© {year} {site.name}. {t.footer.rights}</p>
+      <p>© {year} {name}. {t.footer.rights}</p>
       <a href="#top" class="to-top" data-to-top>{t.footer.top} ↑</a>
     </div>
   </div>
@@ -133,6 +138,12 @@ const year = new Date().getFullYear();
   .hours dd {
     color: var(--paper);
     font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .hours-note {
+    display: block;
+    font-size: 0.8125rem;
+    color: rgb(250 249 247 / 0.6);
   }
   .bottom {
     display: flex;

@@ -112,7 +112,7 @@ function layout(lang: Lang, inner: string, footerNote: string, siteUrl: string):
 <tr><td style="padding:8px 28px 24px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#171717;">${inner}</td></tr>
 <tr><td style="padding:18px 28px 24px;border-top:1px solid #e6e2dc;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#625d58;">
 <strong style="color:#171717;">${esc(site.name)}</strong><br>
-${esc(site.address.line1)}, ${esc(site.address.line2)}<br>
+${esc(site.address.line1)}, ${esc(site.address.line2[lang])}<br>
 ${esc(t.contact)}: <a href="tel:+${site.phone.number}" style="color:#171717;">${esc(site.phone.display)}</a> · <a href="mailto:${esc(site.email)}" style="color:#171717;">${esc(site.email)}</a><br>
 <a href="${esc(siteUrl)}/${lang}/" style="color:#171717;">${esc(t.website)}</a>
 <p style="margin:14px 0 0;font-size:12px;color:#a39d96;">${esc(footerNote)}</p>
@@ -136,7 +136,7 @@ function button(href: string, label: string): string {
 
 const textFooter = (lang: Lang, siteUrl: string) => {
   const t = T[lang];
-  return `\n--\n${site.name}\n${site.address.line1}, ${site.address.line2}\n${t.contact}: ${site.phone.display} · ${site.email}\n${siteUrl}/${lang}/\n\n${t.footer}`;
+  return `\n--\n${site.name}\n${site.address.line1}, ${site.address.line2[lang]}\n${t.contact}: ${site.phone.display} · ${site.email}\n${siteUrl}/${lang}/\n\n${t.footer}`;
 };
 
 export interface RenderContext {

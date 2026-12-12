@@ -45,6 +45,47 @@ const content: Record<string, TreatmentContent> = {
           a: 'Një urë e mbështetur mbi dhëmbët fqinjë, ose një protezë e lëvizshme e pjesshme apo e plotë. Ju shpjegojmë përparësitë dhe mangësitë e secilës për rastin tuaj.',
         },
       ],
+      facts: {
+        visits: '2 faza, zakonisht me 3–6 muaj ndërmjet',
+        anaesthesia: 'Anestezi lokale',
+        recovery: 'Ënjtje e lehtë për 2–3 ditë',
+        lasts: 'Shumë vite me kujdes dhe kontrolle',
+      },
+      suitable: [
+        'Një, disa ose të gjithë dhëmbët që mungojnë',
+        'Mishra të shëndetshëm ose sëmundje e mishrave e trajtuar',
+        'Kockë e mjaftueshme, ose kockë që mund të rindërtohet',
+        'Të rritur, nofulla e të cilëve ka përfunduar rritjen',
+        'Protezë e lirë që ka nevojë për mbajtje më të mirë',
+      ],
+      alternatives: [
+        {
+          name: 'Ura dentare',
+          text: 'Shpesh zgjedhja më e mirë kur dhëmbët pranë hapësirës kanë nevojë gjithsesi për kurora, ose kur kirurgjia apo shtesa kockore nuk këshillohen.',
+        },
+        {
+          name: 'Protezat',
+          text: 'U përshtaten pacientëve që u mungojnë shumë ose të gjithë dhëmbët dhe preferojnë një zgjidhje të lëvizshme, ose për të cilët kirurgjia e implantit nuk është e mundur.',
+        },
+      ],
+      aftercare: [
+        'Vendosni kompresa të ftohta në faqe me ndërprerje gjatë ditës së parë.',
+        'Hani ushqime të buta e të vakëta dhe përtypni në anën tjetër për ditët e para.',
+        'Shmangni duhanin, sepse ngadalëson shërimin dhe mund të ndikojë në lidhjen e implantit me kockën.',
+        'Merrni ilaçet saktësisht siç ju janë përshkruar dhe mbajeni zonën të pastër me shpëlarje të lehta.',
+        'Mos i anashkaloni kontrollet e rregullta, që implanti dhe mishi përreth tij të mbeten të shëndetshëm.',
+      ],
+      compare: {
+        columns: ['Krahasimi', 'Implant', 'Urë', 'Protezë e lëvizshme'],
+        rows: [
+          { label: 'Çfarë zëvendëson', values: ['Dhëmbin bashkë me rrënjën', 'Zakonisht 1–2 dhëmbë ngjitur', 'Disa ose të gjithë dhëmbët'] },
+          { label: 'Dhëmbët fqinjë', values: ['Mbeten të paprekur', 'Limohen për kurora', 'Kapëset mund të mbështeten te ta'] },
+          { label: 'Numri i vizitave', values: ['Disa, gjatë 3–6 muajve', '2–3, me 1–2 javë ndërmjet', '4–6, gjatë 3–6 javëve'] },
+          { label: 'Si ndihet', values: ['I fiksuar, shumë i ngjashëm me dhëmbin natyral', 'E fiksuar, ndihet natyrshëm', 'Kërkon kohë për t’u mësuar'] },
+          { label: 'Pastrimi', values: ['Si një dhëmb natyral', 'Me fill nën urë', 'Hiqet e pastrohet çdo ditë'] },
+          { label: 'Jetëgjatësia e zakonshme', values: ['Shumë vite, shpesh dekada', '10–15 vjet ose më shumë', 'Shpesh 5–10 vjet, me përshtatje'] },
+        ],
+      },
       seoDescription:
         'Implante dentare në Prishtinë: vendosja e implantit, abutmenti dhe kurora, shpesh prej zirkoni, për një ose më shumë dhëmbë që mungojnë.',
     },
@@ -91,6 +132,47 @@ const content: Record<string, TreatmentContent> = {
           a: 'A bridge supported by the neighbouring teeth, or a removable partial or full denture. We explain the pros and cons of each for your situation.',
         },
       ],
+      facts: {
+        visits: '2 stages, usually 3–6 months apart',
+        anaesthesia: 'Local anaesthetic',
+        recovery: 'Mild swelling for 2–3 days',
+        lasts: 'Many years with good care and check-ups',
+      },
+      suitable: [
+        'One, several or all teeth missing',
+        'Healthy gums, or gum disease already treated',
+        'Enough jawbone, or bone that can be rebuilt',
+        'Adults whose jaw has finished growing',
+        'A loose denture that needs more support',
+      ],
+      alternatives: [
+        {
+          name: 'Bridge',
+          text: 'Often the better choice when the teeth next to the gap need crowns anyway, or when surgery or bone grafting is not advisable.',
+        },
+        {
+          name: 'Dentures',
+          text: 'Suit patients missing many or all teeth who prefer a removable option, or for whom implant surgery is not possible.',
+        },
+      ],
+      aftercare: [
+        'Hold a cold compress to your cheek on and off during the first day.',
+        'Eat soft, lukewarm food and chew on the other side for the first few days.',
+        'Avoid smoking, as it slows healing and can affect how well the implant bonds with the bone.',
+        'Take any medicines exactly as prescribed and keep the area clean with gentle rinses.',
+        'Keep your regular check-ups so the implant and the gum around it stay healthy.',
+      ],
+      compare: {
+        columns: ['Compared', 'Implant', 'Bridge', 'Removable denture'],
+        rows: [
+          { label: 'What it replaces', values: ['A tooth and its root', 'Usually 1–2 adjacent teeth', 'Several or all teeth'] },
+          { label: 'Teeth next to it', values: ['Left untouched', 'Ground down for crowns', 'Clasps may rest on them'] },
+          { label: 'Number of visits', values: ['Several, over 3–6 months', '2–3, 1–2 weeks apart', '4–6, over 3–6 weeks'] },
+          { label: 'How it feels', values: ['Fixed, very close to a natural tooth', 'Fixed, feels natural', 'Removable, takes getting used to'] },
+          { label: 'Cleaning', values: ['Like a natural tooth', 'Floss under the bridge', 'Taken out, cleaned daily'] },
+          { label: 'Typical longevity', values: ['Many years, often decades', '10–15 years or more', 'Often 5–10 years, with relines'] },
+        ],
+      },
       seoDescription:
         'Dental implants in Prishtina: implant placement, abutment and crown, often zirconia, to replace one or more missing teeth. Book a consultation.',
     },
@@ -137,6 +219,47 @@ const content: Record<string, TreatmentContent> = {
           a: 'Eine Brücke, die an den Nachbarzähnen befestigt wird, oder eine herausnehmbare Teil- oder Vollprothese. Wir erklären Ihnen die Vor- und Nachteile für Ihre Situation.',
         },
       ],
+      facts: {
+        visits: '2 Phasen, meist 3–6 Monate auseinander',
+        anaesthesia: 'Örtliche Betäubung',
+        recovery: 'Leichte Schwellung für 2–3 Tage',
+        lasts: 'Viele Jahre bei guter Pflege und Kontrolle',
+      },
+      suitable: [
+        'Ein, mehrere oder alle Zähne fehlen',
+        'Gesundes Zahnfleisch oder bereits behandelte Parodontitis',
+        'Genug Kieferknochen, oder Knochen, der sich aufbauen lässt',
+        'Erwachsene mit abgeschlossenem Kieferwachstum',
+        'Eine lockere Prothese, die mehr Halt braucht',
+      ],
+      alternatives: [
+        {
+          name: 'Brücke',
+          text: 'Oft die bessere Wahl, wenn die Zähne neben der Lücke ohnehin Kronen brauchen oder ein chirurgischer Eingriff bzw. Knochenaufbau nicht ratsam ist.',
+        },
+        {
+          name: 'Zahnprothesen',
+          text: 'Geeignet, wenn viele oder alle Zähne fehlen und Sie eine herausnehmbare Lösung bevorzugen oder eine Implantation nicht möglich ist.',
+        },
+      ],
+      aftercare: [
+        'Kühlen Sie die Wange am ersten Tag immer wieder mit einer kalten Kompresse.',
+        'Essen Sie in den ersten Tagen weiche, lauwarme Kost und kauen Sie auf der anderen Seite.',
+        'Verzichten Sie auf das Rauchen, da es die Heilung verlangsamt und das Einwachsen des Implantats beeinträchtigen kann.',
+        'Nehmen Sie verordnete Medikamente genau nach Anweisung ein und halten Sie den Bereich mit sanften Spülungen sauber.',
+        'Nehmen Sie die regelmäßigen Kontrollen wahr, damit Implantat und Zahnfleisch gesund bleiben.',
+      ],
+      compare: {
+        columns: ['Vergleich', 'Implantat', 'Brücke', 'Herausnehmbare Prothese'],
+        rows: [
+          { label: 'Was ersetzt wird', values: ['Zahn samt Wurzel', 'Meist 1–2 benachbarte Zähne', 'Mehrere oder alle Zähne'] },
+          { label: 'Nachbarzähne', values: ['Bleiben unberührt', 'Werden für Kronen beschliffen', 'Klammern können sich abstützen'] },
+          { label: 'Anzahl der Termine', values: ['Mehrere, über 3–6 Monate', '2–3, im Abstand von 1–2 Wochen', '4–6, über 3–6 Wochen'] },
+          { label: 'Tragegefühl', values: ['Fest, einem natürlichen Zahn sehr ähnlich', 'Fest, fühlt sich natürlich an', 'Herausnehmbar, braucht Eingewöhnung'] },
+          { label: 'Reinigung', values: ['Wie ein natürlicher Zahn', 'Mit Zahnseide unter der Brücke', 'Herausnehmen, täglich reinigen'] },
+          { label: 'Übliche Haltbarkeit', values: ['Viele Jahre, oft Jahrzehnte', '10–15 Jahre oder länger', 'Oft 5–10 Jahre, mit Unterfütterung'] },
+        ],
+      },
       seoDescription:
         'Zahnimplantate in Prishtina: Implantat, Abutment und Krone, häufig aus Zirkon, als Ersatz für einen oder mehrere fehlende Zähne. Beratung vereinbaren.',
     },
@@ -203,6 +326,36 @@ const content: Record<string, TreatmentContent> = {
           a: 'Si te çdo ndërhyrje kirurgjikale, ka një rrezik të vogël infeksioni dhe, rrallë, të irritimit të një nervi që shkakton mpirje, ose të prekjes së sinusit në nofullën e sipërme. Planifikimi i kujdesshëm me radiografi dhe, kur nevojitet, imazheri të mëtejshme i ul këto rreziqe, dhe ne jua shpjegojmë para trajtimit.',
         },
       ],
+      facts: {
+        visits: 'Disa vizita gjatë 3–6 muajve',
+        anaesthesia: 'Anestezi lokale',
+        recovery: 'Ritmi i zakonshëm brenda 1–2 ditësh',
+        lasts: 'Shumë vite, shpesh dekada, me kujdes',
+      },
+      suitable: [
+        'Një dhëmb që mungon, përpara ose prapa',
+        'Një dhëmb që duhet hequr',
+        'Dhëmbë fqinjë të shëndetshëm që doni t’i ruani të paprekur',
+        'Mishra të shëndetshëm dhe kockë e mjaftueshme, ose kockë që mund të rindërtohet',
+        'Të rritur, nofulla e të cilëve ka përfunduar rritjen',
+      ],
+      alternatives: [
+        {
+          name: 'Ura dentare',
+          text: 'Mund të jetë zgjedhja më e mirë kur dhëmbët fqinjë kanë tashmë mbushje të mëdha ose kurora, ose kur ndërhyrja kirurgjikale nuk këshillohet.',
+        },
+        {
+          name: 'Protezat',
+          text: 'Një zgjidhje më e thjeshtë dhe e lëvizshme kur implanti nuk është i mundur ose kur pranë mungojnë edhe dhëmbë të tjerë.',
+        },
+      ],
+      aftercare: [
+        'Ftohni faqen me kompresa të ftohta, me ndërprerje, gjatë ditës së parë.',
+        'Hani ushqime të buta e të vakëta dhe përtypni në anën tjetër derisa zona të mos jetë më e ndjeshme.',
+        'Mos pini duhan, të paktën gjatë shërimit, sepse duhani ngadalëson shërimin e kockës rreth implantit.',
+        'Nga dita tjetër shpëlani lehtë dhe lani me kujdes rreth kapakut të shërimit, sipas udhëzimeve tona.',
+        'Pasi të vendoset kurora, pastrojeni përreth çdo ditë me furçë dhe fill dentar ose furça ndërdhëmbore.',
+      ],
       seoDescription:
         'Implant i vetëm në Prishtinë: zëvendësoni një dhëmb që mungon me implant, abutment dhe kurorë, shpesh prej zirkoni.',
     },
@@ -266,6 +419,36 @@ const content: Record<string, TreatmentContent> = {
           a: 'As with any surgery, there is a small risk of infection and, rarely, of irritating a nerve, which can cause numbness, or of involving the sinus in the upper jaw. Careful planning with X-rays and, where needed, further imaging reduces these risks, and we explain them before treatment.',
         },
       ],
+      facts: {
+        visits: 'Several visits over 3–6 months',
+        anaesthesia: 'Local anaesthetic',
+        recovery: 'Back to your routine in 1–2 days',
+        lasts: 'Many years, often decades, with care',
+      },
+      suitable: [
+        'One missing tooth, at the front or back',
+        'A tooth that has to be removed',
+        'Healthy neighbouring teeth you want to keep intact',
+        'Healthy gums and enough bone, or bone that can be rebuilt',
+        'Adults whose jaw has finished growing',
+      ],
+      alternatives: [
+        {
+          name: 'Bridge',
+          text: 'Can be the better choice when the neighbouring teeth already have large fillings or crowns, or when surgery is not advisable.',
+        },
+        {
+          name: 'Dentures',
+          text: 'A simpler, removable option when an implant is not possible or when other teeth nearby are missing too.',
+        },
+      ],
+      aftercare: [
+        'Cool your cheek with a cold compress on and off during the first day.',
+        'Eat soft, lukewarm food and chew on the other side until the area no longer feels tender.',
+        'Do not smoke, at least while it heals, as smoking slows bone healing around the implant.',
+        'From the next day, rinse gently and brush carefully around the healing cap as we show you.',
+        'Once the crown is fitted, clean around it every day with a brush and floss or interdental brushes.',
+      ],
       seoDescription:
         'Single dental implant in Prishtina: replace one missing tooth with an implant, abutment and custom crown, often zirconia. Book a consultation.',
     },
@@ -328,6 +511,36 @@ const content: Record<string, TreatmentContent> = {
           q: 'Gibt es Risiken?',
           a: 'Wie bei jedem chirurgischen Eingriff besteht ein geringes Risiko einer Infektion und selten einer Nervenreizung mit Taubheitsgefühl oder, im Oberkiefer, einer Beteiligung der Kieferhöhle. Eine sorgfältige Planung mit Röntgenbildern und bei Bedarf weiteren Aufnahmen verringert diese Risiken, und wir erklären sie Ihnen vor der Behandlung.',
         },
+      ],
+      facts: {
+        visits: 'Mehrere Termine über 3–6 Monate',
+        anaesthesia: 'Örtliche Betäubung',
+        recovery: 'Alltag meist nach 1–2 Tagen möglich',
+        lasts: 'Viele Jahre, oft Jahrzehnte, bei guter Pflege',
+      },
+      suitable: [
+        'Ein fehlender Zahn, vorne oder hinten',
+        'Ein Zahn, der entfernt werden muss',
+        'Gesunde Nachbarzähne, die unberührt bleiben sollen',
+        'Gesundes Zahnfleisch und genug Knochen, oder Knochen, der sich aufbauen lässt',
+        'Erwachsene mit abgeschlossenem Kieferwachstum',
+      ],
+      alternatives: [
+        {
+          name: 'Brücke',
+          text: 'Kann die bessere Wahl sein, wenn die Nachbarzähne bereits große Füllungen oder Kronen haben oder ein chirurgischer Eingriff nicht ratsam ist.',
+        },
+        {
+          name: 'Zahnprothesen',
+          text: 'Eine einfachere, herausnehmbare Lösung, wenn ein Implantat nicht möglich ist oder in der Nähe weitere Zähne fehlen.',
+        },
+      ],
+      aftercare: [
+        'Kühlen Sie die Wange am ersten Tag immer wieder mit einer kalten Kompresse.',
+        'Essen Sie weiche, lauwarme Kost und kauen Sie auf der anderen Seite, bis der Bereich nicht mehr empfindlich ist.',
+        'Rauchen Sie zumindest während der Einheilung nicht, da Rauchen die Knochenheilung um das Implantat verlangsamt.',
+        'Spülen Sie ab dem Folgetag sanft und putzen Sie vorsichtig um die Einheilkappe, so wie wir es Ihnen zeigen.',
+        'Reinigen Sie nach dem Einsetzen der Krone täglich rundherum mit Zahnbürste und Zahnseide oder Interdentalbürsten.',
       ],
       seoDescription:
         'Einzelimplantat in Prishtina: einen fehlenden Zahn mit Implantat, Abutment und individueller Krone ersetzen, häufig aus Zirkon. Jetzt Beratung vereinbaren.',

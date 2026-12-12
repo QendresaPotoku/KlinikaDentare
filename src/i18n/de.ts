@@ -18,6 +18,7 @@ const de: typeof sq = {
     readLess: 'Weniger anzeigen',
     skip: 'Zum Inhalt springen',
     closed: 'Geschlossen',
+    photo: 'Foto',
   },
   booking: {
     title: 'Termin vereinbaren',
@@ -131,7 +132,7 @@ const de: typeof sq = {
   hero: {
     eyebrow: 'Zahnklinik',
     headline: 'Lächeln Sie wieder mit Selbstvertrauen.',
-    sub: 'Implantologie, Prothetik und ästhetische Zahnmedizin von Dr. Petriti & Dr. Vlera, die sich Zeit nehmen, jeden Schritt zu erklären.',
+    sub: 'Implantologie, Prothetik und ästhetische Zahnmedizin von Dr. Petriti & Dr. Vlera, die sich Zeit nehmen, jeden Schritt zu erklären.',
     cta1: 'Termin vereinbaren',
     location: 'Prishtina, Kosovo',
   },
@@ -152,6 +153,9 @@ const de: typeof sq = {
   approach: {
     label: 'Unser Ansatz',
     statement: 'Ruhe, Präzision und eine klare Erklärung bei jedem Schritt.',
+    imageAlt: 'Dr. Vlera zeigt einer Patientin ihr neues Lächeln im Handspiegel',
+    stepsLabel: 'Ihr Besuch',
+    stepsHeading: 'Drei Schritte, keine Überraschungen.',
     steps: [
       {
         title: 'Gespräch',
@@ -177,18 +181,20 @@ const de: typeof sq = {
     people: [
       {
         name: 'Dr. Petrit Hoxha',
-        role: 'Fachzahnarzt für Oralchirurgie',
+        role: 'Spezialist für Oralchirurgie',
+        badge: 'Zahnarzt',
         bio: 'Geboren 1983 in Gjakova. 2007 schloss er sein Studium an der Medizinischen Fakultät, Fachrichtung Zahnmedizin, ab und erhielt den Titel Doktor der Zahnmedizin.\nNach seinem Praktikum erhielt er im Juli 2008 die Zulassung zur selbstständigen Berufsausübung.',
         experience: 'Nach einigen Jahren als Allgemeinzahnarzt begann er im Januar 2012 seine Weiterbildung in Oralchirurgie am Klinikum Dubrava in Zagreb. Im Dezember 2015 legte er die Facharztprüfung ab und erhielt den Titel Fachzahnarzt für Oralchirurgie. Er ist Mitglied der Zahnärztekammer des Kosovo und hat an zahlreichen nationalen und internationalen Fortbildungen in Oralchirurgie und ästhetischer Zahnmedizin teilgenommen.',
-        education: 'Dr. Med. Dent.',
+        education: 'Zahnarzt · Spezialisierung in Zagreb, 2015',
         quote: '',
       },
       {
         name: 'Dr. Vlera Hoxha',
-        role: 'Magistra und Fachzahnärztin für Prothetik',
+        role: 'Spezialistin für zahnärztliche Prothetik, Master',
+        badge: 'Zahnärztin',
         bio: 'Geboren in Peja, wo sie auch die Oberschule abschloss. Ihr Studium der Zahnmedizin beendete sie in Tirana mit dem Titel Doktor der Zahnmedizin. Nach dem Praktikum legte sie die Zulassungsprüfung ab und erhielt die Zulassung zur selbstständigen Berufsausübung.',
         experience: '2012 begann sie ihre Weiterbildung in zahnärztlicher Prothetik an der Zahnklinik der Zahnmedizinischen Fakultät in Zagreb. 2013 nahm sie dort ein Masterstudium auf, das sie im Juni 2015 abschloss. Im Oktober 2015 legte sie die Facharztprüfung ab und erhielt den Titel Fachzahnärztin für Prothetik. Sie hat an einer Reihe nationaler und internationaler Kongresse und Kurse in Prothetik und ästhetischer Zahnmedizin teilgenommen und ist derzeit Mitglied der Zahnärztevereinigung des Kosovo.',
-        education: 'Dr. Med. Dent. · Univ. Mag. Med. Dent.',
+        education: 'Zahnärztin, Studium in Tirana · Master und Spezialisierung in Zagreb, 2015',
         quote: '',
       },
     ],
@@ -209,7 +215,7 @@ const de: typeof sq = {
   cases: {
     label: 'Klinische Fälle · Vorher & nachher',
     heading: 'Ergebnisse unserer Arbeit',
-    intro: 'Echte Fotos unserer Patienten, nie retuschiert. Ziehen Sie die Trennlinie, um vorher und nachher zu vergleichen.',
+    intro: 'Fotos unserer Patienten, veröffentlicht mit ihrer Einwilligung. Ziehen Sie die Trennlinie, um vorher und nachher zu vergleichen.',
     before: 'Vorher',
     after: 'Nachher',
     compare: 'Vorher-nachher-Vergleich',
@@ -242,18 +248,21 @@ const de: typeof sq = {
   diaspora: {
     label: 'Zahntourismus',
     heading: 'Wo auch immer Sie sind: Ihre Behandlung wird geplant, bevor Sie ankommen.',
-    text: 'Für Patienten, die Kosovo im Urlaub oder bei Familienbesuchen besuchen, kann der erste Kontakt aus der Ferne stattfinden. Schreiben Sie uns und wir planen Ihren Besuch in der Klinik gemeinsam.',
+    text: 'Wenn Sie Urlaub oder Familienbesuch im Kosovo verbringen, kann der erste Kontakt schon von zu Hause aus stattfinden. Schreiben Sie uns, und wir planen Ihren Termin in der Klinik gemeinsam.',
     points: [
-      { title: 'Erster Kontakt', text: 'Schreiben Sie uns per WhatsApp oder Viber, egal wo Sie sind.' },
-      { title: 'Behandlungsplan', text: '[[Wie der Plan vor der Anreise erstellt wird, laut Praxis der Klinik.]]' },
-      { title: 'Ihr Aufenthalt in Prishtina', text: '[[Ungefähre Aufenthaltsdauer und praktische Informationen.]]' },
+      { title: 'Erster Kontakt', text: 'Schicken Sie uns per WhatsApp oder Viber ein paar Fotos Ihrer Zähne oder ein Röntgenbild, falls vorhanden.' },
+      { title: 'Erste Einschätzung', text: 'Wir sagen Ihnen, welche Behandlung voraussichtlich nötig ist und wie viele Tage Sie einplanen sollten. Der genaue Plan folgt nach der Untersuchung.' },
+      { title: 'Wie viele Tage', text: 'Die meisten Behandlungen dauern wenige Tage bis wenige Wochen. Implantate und Kieferorthopädie brauchen mehr als einen Besuch.' },
     ],
     cta: 'Informationen zum Zahntourismus',
+    imageAlt: 'Ein Regenbogen über Prishtina und der Nationalbibliothek in der Abenddämmerung',
   },
   diasporaPage: {
     title: 'Zahntourismus in Prishtina',
+    heroAlt: 'Prishtina bei Sonnenuntergang, mit der Nationalbibliothek, dem Turm "Liria ka emër" und der Kathedrale',
+    stayAlt: 'Eine Zahnärztin bespricht mit einer Patientin den Behandlungsplan auf dem Tablet',
     description:
-      'Informationen für Patienten aus Deutschland, der Schweiz, Österreich und anderen Ländern: Behandlungen, Planung des Aufenthalts und Beratung in der Zahnklinik Dr. Petriti & Dr. Vlera.',
+      'Informationen für Patienten aus Deutschland, der Schweiz, Österreich und anderen Ländern: Einschätzung aus der Ferne, wie viele Tage Sie einplanen sollten, Behandlungen und Beratung in der Zahnklinik Dr. Petriti & Dr. Vlera.',
     eyebrow: 'Zahntourismus',
     heading: 'Ihre Behandlung in Prishtina, geplant von zu Hause aus.',
     intro:
@@ -263,25 +272,64 @@ const de: typeof sq = {
     steps: [
       {
         title: 'Schreiben Sie uns',
-        text: 'Kontaktieren Sie uns per WhatsApp, Viber oder Telefon. [[Welche Informationen oder Fotos die Klinik beim ersten Kontakt benötigt.]]',
+        text: 'Kontaktieren Sie uns per WhatsApp, Viber oder Telefon. Beschreiben Sie kurz Ihr Anliegen und schicken Sie, wenn möglich, ein paar Fotos Ihrer Zähne oder ein aktuelles Röntgenbild. Wir antworten so schnell wie möglich.',
       },
-      { title: 'Beratung', text: '[[Wie die erste Beratung abläuft, aus der Ferne oder in der Klinik.]]' },
-      { title: 'Plan und Dauer', text: '[[Wie der Behandlungsplan festgelegt wird und wie viele Tage Sie einplanen sollten.]]' },
-      { title: 'Behandlung und Kontrolle', text: '[[Wie die Sitzungen und die Nachkontrolle organisiert werden.]]' },
+      {
+        title: 'Einschätzung aus der Ferne',
+        text: 'Anhand der Fotos und des Röntgenbilds geben wir Ihnen eine erste Orientierung: welche Behandlung voraussichtlich nötig ist und wie viele Tage Sie einplanen sollten. Eine sichere Diagnose ist nur bei einer Untersuchung in der Klinik möglich.',
+      },
+      {
+        title: 'Schriftlicher Plan',
+        text: 'Beim ersten Termin untersuchen wir Sie und geben Ihnen den Behandlungsplan schriftlich: die Schritte und die Anzahl der Termine. Sie entscheiden ohne Verpflichtung.',
+      },
+      {
+        title: 'Behandlung und danach zu Hause',
+        text: 'Wir legen die Sitzungen auf die Tage, an denen Sie im Kosovo sind. Zu Hause bleiben wir per WhatsApp in Kontakt, und die nächste Kontrolle findet bei Ihrem nächsten Besuch statt.',
+      },
     ],
-    stayLabel: 'Aufenthalt',
-    stayHeading: 'Ihren Aufenthalt planen',
-    stayText:
-      'Praktische Informationen zu Ihrem Aufenthalt werden von der Klinik ergänzt. Dazu können Hinweise zum passenden Zeitpunkt und zur Einteilung der Tage gehören.',
+    stayLabel: 'Ihr Besuch',
+    stayHeading: 'Ihren Besuch planen',
+    stayText: 'Diese Hinweise helfen Ihnen, die Tage so zu wählen, dass die Behandlung abgeschlossen ist, bevor Sie wieder nach Hause fahren.',
     stayItems: [
-      { title: 'Reisezeitpunkt', text: '[[Empfehlungen zu Zeitraum und Anzahl der Tage.]]' },
-      { title: 'Unterkunft', text: '[[Informationen zur Unterkunft, falls die Klinik dabei hilft.]]' },
-      { title: 'Transfer', text: '[[Informationen zum Transfer vom Flughafen, falls angeboten.]]' },
+      {
+        title: 'Wie viele Tage',
+        text: 'Kontrolle, Reinigung, Füllungen oder eine einfache Extraktion: 1–2 Tage. Operative Extraktion oder Weisheitszahn: etwa 7–10 Tage, mit Kontrolle. Wurzelbehandlung: meist 1–2 Wochen, mit Krone 2–3 Wochen. Kronen, Brücken oder Veneers: etwa 1–3 Wochen. Prothesen: etwa 3–6 Wochen, dazu einige Tage für Anpassungen. Implantate: erster Besuch etwa 7–10 Tage, nach 3–6 Monaten ein zweiter Besuch von etwa 1–2 Wochen.',
+      },
+      {
+        title: 'Der richtige Zeitpunkt',
+        text: 'Die meisten Patienten aus dem Ausland kommen im Sommer und über die Feiertage zum Jahresende. Schreiben Sie uns deshalb einige Wochen im Voraus. Planen Sie am Ende ein bis zwei Tage Reserve für eine Kontrolle ein.',
+      },
+      {
+        title: 'Wieder zu Hause',
+        text: 'Sie erhalten von uns Hinweise zur Nachsorge. Wenn Sie Fragen haben oder sich etwas nicht richtig anfühlt, schreiben Sie uns per WhatsApp.',
+      },
     ],
     treatmentsLabel: 'Behandlungen',
     treatmentsHeading: 'Behandlungen, die Sie planen können',
     contactHeading: 'Beginnen Sie mit einer Nachricht.',
     contactText: 'Schreiben Sie uns aus Deutschland, der Schweiz, Österreich oder von wo auch immer. Wir antworten und planen Ihren Besuch gemeinsam.',
+    faq: [
+      {
+        q: 'Was soll ich Ihnen vorab schicken?',
+        a: 'Ein paar deutliche Fotos Ihrer Zähne (von vorne, oben und unten) und, falls vorhanden, ein Panorama-Röntgenbild, das nicht älter als ein Jahr ist. Schreiben Sie uns, was Sie stört und an welchen Tagen Sie im Kosovo sind.',
+      },
+      {
+        q: 'Kann ich die Behandlung abschließen, solange ich im Kosovo bin?',
+        a: 'Bei den meisten Behandlungen ja, wenn Sie uns früh schreiben und wir die Tage gemeinsam planen. Implantate brauchen zwei Besuche im Abstand von einigen Monaten, Kieferorthopädie regelmäßige Kontrollen über viele Monate.',
+      },
+      {
+        q: 'Was ist, wenn ich zu Hause ein Problem habe?',
+        a: 'Schreiben Sie uns per WhatsApp mit einer Beschreibung und, wenn möglich, einem Foto. Wir sagen Ihnen, was zu tun ist. Brauchen Sie sofort Hilfe, gehen Sie zu einem Zahnarzt vor Ort und informieren Sie uns.',
+      },
+      {
+        q: 'In welchen Sprachen können wir uns verständigen?',
+        a: 'Auf Albanisch, Englisch und Deutsch.',
+      },
+      {
+        q: 'Was sollten wir über Ihre Gesundheit wissen?',
+        a: 'Informieren Sie uns über Erkrankungen, Allergien und Ihre Medikamente, besonders Blutverdünner oder Medikamente für die Knochen. Das ist vor jeder Extraktion und jedem Implantat wichtig.',
+      },
+    ],
   },
   faq: {
     label: 'Fragen',
@@ -292,10 +340,18 @@ const de: typeof sq = {
         q: 'Wie kann ich einen Termin vereinbaren?',
         a: 'Sie können uns anrufen oder per WhatsApp oder Viber schreiben. Die Nummern finden Sie unten auf dieser Seite und auf dem Smartphone in der Kontaktleiste.',
       },
-      { q: 'Kann ich mich vor der Anreise aus dem Ausland beraten lassen?', a: '[[Antwort wird von der Klinik ergänzt.]]' },
-      { q: 'Wie lange dauert eine Implantatbehandlung?', a: '[[Antwort wird von der Klinik ergänzt.]]' },
-      { q: 'Was sollte ich zum ersten Termin mitbringen?', a: '[[Antwort wird von der Klinik ergänzt.]]' },
-      { q: 'Welche Zahlungsarten werden akzeptiert?', a: '[[Antwort wird von der Klinik ergänzt.]]' },
+      {
+        q: 'Kann ich mich beraten lassen, bevor ich aus dem Ausland komme?',
+        a: 'Ja. Schicken Sie uns per WhatsApp oder Viber ein paar Fotos Ihrer Zähne und, falls vorhanden, ein Panorama-Röntgenbild. Wir geben Ihnen eine erste Orientierung und sagen Ihnen, wie viele Tage Sie einplanen sollten. Der genaue Plan wird nach der Untersuchung in der Klinik festgelegt.',
+      },
+      {
+        q: 'Wie lange dauert eine Implantatbehandlung?',
+        a: 'In der Regel in zwei Phasen. Nach Untersuchung und Röntgenbild wird das Implantat bei Ihrem ersten Besuch gesetzt, danach heilt der Knochen etwa 3–6 Monate ein. Beim zweiten Besuch wird die Krone eingesetzt. Ist ein Knochenaufbau nötig, kann es länger dauern.',
+      },
+      {
+        q: 'Was sollte ich zum ersten Termin mitbringen?',
+        a: 'Einen Ausweis, eine Liste Ihrer Medikamente (besonders Blutverdünner) sowie frühere Röntgenbilder oder zahnärztliche Befunde, falls vorhanden. Bitte informieren Sie uns auch über Erkrankungen, Allergien oder eine Schwangerschaft.',
+      },
     ],
   },
   contact: {
@@ -306,6 +362,7 @@ const de: typeof sq = {
     email: 'E-Mail',
     hours: 'Öffnungszeiten',
     days: { weekdays: 'Montag – Freitag', saturday: 'Samstag', sunday: 'Sonntag' },
+    byAppointment: 'Terminvereinbarung empfohlen',
     mapTitle: 'Karte mit dem Standort der Klinik',
     write: 'Schreiben Sie uns',
     directions: 'Route planen',
@@ -356,8 +413,18 @@ const de: typeof sq = {
     animation: 'Animation',
     pauseAnimation: 'Animation anhalten',
     playAnimation: 'Animation abspielen',
-    consultHeading: 'Fragen zu dieser Behandlung?',
+    consultHeading: 'Bereit für eine Beratung?',
     consultText: 'Eine Beratung ist der beste Weg herauszufinden, ob diese Behandlung für Sie geeignet ist.',
+    glance: 'Auf einen Blick',
+    facts: { visits: 'Termine', anaesthesia: 'Betäubung', recovery: 'Erholung', lasts: 'Haltbarkeit' },
+    factsNote: 'Richtwerte. Ihr genauer Plan wird nach der Untersuchung festgelegt.',
+    suitable: 'Für wen es geeignet ist',
+    alternatives: 'Alternativen',
+    compare: 'Die Optionen im Vergleich',
+    compareHint: 'Seitlich wischen, um die ganze Tabelle zu sehen',
+    aftercare: 'Nach der Behandlung',
+    doctors: 'Wer Sie behandelt',
+    doctorProfile: 'Zum Profil',
     pendingIntro: '[[Eine kurze Einführung in die Behandlung, von der Klinik verfasst oder freigegeben.]]',
     pendingBody: [
       '[[Beschreibung der Behandlung: für wen sie geeignet ist und was sie umfasst. Text wird von der Klinik geliefert.]]',
@@ -380,7 +447,7 @@ const de: typeof sq = {
     label: 'Erklärt',
     title: 'So funktioniert ein Zahnimplantat',
     intro:
-      'Ein Implantat ersetzt die Wurzel eines fehlenden Zahns. Ein kleiner Titanstift wird im Kieferknochen verankert, der Knochen wächst um ihn herum, und darauf wird eine Krone befestigt. So entsteht ein Zahn, der aussieht, sich anfühlt und funktioniert wie ein natürlicher.',
+      'Ein Implantat ersetzt die Wurzel eines fehlenden Zahns. Ein kleiner Titanstift wird im Kieferknochen verankert, der Knochen wächst um ihn herum, und darauf wird eine Krone befestigt. So entsteht ein Zahn, der einem natürlichen in Aussehen und Funktion sehr nahekommt.',
     steps: [
       {
         title: 'Das Implantat',

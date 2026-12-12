@@ -35,8 +35,7 @@ const t = useT(lang);
     <p class="eyebrow" data-split data-immediate data-delay="0.2">
       {t.hero.eyebrow}<span class="dot" aria-hidden="true">·</span>{t.hero.location.split(',')[0]}
     </p>
-    <p class="clinic" data-type data-delay="0.5">Dr. Petriti &amp; Dr. Vlera</p>
-    <h1 id="hero-title" class="name" data-type>{t.hero.headline}</h1>
+    <h1 id="hero-title" class="name" data-type data-delay="0.5">{t.hero.headline}</h1>
     <p class="sub" data-split data-immediate data-delay="0.55">{t.hero.sub}</p>
     <div class="cta-wrap rise">
       <a class="btn btn--primary" href={links.tel} data-book>
@@ -108,16 +107,8 @@ const t = useT(lang);
     margin: 0 0.7em;
     color: var(--crimson);
   }
-  .clinic {
-    margin-top: 20px;
-    font-size: clamp(1.25rem, 1.9vw, 1.75rem);
-    font-weight: 400;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-    color: var(--paper);
-  }
   .name {
-    margin-top: 16px;
+    margin-top: 24px;
     max-width: 13ch;
     font-size: clamp(2.75rem, 5.4vw, 5rem);
     font-weight: 300;
@@ -178,12 +169,8 @@ const t = useT(lang);
     .hero-content {
       padding-bottom: 40px;
     }
-    .clinic {
-      margin-top: 14px;
-      font-size: 1.125rem;
-    }
     .name {
-      margin-top: 12px;
+      margin-top: 16px;
       font-size: clamp(2.375rem, 11vw, 3rem);
     }
     .sub {

@@ -19,6 +19,7 @@ const sq = {
     readLess: 'Më pak',
     skip: 'Kalo te përmbajtja',
     closed: 'Mbyllur',
+    photo: 'Foto',
   },
   booking: {
     title: 'Rezervoni një termin',
@@ -132,7 +133,8 @@ const sq = {
   hero: {
     eyebrow: 'Klinika Dentare',
     headline: 'Buzëqeshni me gjithë zemër.',
-    sub: "Implantologji, protetikë dhe stomatologji estetike nga Dr. Petriti & Dr. Vlera, që gjejnë kohë t'ju shpjegojnë çdo hap.",
+    //   (non-breaking space) keeps "Dr. Petriti & Dr. Vlera" together on one line
+    sub: "Implantologji, protetikë dhe stomatologji estetike nga Dr. Petriti & Dr. Vlera, që gjejnë kohë t'ju shpjegojnë çdo hap.",
     cta1: 'Rezervo termin',
     location: 'Prishtinë, Kosovë',
   },
@@ -155,6 +157,9 @@ const sq = {
   approach: {
     label: 'Qasja',
     statement: 'Qetësi, saktësi dhe shpjegim i qartë në çdo hap.',
+    imageAlt: 'Dr. Vlera i tregon një pacienteje buzëqeshjen e re në pasqyrë',
+    stepsLabel: 'Vizita juaj',
+    stepsHeading: 'Tre hapa, pa surpriza.',
     steps: [
       {
         title: 'Biseda',
@@ -181,18 +186,21 @@ const sq = {
       {
         name: 'Dr. Petrit Hoxha',
         role: 'Specialist i Kirurgjisë Orale',
+        // The word on this person's staff badge
+        badge: 'Mjek',
         bio: 'Lindi në Gjakovë në vitin 1983. Në vitin 2007 përfundoi Fakultetin e Mjekësisë, dega Stomatologji, ku mori titullin Doktor i Stomatologjisë.\nPas përfundimit të stazhit të punës, në korrik 2008 mori licencën për punë të pavarur.',
         experience: 'Pas një përvoje pune si stomatolog i përgjithshëm, në janar 2012 filloi specializimin në lëmin e kirurgjisë orale në KB Dubrava në Zagreb. Në dhjetor 2015 përfundoi provimin specialistik dhe mori titullin Specialist i Kirurgjisë Orale. Është anëtar i Odës së Stomatologëve të Kosovës dhe pjesëmarrës në shumë trajnime vendore dhe ndërkombëtare në lëmin e kirurgjisë orale dhe stomatologjisë estetike.',
-        education: 'Dr. Med. Dent.',
+        education: 'Doktor i Stomatologjisë · Specializimi: Zagreb, 2015',
         // One sentence quoted verbatim from bio/experience, written by the doctor. Empty: no pull quote.
         quote: '',
       },
       {
         name: 'Dr. Vlera Hoxha',
         role: 'Magjistër dhe Specialiste e Protetikës Stomatologjike',
+        badge: 'Mjeke',
         bio: 'Lindi në Pejë, ku edhe e përfundoi shkollën e mesme. Fakultetin e Stomatologjisë e përfundoi në Tiranë dhe mori titullin Doktor i Stomatologjisë. Pas përfundimit të stazhit iu nënshtrua provimit të licencës, ku mori licencën për punë të pavarur.',
         experience: 'Në vitin 2012 filloi specializimin në lëmin e Protetikës Stomatologjike në Klinikën e Stomatologjisë pranë Fakultetit të Stomatologjisë në Zagreb. Në vitin 2013 filloi Masterin pranë të njëjtit fakultet, të cilin e përfundoi në qershor 2015. Në tetor 2015 përfundoi provimin specialistik dhe mori titullin Specialiste e Protetikës Stomatologjike. Është pjesëmarrëse në një numër kongresesh dhe kursesh vendore e ndërkombëtare, si në lëmin e Protetikës Stomatologjike ashtu edhe të Estetikës Stomatologjike. Aktualisht është anëtare e Shoqatës së Stomatologëve të Kosovës.',
-        education: 'Dr. Med. Dent. · Univ. Mag. Med. Dent.',
+        education: 'Doktor i Stomatologjisë, Tiranë · Masteri dhe specializimi: Zagreb, 2015',
         // One sentence quoted verbatim from bio/experience, written by the doctor. Empty: no pull quote.
         quote: '',
       },
@@ -214,7 +222,7 @@ const sq = {
   cases: {
     label: 'Raste klinike · Para & pas',
     heading: 'Rezultate nga puna jonë',
-    intro: 'Fotografi reale të pacientëve tanë, pa retushim. Tërhiqni vijën ndarëse për të krahasuar gjendjen para dhe pas trajtimit.',
+    intro: 'Fotografi të pacientëve tanë, të publikuara me pëlqimin e tyre. Tërhiqni vijën ndarëse për të krahasuar gjendjen para dhe pas trajtimit.',
     before: 'Para',
     after: 'Pas',
     compare: 'Krahasimi para dhe pas',
@@ -249,18 +257,21 @@ const sq = {
     heading: 'Kudo që jeni, trajtimi juaj planifikohet para se të arrini.',
     text: 'Për pacientët që vijnë në Kosovë gjatë pushimeve ose vizitave familjare, kontakti i parë mund të bëhet nga larg. Na shkruani dhe e planifikojmë vizitën në klinikë bashkë.',
     points: [
-      { title: 'Kontakti i parë', text: 'Na shkruani në WhatsApp ose Viber, nga kudo që jeni.' },
-      { title: 'Plani i trajtimit', text: '[[Si përgatitet plani para mbërritjes, sipas praktikës së klinikës.]]' },
-      { title: 'Qëndrimi në Prishtinë', text: '[[Kohëzgjatja e përafërt e qëndrimit dhe informacion praktik.]]' },
+      { title: 'Kontakti i parë', text: 'Na dërgoni në WhatsApp ose Viber disa foto të dhëmbëve ose një rëntgen, nëse e keni.' },
+      { title: 'Vlerësimi i parë', text: 'Ju tregojmë çfarë trajtimi ka gjasë t’ju duhet dhe sa ditë të planifikoni. Plani i saktë caktohet pas kontrollit.' },
+      { title: 'Sa ditë', text: 'Shumica e trajtimeve kryhen brenda pak ditësh ose javësh. Implantet dhe ortodoncia kërkojnë më shumë se një ardhje.' },
     ],
     cta: 'Informacion për turizmin dentar',
+    imageAlt: 'Ylber mbi Prishtinë dhe Bibliotekën Kombëtare në muzg',
   },
   diasporaPage: {
     title: 'Turizmi dentar në Prishtinë',
+    heroAlt: 'Prishtina në perëndim të diellit, me Bibliotekën Kombëtare, kullën "Liria ka emër" dhe katedralen',
+    stayAlt: 'Dentistja i shpjegon pacientes planin e trajtimit në tablet',
     description:
-      'Informacion për pacientët nga Gjermania, Zvicra, Austria dhe vende të tjera: trajtimet, planifikimi i qëndrimit dhe konsulta me Klinikën Dentare Dr. Petriti & Dr. Vlera.',
+      'Informacion për pacientët nga Gjermania, Zvicra, Austria dhe vende të tjera: vlerësimi nga larg, sa ditë të planifikoni, trajtimet dhe konsulta me Klinikën Dentare Dr. Petriti & Dr. Vlera.',
     eyebrow: 'Turizmi dentar',
-    heading: 'Trajtimi juaj në Prishtinë, i planifikuar që nga shtëpia.',
+    heading: 'Trajtimi juaj në Prishtinë, i planifikuar që nga shtëpia.',
     intro:
       'Shumë pacientë e kombinojnë trajtimin dentar me vizitën në Kosovë. Kjo faqe shpjegon si ta planifikoni, nga mesazhi i parë deri në kontrollin e fundit.',
     stepsLabel: 'Hap pas hapi',
@@ -268,25 +279,65 @@ const sq = {
     steps: [
       {
         title: 'Na shkruani',
-        text: 'Na kontaktoni me WhatsApp, Viber ose telefon. [[Çfarë informacioni ose fotosh kërkon klinika në kontaktin e parë.]]',
+        text: 'Na kontaktoni me WhatsApp, Viber ose telefon. Na tregoni shkurt çfarë ju shqetëson dhe, nëse mundeni, dërgoni disa foto të dhëmbëve ose një rëntgen të fundit. Ju përgjigjemi sa më shpejt që të jetë e mundur.',
       },
-      { title: 'Konsulta', text: '[[Si zhvillohet konsulta e parë, në distancë ose në klinikë.]]' },
-      { title: 'Plani dhe kohëzgjatja', text: '[[Si përcaktohet plani i trajtimit dhe sa ditë rekomandohet të planifikohen.]]' },
-      { title: 'Trajtimi dhe kontrolli', text: '[[Si organizohen seancat dhe kontrolli pas trajtimit.]]' },
+      {
+        title: 'Vlerësimi nga larg',
+        text: 'Nga fotot dhe rëntgeni ju japim një orientim të parë: çfarë trajtimi ka gjasë t’ju duhet dhe sa ditë të planifikoni. Diagnoza e saktë bëhet vetëm me kontroll në klinikë.',
+      },
+      {
+        title: 'Plani me shkrim',
+        text: 'Në vizitën e parë ju ekzaminojmë dhe ju japim planin e trajtimit me shkrim: hapat dhe numrin e vizitave. Ju vendosni pa asnjë detyrim.',
+      },
+      {
+        title: 'Trajtimi dhe pas kthimit',
+        text: 'Seancat i caktojmë sipas ditëve që jeni në Kosovë. Pasi ktheheni, mbetemi në kontakt në WhatsApp dhe kontrollin e radhës e bëjmë në ardhjen tuaj të ardhshme.',
+      },
     ],
-    stayLabel: 'Qëndrimi',
-    stayHeading: 'Planifikimi i qëndrimit',
-    stayText:
-      'Informacioni praktik për qëndrimin do të plotësohet nga klinika. Këtu mund të përfshihen këshilla për kohën e përshtatshme të vizitës dhe organizimin e ditëve.',
+    stayLabel: 'Vizita juaj',
+    stayHeading: 'Planifikimi i vizitës',
+    stayText: 'Këto këshilla ju ndihmojnë t’i caktoni ditët, që trajtimi të përfundojë para se të ktheheni.',
     stayItems: [
-      { title: 'Koha e vizitës', text: '[[Rekomandime për periudhën dhe numrin e ditëve.]]' },
-      { title: 'Akomodimi', text: '[[Informacion për akomodimin, nëse klinika ofron ndihmë.]]' },
-      { title: 'Transporti', text: '[[Informacion për transportin nga aeroporti, nëse ofrohet.]]' },
+      {
+        title: 'Sa ditë',
+        text: 'Kontroll, pastrim, mbushje ose nxjerrje e thjeshtë: 1–2 ditë. Nxjerrje kirurgjikale ose e dhëmbit të pjekurisë: rreth 7–10 ditë, bashkë me kontrollin. Kanal rrënjor: zakonisht 1–2 javë, me kurorën 2–3 javë. Kurora, ura ose faseta: rreth 1–3 javë. Proteza: rreth 3–6 javë, plus disa ditë për rregullime. Implantet: ardhja e parë rreth 7–10 ditë, pas 3–6 muajsh ardhja e dytë rreth 1–2 javë.',
+      },
+      {
+        title: 'Koha e vizitës',
+        text: 'Në verë dhe gjatë festave të fundvitit vijnë shumica e pacientëve nga jashtë, prandaj na shkruani disa javë më herët. Lini edhe një ose dy ditë rezervë në fund për kontrollin.',
+      },
+      {
+        title: 'Pas kthimit në shtëpi',
+        text: 'Ju japim udhëzimet për kujdesin pas trajtimit. Nëse keni pyetje ose diçka nuk shkon, na shkruani në WhatsApp.',
+      },
     ],
     treatmentsLabel: 'Trajtimet',
     treatmentsHeading: 'Trajtimet që mund të planifikoni',
     contactHeading: 'Filloni me një mesazh.',
     contactText: 'Na shkruani nga Gjermania, Zvicra, Austria ose kudo që jeni. Ju përgjigjemi dhe e planifikojmë vizitën bashkë.',
+    // Questions for patients who live abroad (the home page has the general ones)
+    faq: [
+      {
+        q: 'Çfarë duhet t’ju dërgoj para se të vij?',
+        a: 'Disa foto të qarta të dhëmbëve (nga përpara, lart dhe poshtë) dhe, nëse e keni, një rëntgen panoramik jo më të vjetër se një vit. Na tregoni çfarë ju shqetëson dhe cilat ditë do të jeni në Kosovë.',
+      },
+      {
+        q: 'A mund ta përfundoj trajtimin sa jam në Kosovë?',
+        a: 'Për shumicën e trajtimeve po, nëse na shkruani më herët dhe i planifikojmë ditët bashkë. Implantet kërkojnë dy ardhje me disa muaj ndërmjet, kurse ortodoncia kontrolle të rregullta për muaj të tërë.',
+      },
+      {
+        q: 'Çfarë ndodh nëse kam një problem pasi kthehem?',
+        a: 'Na shkruani në WhatsApp me një përshkrim dhe, nëse mundeni, një foto. Ju këshillojmë çfarë të bëni. Nëse ju duhet ndihmë e menjëhershme, drejtohuni te një dentist aty ku jeni dhe na njoftoni.',
+      },
+      {
+        q: 'Në cilat gjuhë mund të komunikojmë?',
+        a: 'Në shqip, anglisht dhe gjermanisht.',
+      },
+      {
+        q: 'Çfarë duhet të dimë për shëndetin tuaj?',
+        a: 'Na tregoni për sëmundjet, alergjitë dhe barnat që merrni, sidomos barnat për hollimin e gjakut ose për kockat. Kjo është e rëndësishme para çdo nxjerrjeje ose implanti.',
+      },
+    ],
   },
   faq: {
     label: 'Pyetje',
@@ -299,11 +350,16 @@ const sq = {
       },
       {
         q: 'A mund të konsultohem para se të vij nga jashtë?',
-        a: '[[Përgjigjja do të plotësohet nga klinika.]]',
+        a: 'Po. Na dërgoni në WhatsApp ose Viber disa foto të dhëmbëve dhe, nëse e keni, një rëntgen panoramik. Ju japim një orientim të parë dhe ju tregojmë sa ditë të planifikoni. Plani i saktë caktohet pas kontrollit në klinikë.',
       },
-      { q: 'Sa zgjat trajtimi me implante dentare?', a: '[[Përgjigjja do të plotësohet nga klinika.]]' },
-      { q: 'Çfarë duhet të sjell në vizitën e parë?', a: '[[Përgjigjja do të plotësohet nga klinika.]]' },
-      { q: 'Cilat mënyra pagese pranohen?', a: '[[Përgjigjja do të plotësohet nga klinika.]]' },
+      {
+        q: 'Sa zgjat trajtimi me implante dentare?',
+        a: 'Zakonisht kryhet në dy faza. Pas kontrollit dhe radiografisë, implanti vendoset gjatë ardhjes së parë, pastaj kocka shërohet rreth 3–6 muaj. Në ardhjen e dytë vendoset kurora. Nëse duhet shtim kocke, koha mund të zgjatet.',
+      },
+      {
+        q: 'Çfarë duhet të sjell në vizitën e parë?',
+        a: 'Një dokument identifikimi, listën e barnave që merrni (sidomos barnat për hollimin e gjakut) dhe rëntgenët ose raportet e mëparshme dentare, nëse i keni. Na tregoni edhe për sëmundje, alergji ose shtatzëni.',
+      },
     ],
   },
   contact: {
@@ -314,6 +370,7 @@ const sq = {
     email: 'Email',
     hours: 'Orari',
     days: { weekdays: 'E hënë – E premte', saturday: 'E shtunë', sunday: 'E diel' },
+    byAppointment: 'Rekomandohet termini paraprak',
     mapTitle: 'Harta e vendndodhjes së klinikës',
     write: 'Na shkruani',
     directions: 'Merrni udhëzimet',
@@ -364,8 +421,19 @@ const sq = {
     animation: 'Animacion',
     pauseAnimation: 'Ndalo animacionin',
     playAnimation: 'Luaj animacionin',
-    consultHeading: 'Keni pyetje për këtë trajtim?',
+    consultHeading: 'Gati për një konsultë?',
     consultText: 'Një konsultë është mënyra më e mirë për të kuptuar nëse ky trajtim është i përshtatshëm për ju.',
+    // Practical blocks on each treatment page
+    glance: 'Shkurtimisht',
+    facts: { visits: 'Vizitat', anaesthesia: 'Anestezia', recovery: 'Rikuperimi', lasts: 'Qëndrueshmëria' },
+    factsNote: 'Vlera orientuese. Plani juaj i saktë caktohet pas kontrollit.',
+    suitable: 'Për kë është',
+    alternatives: 'Alternativat',
+    compare: 'Krahasimi i opsioneve',
+    compareHint: 'Rrëshqitni anash për të parë të gjithë tabelën',
+    aftercare: 'Pas trajtimit',
+    doctors: 'Kush ju trajton',
+    doctorProfile: 'Profili i mjekut',
     pendingIntro: '[[Hyrje e shkurtër për trajtimin, e shkruar ose e miratuar nga klinika.]]',
     pendingBody: [
       '[[Përshkrimi i trajtimit: për kë është i përshtatshëm dhe çfarë përfshin. Teksti do të sigurohet nga klinika.]]',
@@ -388,7 +456,7 @@ const sq = {
     label: 'Shpjegim',
     title: 'Si funksionon implanti dentar',
     intro:
-      'Implanti zëvendëson rrënjën e dhëmbit që mungon. Një kunj i vogël titani vendoset në kockën e nofullës, kocka rritet rreth tij dhe mbi të fiksohet një kurorë. Rezultati është një dhëmb që duket, ndihet dhe funksionon si i natyrshëm.',
+      'Implanti zëvendëson rrënjën e dhëmbit që mungon. Një kunj i vogël titani vendoset në kockën e nofullës, kocka rritet rreth tij dhe mbi të fiksohet një kurorë. Rezultati është një dhëmb që duket dhe funksionon shumë ngjashëm me një dhëmb natyral.',
     steps: [
       {
         title: 'Implanti',

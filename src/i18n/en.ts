@@ -18,6 +18,7 @@ const en: typeof sq = {
     readLess: 'Show less',
     skip: 'Skip to content',
     closed: 'Closed',
+    photo: 'Photo',
   },
   booking: {
     title: 'Book an appointment',
@@ -131,7 +132,7 @@ const en: typeof sq = {
   hero: {
     eyebrow: 'Dental Clinic',
     headline: 'Smile like you mean it.',
-    sub: 'Implants, prosthetics and aesthetic dentistry by Dr. Petriti & Dr. Vlera, who take the time to explain every step.',
+    sub: 'Implants, prosthetics and aesthetic dentistry by Dr. Petriti & Dr. Vlera, who take the time to explain every step.',
     cta1: 'Book an appointment',
     location: 'Prishtina, Kosovo',
   },
@@ -151,7 +152,10 @@ const en: typeof sq = {
   },
   approach: {
     label: 'Approach',
-    statement: 'Calm, precision and a clear explanation at every step.',
+    statement: 'Calm, precise care and a clear explanation at every step.',
+    imageAlt: 'Dr. Vlera shows a patient her new smile in a hand mirror',
+    stepsLabel: 'Your visit',
+    stepsHeading: 'Three steps, no surprises.',
     steps: [
       {
         title: 'Conversation',
@@ -178,17 +182,19 @@ const en: typeof sq = {
       {
         name: 'Dr. Petrit Hoxha',
         role: 'Specialist in Oral Surgery',
+        badge: 'Doctor',
         bio: 'Born in Gjakova in 1983. In 2007 he graduated from the Faculty of Medicine, Department of Dentistry, earning the title Doctor of Dental Medicine.\nAfter completing his internship, he received his licence for independent practice in July 2008.',
         experience: 'After working as a general dentist, in January 2012 he began his specialisation in oral surgery at Dubrava University Hospital in Zagreb. In December 2015 he passed the specialist examination and earned the title Specialist in Oral Surgery. He is a member of the Kosovo Chamber of Dentists and has taken part in many local and international training courses in oral surgery and aesthetic dentistry.',
-        education: 'Dr. Med. Dent.',
+        education: 'Doctor of Dental Medicine · Specialisation: Zagreb, 2015',
         quote: '',
       },
       {
         name: 'Dr. Vlera Hoxha',
-        role: 'Master and Specialist in Prosthodontics',
+        role: 'Specialist in Prosthodontics, Master’s degree',
+        badge: 'Doctor',
         bio: 'Born in Peja, where she also completed secondary school. She graduated from the Faculty of Dentistry in Tirana with the title Doctor of Dental Medicine. After her internship she passed the licensing examination and received her licence for independent practice.',
         experience: "In 2012 she began her specialisation in prosthodontics at the Dental Clinic of the School of Dental Medicine in Zagreb. In 2013 she started a master's degree at the same school, completing it in June 2015. In October 2015 she passed the specialist examination and earned the title Specialist in Prosthodontics. She has attended a number of local and international congresses and courses in both prosthodontics and aesthetic dentistry, and is currently a member of the Kosovo Dental Association.",
-        education: 'Dr. Med. Dent. · Univ. Mag. Med. Dent.',
+        education: 'Doctor of Dental Medicine, Tirana · Master’s and specialisation: Zagreb, 2015',
         quote: '',
       },
     ],
@@ -209,7 +215,7 @@ const en: typeof sq = {
   cases: {
     label: 'Clinical cases · Before & after',
     heading: 'Results from our work',
-    intro: 'Real photographs of our patients, never retouched. Drag the divider to compare before and after treatment.',
+    intro: 'Photographs of our patients, published with their consent. Drag the divider to compare before and after treatment.',
     before: 'Before',
     after: 'After',
     compare: 'Before and after comparison',
@@ -244,16 +250,19 @@ const en: typeof sq = {
     heading: 'Wherever you are, your treatment is planned before you arrive.',
     text: 'For patients visiting Kosovo during holidays or family visits, the first contact can happen from a distance. Write to us and we will plan your visit to the clinic together.',
     points: [
-      { title: 'First contact', text: 'Message us on WhatsApp or Viber, wherever you are.' },
-      { title: 'Treatment plan', text: '[[How the plan is prepared before arrival, according to the clinic.]]' },
-      { title: 'Your stay in Prishtina', text: '[[Approximate length of stay and practical information.]]' },
+      { title: 'First contact', text: 'Send us a few photos of your teeth on WhatsApp or Viber, or an X-ray if you have one.' },
+      { title: 'First assessment', text: 'We tell you what treatment you are likely to need and how many days to plan. The exact plan follows the examination.' },
+      { title: 'How many days', text: 'Most treatments take a few days to a few weeks. Implants and orthodontics need more than one visit.' },
     ],
     cta: 'Dental tourism information',
+    imageAlt: 'A rainbow over Prishtina and the National Library at dusk',
   },
   diasporaPage: {
     title: 'Dental tourism in Prishtina',
+    heroAlt: 'Prishtina at sunset, with the National Library, the "Liria ka emër" tower and the cathedral',
+    stayAlt: 'A dentist going through the treatment plan with a patient on a tablet',
     description:
-      'Information for patients from Germany, Switzerland, Austria and elsewhere: treatments, planning your stay and consultation with Dental Clinic Dr. Petriti & Dr. Vlera.',
+      'Information for patients from Germany, Switzerland, Austria and elsewhere: assessment from home, how many days to plan, treatments and consultation with Dental Clinic Dr. Petriti & Dr. Vlera.',
     eyebrow: 'Dental tourism',
     heading: 'Your treatment in Prishtina, planned from home.',
     intro:
@@ -263,25 +272,64 @@ const en: typeof sq = {
     steps: [
       {
         title: 'Write to us',
-        text: 'Contact us via WhatsApp, Viber or phone. [[Which information or photographs the clinic asks for at first contact.]]',
+        text: 'Contact us via WhatsApp, Viber or phone. Tell us briefly what is bothering you and, if you can, send a few photos of your teeth or a recent X-ray. We reply as soon as we can.',
       },
-      { title: 'Consultation', text: '[[How the first consultation takes place, remotely or at the clinic.]]' },
-      { title: 'Plan and duration', text: '[[How the treatment plan is defined and how many days to plan for.]]' },
-      { title: 'Treatment and follow-up', text: '[[How sessions and the follow-up check are organised.]]' },
+      {
+        title: 'Assessment from home',
+        text: 'From the photos and X-ray we give you a first orientation: what treatment you are likely to need and how many days to plan. A firm diagnosis is only possible at an examination in the clinic.',
+      },
+      {
+        title: 'Written plan',
+        text: 'At your first visit we examine you and give you the treatment plan in writing: the steps and the number of visits. You decide with no obligation.',
+      },
+      {
+        title: 'Treatment and after you go home',
+        text: 'We schedule the sessions around the days you are in Kosovo. Once you are home we stay in touch on WhatsApp, and the next check-up takes place on your next visit.',
+      },
     ],
-    stayLabel: 'Your stay',
-    stayHeading: 'Planning your stay',
-    stayText:
-      'Practical information about your stay will be supplied by the clinic. This can include advice on the best time to visit and how to organise your days.',
+    stayLabel: 'Your visit',
+    stayHeading: 'Planning your visit',
+    stayText: 'These tips help you choose your days so the treatment is finished before you go home.',
     stayItems: [
-      { title: 'When to visit', text: '[[Recommendations on timing and number of days.]]' },
-      { title: 'Accommodation', text: '[[Information on accommodation, if the clinic offers assistance.]]' },
-      { title: 'Transport', text: '[[Information on airport transport, if offered.]]' },
+      {
+        title: 'How many days',
+        text: 'Check-up, cleaning, fillings or a simple extraction: 1–2 days. Surgical or wisdom tooth extraction: about 7–10 days, including the check. Root canal treatment: usually 1–2 weeks, 2–3 weeks with a crown. Crowns, bridges or veneers: about 1–3 weeks. Dentures: about 3–6 weeks, plus a few days for adjustments. Implants: first visit about 7–10 days, then after 3–6 months a second visit of about 1–2 weeks.',
+      },
+      {
+        title: 'When to visit',
+        text: 'Most patients from abroad come in summer and over the end-of-year holidays, so write to us a few weeks ahead. Leave a spare day or two at the end for a check.',
+      },
+      {
+        title: 'After you go home',
+        text: 'We give you instructions for aftercare. If you have questions or something does not feel right, message us on WhatsApp.',
+      },
     ],
     treatmentsLabel: 'Treatments',
     treatmentsHeading: 'Treatments you can plan',
     contactHeading: 'Start with a message.',
     contactText: 'Write to us from Germany, Switzerland, Austria or wherever you are. We will reply and plan your visit together.',
+    faq: [
+      {
+        q: 'What should I send you before I come?',
+        a: 'A few clear photos of your teeth (from the front, top and bottom) and, if you have one, a panoramic X-ray no older than a year. Tell us what is bothering you and which days you will be in Kosovo.',
+      },
+      {
+        q: 'Can I finish my treatment while I am in Kosovo?',
+        a: 'For most treatments yes, if you write to us early and we plan the days together. Implants need two visits a few months apart, and orthodontics needs regular check-ups over many months.',
+      },
+      {
+        q: 'What if I have a problem after I go home?',
+        a: 'Message us on WhatsApp with a description and, if you can, a photo. We will advise you what to do. If you need help straight away, see a dentist where you are and let us know.',
+      },
+      {
+        q: 'Which languages can we speak?',
+        a: 'Albanian, English and German.',
+      },
+      {
+        q: 'What should we know about your health?',
+        a: 'Tell us about illnesses, allergies and the medicines you take, especially blood thinners or medicines for your bones. This matters before any extraction or implant.',
+      },
+    ],
   },
   faq: {
     label: 'Questions',
@@ -292,10 +340,18 @@ const en: typeof sq = {
         q: 'How can I book an appointment?',
         a: 'You can call us or send a message on WhatsApp or Viber. The numbers are at the bottom of this page and in the contact bar on mobile.',
       },
-      { q: 'Can I get a consultation before travelling from abroad?', a: '[[Answer to be supplied by the clinic.]]' },
-      { q: 'How long does dental implant treatment take?', a: '[[Answer to be supplied by the clinic.]]' },
-      { q: 'What should I bring to my first visit?', a: '[[Answer to be supplied by the clinic.]]' },
-      { q: 'Which payment methods are accepted?', a: '[[Answer to be supplied by the clinic.]]' },
+      {
+        q: 'Can I get a consultation before coming from abroad?',
+        a: 'Yes. Send us a few photos of your teeth on WhatsApp or Viber and, if you have one, a panoramic X-ray. We give you a first orientation and tell you how many days to plan. The exact plan is set after the examination in the clinic.',
+      },
+      {
+        q: 'How long does dental implant treatment take?',
+        a: 'It is usually done in two stages. After the examination and X-ray, the implant is placed during your first visit, then the bone heals for about 3–6 months. The crown is fitted on your second visit. If bone grafting is needed, it can take longer.',
+      },
+      {
+        q: 'What should I bring to my first visit?',
+        a: 'An ID document, a list of the medicines you take (especially blood thinners), and any earlier X-rays or dental reports. Please also tell us about illnesses, allergies or pregnancy.',
+      },
     ],
   },
   contact: {
@@ -306,6 +362,7 @@ const en: typeof sq = {
     email: 'Email',
     hours: 'Opening hours',
     days: { weekdays: 'Monday – Friday', saturday: 'Saturday', sunday: 'Sunday' },
+    byAppointment: 'Appointments recommended',
     mapTitle: 'Map showing the clinic location',
     write: 'Write to us',
     directions: 'Get directions',
@@ -356,8 +413,18 @@ const en: typeof sq = {
     animation: 'Animation',
     pauseAnimation: 'Pause animation',
     playAnimation: 'Play animation',
-    consultHeading: 'Questions about this treatment?',
+    consultHeading: 'Ready to book a consultation?',
     consultText: 'A consultation is the best way to understand whether this treatment is right for you.',
+    glance: 'At a glance',
+    facts: { visits: 'Visits', anaesthesia: 'Anaesthesia', recovery: 'Recovery', lasts: 'How long it lasts' },
+    factsNote: 'Typical figures. Your own plan is set after the examination.',
+    suitable: 'Who it is for',
+    alternatives: 'Alternatives',
+    compare: 'Comparing the options',
+    compareHint: 'Swipe sideways to see the whole table',
+    aftercare: 'After treatment',
+    doctors: 'Who treats you',
+    doctorProfile: 'Doctor profile',
     pendingIntro: '[[A short introduction to the treatment, written or approved by the clinic.]]',
     pendingBody: [
       '[[Description of the treatment: who it is suitable for and what it involves. Text to be supplied by the clinic.]]',
@@ -380,7 +447,7 @@ const en: typeof sq = {
     label: 'Explained',
     title: 'How a dental implant works',
     intro:
-      'An implant replaces the root of a missing tooth. A small titanium post is placed in the jawbone, the bone grows around it, and a crown is fixed on top. The result is a tooth that looks, feels and works like a natural one.',
+      'An implant replaces the root of a missing tooth. A small titanium post is placed in the jawbone, the bone grows around it, and a crown is fixed on top. The result is a tooth that looks and works very much like a natural one.',
     steps: [
       {
         title: 'The implant',

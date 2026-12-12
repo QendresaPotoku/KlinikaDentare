@@ -20,10 +20,13 @@ const rows = teamGroups.flatMap((g) =>
     const s = isDoctor ? undefined : t.team.staff[m.index];
     const name = d?.name ?? s!.name;
     const role = d?.role ?? s!.role;
-    const [firstName, ...rest] = name.split(' ');
+    // A title like "Dr." stays with the first name instead of standing alone on its line
+    const words = name.split(' ');
+    const lead = words[0].endsWith('.') && words.length > 2 ? 2 : 1;
+    const nameLines = [words.slice(0, lead).join(' '), words.slice(lead).join(' ')].filter(Boolean);
     const person: IdCardPerson = {
-      firstName,
-      lastName: rest.join(' '),
+      firstName: nameLines[0],
+      lastName: nameLines[1] ?? '',
       role,
       tone: m.tone,
       photo: m.photo,
@@ -34,7 +37,9 @@ const rows = teamGroups.flatMap((g) =>
     return {
       id: m.id,
       person,
-      tag: t.team.groups[g.id],
+      nameLines,
+      // A doctor's badge carries their own word (Mjek / Mjeke); staff badges carry the group name
+      tag: d?.badge ?? t.team.groups[g.id],
       quote: d && real(d.quote) ? d.quote : '',
       statement,
       qualification: d?.education ?? '',
@@ -77,8 +82,7 @@ const tilts = [-2.5, 2, -1.5, 1.2];
       <div class="text-col">
         <Ph as="p" class="role" text={r.person.role} lang={lang} data-reveal="fade" />
         <h2 class="name" id={`${r.id}-name`} data-reveal="fade">
-          <span>{r.person.firstName}</span>
-          {r.person.lastName && <span>{r.person.lastName}</span>}
+          {r.nameLines.map((line) => <span>{line}</span>)}
         </h2>
 
         {r.quote && (

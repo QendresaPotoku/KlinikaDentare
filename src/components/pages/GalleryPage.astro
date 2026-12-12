@@ -10,7 +10,8 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
 const cats = t.gallery.categories;
-const filters: GalleryCategory[] = ['interior', 'team', 'treatment'];
+// Add 'interior' back once the clinic supplies photos of its rooms.
+const filters: GalleryCategory[] = ['team', 'treatment', 'cases'];
 
 // Large version for the lightbox; the grid itself only loads small tiles.
 const full = await Promise.all(gallery.map((item) => getImage({ src: item.image, width: 1800 })));
@@ -35,9 +36,9 @@ const full = await Promise.all(gallery.map((item) => getImage({ src: item.image,
           data-reveal="mask"
           data-lightbox-open={i}
           data-full={full[i].src}
-          aria-label={`${t.gallery.open}: ${item.alt}`}
+          aria-label={`${t.gallery.open}: ${item.alt[lang]}`}
         >
-          <Image src={item.image} alt={item.alt} style={item.focus && `object-position: ${item.focus}`} widths={[400, 600, 900]} sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw" />
+          <Image src={item.image} alt={item.alt[lang]} style={item.focus && `object-position: ${item.focus}`} widths={[400, 600, 900]} sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw" />
           <span class="tile-tag">{cats[item.category]}</span>
         </button>
       </figure>

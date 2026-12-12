@@ -5,7 +5,7 @@ import Hero from '../../components/home/Hero.astro';
 import Treatments from '../../components/home/Treatments.astro';
 import Approach from '../../components/home/Approach.astro';
 import CrewCards from '../../components/home/CrewCards.astro';
-import Video from '../../components/home/Video.astro';
+// import Video from '../../components/home/Video.astro';
 import Testimonials from '../../components/home/Testimonials.astro';
 import Cases from '../../components/home/Cases.astro';
 import GalleryPreview from '../../components/home/GalleryPreview.astro';
@@ -39,7 +39,8 @@ const t = useT(lang);
   <Approach lang={lang} />
   <CrewCards lang={lang} />
   <GalleryPreview lang={lang} />
-  <Video lang={lang} />
+  {/* "A look inside the clinic" (Video) is off until the clinic supplies its video */}
+  {/* <Video lang={lang} /> */}
   <Testimonials lang={lang} />
   {cases.length > 0 && <Cases lang={lang} />}
   <Diaspora lang={lang} />

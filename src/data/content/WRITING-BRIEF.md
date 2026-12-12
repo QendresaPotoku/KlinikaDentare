@@ -80,3 +80,34 @@ page, in our own words. Steps:
    (keep exactly 3 or 6), extend `faq` up to 6 items. Keep sq/en/de in sync.
 4. Reply with a table per sub-treatment: reference topic, where it is now covered on our page
    (field), or why it was deliberately left out.
+
+## Third round: practical blocks (every entry, all three languages)
+
+Many readers are patients from abroad (Germany, Switzerland, Austria) planning treatment around a
+holiday in Kosovo, so be concrete about visits, time and recovery. Same hard rules as above (original
+wording, hedged, no prices, no brands, no guarantees). Add these fields to EVERY entry (category and
+sub-treatment) in sq, en and de, keeping the three languages in sync:
+
+- `facts`: `{ visits, anaesthesia, recovery, lasts }`. Short values, max ~8 words each, no full stop.
+  - `visits`: how many visits and over what time, e.g. "Usually 1 visit of 30–60 minutes",
+    "2 visits, about 1–2 weeks apart", "2 stages, 3–6 months apart". This is the most important fact.
+  - `anaesthesia`: e.g. "Local anaesthetic", "Usually not needed".
+  - `recovery`: e.g. "Back to normal the same day", "Mild swelling for 2–3 days".
+  - `lasts`: typical longevity in general terms, e.g. "Many years with good care", "10–15 years or
+    more", "Ongoing: check-ups every 6 months". Hedged.
+- `suitable`: 3–5 bullets, who the treatment is for (each one short line, no full stop needed;
+  sentence fragments are fine, e.g. "One or more missing teeth").
+- `alternatives`: 2–3 items `{ name, text }`: other options for the same problem, with one sentence
+  on when that option is the better choice. Use our own treatment names where they exist.
+- `aftercare`: 3–5 short practical instructions for after the treatment (one sentence each).
+- `compare` ONLY where named below: `{ columns: [first column header, option A, option B, option C],
+  rows: [{ label, values: [A, B, C] }] }`, 5–7 rows, values of 1–5 words. Rows such as: what it
+  replaces or fixes, teeth next to it, number of visits, how it feels, cleaning, typical longevity.
+  Nothing about cost.
+  - `implants` (category): implant vs bridge vs removable denture.
+  - `crowns-bridges` (category): zirconia vs metal-ceramic vs E.max.
+  - `dentures` (category): complete vs partial vs implant-supported (use the names in treatments.ts
+    services if they exist).
+
+Do not change existing fields except to fix a factual error. Do not add any price or "cost" section. No money at all: no costs, payment, "cheaper", "more affordable" or
+"more economical", not even as a comparison (the clinic's decision).

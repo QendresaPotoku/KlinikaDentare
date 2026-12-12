@@ -6,6 +6,8 @@ import case2 from '../assets/cases/2.png';
 import case3 from '../assets/cases/3.png';
 import case4 from '../assets/cases/4.png';
 import case5 from '../assets/cases/5.png';
+import case6 from '../assets/cases/6.jpg';
+import case7 from '../assets/cases/7.jpg';
 
 /**
  * Before and after cases for the homepage section.
@@ -51,4 +53,7 @@ export const cases: ClinicalCase[] = [
   { combined: case3, crop: { before: [192, 90, 435], after: [163, 518, 470] } },
   { combined: case4, crop: { before: [155, 31, 510], after: [195, 467, 449] } },
   { combined: case5, crop: { before: [142, 38, 565], after: [180, 498, 509] } },
+  // Instagram, Aug 2026 (instagram.com/p/Dbv-jZ7MIAa) and Mar 2023 (instagram.com/p/CqLX1PAow_F)
+  { combined: case6, crop: { before: [248, 125, 600], after: [278, 874, 548] } },
+  { combined: case7, crop: { before: [230, 81, 522], after: [188, 648, 580] } },
 ];

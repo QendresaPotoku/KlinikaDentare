@@ -195,7 +195,8 @@ const tp = t.treatmentPage;
     display: grid;
     align-content: start;
     gap: 28px;
-    padding: clamp(28px, 3vw, 48px) clamp(16px, 1.6vw, 28px) 32px clamp(16px, 1.4vw, 24px);
+    /* Left padding lines the list up under the logo (set by .tlayout in TreatmentDetail) */
+    padding: clamp(28px, 3vw, 48px) clamp(12px, 1.2vw, 20px) 32px var(--tside-pad, clamp(16px, 1.4vw, 24px));
     /* Reopening: the column widens first, then the list fades in */
     transition:
       opacity 0.45s var(--ease) 0.22s,

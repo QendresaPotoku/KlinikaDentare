@@ -7,8 +7,10 @@ import Ph from '../Ph.astro';
 import { useT, paths, ph, type Lang } from '../../i18n';
 import { links, site } from '../../config/site';
 import { treatments } from '../../data/treatments';
-import haze from '../../assets/photos/prishtina-haze.jpg';
-import library from '../../assets/photos/prishtina-library.jpg';
+import goldenHour from '../../assets/photos/prishtina-golden-hour.jpg';
+// A dentist going through the plan on a tablet with a patient (Pexels 3952125).
+// Not the X-ray desk photo: that one is already on the home page.
+import planPhoto from '../../assets/stock/plan-tablet.jpg';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -18,9 +20,10 @@ const d = t.diasporaPage;
 
 <section class="d-hero on-dark" data-hero aria-labelledby="d-title">
   <div class="hero-media">
-    <Image src={haze} alt="Prishtinë" widths={[800, 1200, 1600, 2000, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <Image src={goldenHour} alt={d.heroAlt} widths={[800, 1200, 1600, 1920]} sizes="100vw" loading="eager" fetchpriority="high" />
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
+  <p class="hero-credit">{t.common.photo}: {site.cityPhotoCredit}</p>
   <div class="hero-content container">
     <p class="label label--light" data-reveal="fade" data-immediate data-delay="0.3">{d.eyebrow}</p>
     <h1 id="d-title" class="h1" data-split data-immediate data-delay="0.4">{d.heading}</h1>
@@ -49,17 +52,19 @@ const d = t.diasporaPage;
     </ol>
   </section>
 
+  <!-- Planning the visit: heading, text and a modest photo on the left, the tips on the right.
+       Not another city photo: Prishtina is already the hero of this page. -->
   <section class="stay" aria-labelledby="stay-title">
-    <div class="stay-wrap">
-      <figure class="stay-img media" data-reveal="mask-side">
-        <div data-parallax="8">
-          <Image src={library} alt="Prishtinë" widths={[600, 900, 1300]} sizes="(max-width: 900px) 100vw, 45vw" />
-        </div>
-      </figure>
+    <div class="container">
       <div class="stay-copy">
-        <p class="label" data-reveal="fade">{d.stayLabel}</p>
-        <h2 id="stay-title" class="h2" data-split>{d.stayHeading}</h2>
-        <p class="body" data-reveal="fade">{d.stayText}</p>
+        <div class="stay-intro">
+          <p class="label" data-reveal="fade">{d.stayLabel}</p>
+          <h2 id="stay-title" class="h2" data-split>{d.stayHeading}</h2>
+          <p class="body" data-reveal="fade">{d.stayText}</p>
+          <figure class="stay-img media" data-reveal="mask">
+            <Image src={planPhoto} alt={d.stayAlt} widths={[500, 800, 1100]} sizes="(max-width: 900px) 100vw, 40vw" />
+          </figure>
+        </div>
         <dl class="stay-list">
           {d.stayItems.map((it) => (
             <div data-reveal="fade">
@@ -94,7 +99,7 @@ const d = t.diasporaPage;
   </section>
 
 
-  <Faq lang={lang} id="faq" label={t.faq.label} heading={t.faq.heading} items={t.faq.items} />
+  <Faq lang={lang} id="faq" label={t.faq.label} heading={t.faq.heading} items={d.faq} />
 
   <section class="d-contact section" aria-labelledby="dc-title">
     <div class="container grid">
@@ -133,6 +138,18 @@ const d = t.diasporaPage;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    /* The National Library sits on the left of the photo; keep it in frame on narrow screens */
+    object-position: 22% 50%;
+  }
+  /* Photographer credit, small in the bottom right corner, below the hero text's bottom padding */
+  .hero-credit {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 18px;
+    z-index: 2;
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: rgb(250 249 247 / 0.7);
   }
   .hero-shade {
     position: absolute;
@@ -207,26 +224,24 @@ const d = t.diasporaPage;
 
   .stay {
     background: var(--stone);
-  }
-  .stay-wrap {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(40px, 7vw, 128px);
-    align-items: center;
-    max-width: var(--max);
-    margin-inline: auto;
-    padding-right: var(--gutter);
+    padding-block: var(--section-sm);
   }
   .stay-img {
-    min-height: min(76vh, 720px);
-    height: 100%;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    margin-top: 10px;
   }
+  /* Heading, text and photo on the left, the tips on the right */
   .stay-copy {
     display: grid;
-    gap: 26px;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(32px, 5vw, 96px);
+    align-items: start;
+  }
+  .stay-intro {
+    display: grid;
+    gap: 22px;
     justify-items: start;
-    padding-block: var(--section-sm);
-    max-width: 38rem;
   }
   .stay-list {
     width: 100%;
@@ -340,17 +355,8 @@ const d = t.diasporaPage;
     }
   }
   @media (max-width: 900px) {
-    .stay-wrap {
-      grid-template-columns: 1fr;
-      padding-right: 0;
-    }
-    .stay-img {
-      min-height: 0;
-      aspect-ratio: 4 / 3.4;
-    }
     .stay-copy {
-      padding-inline: var(--gutter);
-      max-width: none;
+      grid-template-columns: 1fr;
     }
     .steps-head .label,
     .steps-head .h2 {
