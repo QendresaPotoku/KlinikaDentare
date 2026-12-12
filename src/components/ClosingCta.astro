@@ -21,7 +21,8 @@ const text = Astro.props.text ?? t.cta.text;
 <section class="cta on-dark" aria-labelledby="cta-title">
   <div class="bg media">
     <div data-parallax="10">
-      <Image src={bg} alt={t.diasporaPage.heroAlt} widths={[800, 1200, 1600, 1920]} sizes="100vw" />
+      {/* On phones the section is taller than wide (about 600px); the 16:9 photo covering it needs ~1060px */}
+      <Image src={bg} alt={t.diasporaPage.heroAlt} widths={[800, 1200, 1600, 1920]} sizes="(max-width: 760px) max(100vw, 1060px), 100vw" />
     </div>
   </div>
   <div class="shade" aria-hidden="true"></div>
@@ -108,9 +109,12 @@ const text = Astro.props.text ?? t.cta.text;
       flex: 1 1 100%;
       justify-content: space-between;
     }
+    /* Two side by side: narrower padding so "WhatsApp" fits on a 320px phone */
     .actions .btn:not(.btn--primary) {
       flex: 1 1 40%;
       justify-content: center;
+      gap: 10px;
+      padding-inline: 14px;
     }
   }
 </style>

@@ -29,6 +29,13 @@ const imageFocus = sub ? sub.imageFocus : treatment.imageFocus;
 const altOf = (img: ImageMetadata) => imageAlt.get(img)?.[lang] ?? '';
 // Before (top) and after (bottom) in one image: shown whole, with a label on each half
 const detailIsBeforeAfter = beforeAfterImages.has(detailImage);
+// Photos fill their frame (object-fit: cover), so a photo wider than the frame's shape needs a file
+// wider than the frame. `vw` is the frame's width, `frame` its width / height.
+const coverVw = (img: ImageMetadata, frame: number, vw: number) => Math.round(vw * Math.max(1, img.width / img.height / frame));
+const heroSizes = `(max-width: 900px) ${coverVw(image, 4 / 3, 100)}vw, ${coverVw(image, 4 / 5, 42)}vw`;
+const detailSizes = detailIsBeforeAfter
+  ? '(max-width: 900px) 100vw, 40vw'
+  : `(max-width: 600px) ${coverVw(detailImage, 16 / 10, 100)}vw, (max-width: 900px) ${coverVw(detailImage, 4 / 3, 100)}vw, ${coverVw(detailImage, 4 / 3, 40)}vw`;
 
 const catHref = paths.treatment(lang, cat.slug);
 const subHref = (s: SubTreatment) => paths.subTreatment(lang, cat.slug, s.copy[lang].slug);
@@ -63,6 +70,9 @@ const body = c.body ?? tp.pendingBody;
 const steps = c.steps ?? tp.pendingSteps;
 const faq = c.faq ?? tp.pendingFaq;
 const [firstPara, ...morePara] = body;
+// Characters in the title's longest word: on phones the title shrinks just enough for that word to fit,
+// since the line animation (SplitText) cannot break a word ("Weisheitszahnentfernung").
+const longestWord = Math.max(...c.name.split(/[\s\-–/]+/).map((w) => w.length));
 
 // Practical blocks: a sub-treatment without its own falls back to the category's.
 const facts = c.facts ?? cat.facts;
@@ -100,7 +110,7 @@ const doctors = treatment.doctors.flatMap((id) => {
           </ol>
         </nav>
         <p class="label" data-reveal="fade" data-immediate data-delay="0.2">{sub ? cat.name : tp.eyebrow}</p>
-        <h1 class="hero-title" data-split data-immediate data-delay="0.3">{c.name}</h1>
+        <h1 class="hero-title" style={`--longest: ${longestWord}`} data-split data-immediate data-delay="0.3">{c.name}</h1>
         <Ph as="p" class="lead hero-intro" text={intro} lang={lang} data-reveal="fade" data-immediate data-delay="0.7" />
         <div class="head-ctas" data-reveal="fade" data-immediate data-delay="0.85">
           <a class="btn btn--primary" href={links.tel} data-book>{t.common.book}<Arrow /></a>
@@ -109,7 +119,7 @@ const doctors = treatment.doctors.flatMap((id) => {
       </div>
       <figure class="hero-media media" data-reveal="mask">
         <div data-parallax="6">
-          <Image src={image} alt={altOf(image)} style={imageFocus && `object-position: ${imageFocus}`} widths={[600, 900, 1200, 1600]} sizes="(max-width: 900px) 100vw, 42vw" loading="eager" />
+          <Image src={image} alt={altOf(image)} style={imageFocus && `object-position: ${imageFocus}`} widths={[600, 900, 1200, 1600]} sizes={heroSizes} loading="eager" />
         </div>
       </figure>
     </div>
@@ -158,7 +168,7 @@ const doctors = treatment.doctors.flatMap((id) => {
         )}
       </div>
       <figure class:list={['about-img media', { 'about-img--ba': detailIsBeforeAfter }]} data-reveal="mask">
-        <Image src={detailImage} alt={altOf(detailImage)} widths={[500, 800, 1100]} sizes="(max-width: 900px) 100vw, 40vw" />
+        <Image src={detailImage} alt={altOf(detailImage)} widths={[500, 800, 1100, 1600]} sizes={detailSizes} />
         {detailIsBeforeAfter && (
           <>
             <span class="ba-tag ba-tag--before" aria-hidden="true">{t.cases.before}</span>
@@ -307,8 +317,8 @@ const doctors = treatment.doctors.flatMap((id) => {
                         <Image
                           src={d.photo}
                           alt=""
-                          widths={[160, 240]}
-                          sizes="96px"
+                          widths={[160, 240, 320, 420]}
+                          sizes={`${Math.ceil(96 * (d.focus?.zoom ?? 1))}px`}
                           style={d.focus && `object-position: ${d.focus.x * 100}% ${d.focus.y * 100}%; transform-origin: ${d.focus.x * 100}% ${d.focus.y * 100}%; transform: scale(${d.focus.zoom})`}
                         />
                       )}
@@ -1091,6 +1101,23 @@ const doctors = treatment.doctors.flatMap((id) => {
     }
   }
   @media (max-width: 600px) {
+    /* A title word longer than the screen is wide makes the title smaller (about 0.5em per letter) */
+    .hero-title {
+      font-size: min(2.375rem, calc((100vw - 2 * var(--gutter)) / (var(--longest, 1) * 0.5)));
+    }
+    /* Long German words (Weisheitszahnentfernung, Kinderzahnheilkunde) break with a hyphen
+       instead of running past the edge of a 320px phone */
+    .option-text,
+    .next-name {
+      min-width: 0;
+    }
+    .option-name,
+    .next-name {
+      -webkit-hyphens: auto;
+      hyphens: auto;
+      /* anywhere (not break-word) also lets the column shrink below the longest word */
+      overflow-wrap: anywhere;
+    }
     /* The title already names the current page, so the last crumb is dropped to keep one line */
     .crumbs li:last-child {
       display: none;

@@ -14,13 +14,15 @@ const t = useT(lang);
 
 <section class="diaspora" id="diaspora" aria-labelledby="diaspora-title">
   <div class="wrap">
+    {/* sizes: the 2.2:1 panorama covers a taller box (4:3.4 on phones, about the text's height beside it),
+        so the file must be much wider than the box */}
     <figure class="img media" data-reveal="mask-side">
       <div data-parallax="8">
         <Image
           src={rainbow}
           alt={t.diaspora.imageAlt}
-          widths={[600, 900, 1300, 1800]}
-          sizes="(max-width: 900px) 100vw, 50vw"
+          widths={[600, 900, 1300, 1920]}
+          sizes="(max-width: 900px) 189vw, 1600px"
         />
       </div>
       <figcaption class="img-cap">Prishtinë<span class="img-credit">{t.common.photo}: {site.cityPhotoCredit}</span></figcaption>
@@ -140,7 +142,8 @@ const t = useT(lang);
   }
   @media (max-width: 900px) {
     .wrap {
-      grid-template-columns: 1fr;
+      /* minmax(0, …): a long word or button never widens the page past the screen */
+      grid-template-columns: minmax(0, 1fr);
       padding-right: 0;
     }
     .img {
@@ -168,6 +171,15 @@ const t = useT(lang);
     }
     .points .index-num {
       padding-top: 0.35em;
+    }
+    /* "Informationen zum Zahntourismus" is wider than a 320px phone: full width, text may wrap */
+    .ctas .btn--primary {
+      flex: 1 1 100%;
+      justify-content: space-between;
+      white-space: normal;
+      line-height: 1.3;
+      padding: 12px 20px;
+      text-align: left;
     }
   }
 </style>

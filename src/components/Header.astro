@@ -261,8 +261,11 @@ const currentState = (href: string) =>
   .menu-toggle {
     display: none;
     align-items: center;
+    justify-content: flex-end;
     gap: 12px;
     height: 44px;
+    /* A full 44px tap area even when only the two lines show (label hidden ≤420px) */
+    min-width: 44px;
     font-size: 0.8125rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;

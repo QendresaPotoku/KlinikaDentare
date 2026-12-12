@@ -18,13 +18,15 @@ const t = useT(lang);
 ---
 
 <section class="hero on-dark" data-hero="cinematic" aria-labelledby="hero-title">
+  {/* sizes: the 3:2 photo covers a tall box, so it must be 1.5× the box height wide
+      (phones: 66% of the screen height; wider screens: the full height) */}
   <div class="photo" aria-hidden="true">
     <div class="photo-move">
       <Image
         src={photo}
         alt=""
         widths={[800, 1200, 1600, 2000, 2600]}
-        sizes="(max-width: 760px) 100vw, 60vw"
+        sizes="(max-width: 760px) max(100vw, 99vh), (max-width: 1024px) max(70vw, 150vh), max(58vw, 150vh)"
         loading="eager"
         fetchpriority="high"
       />
@@ -192,6 +194,15 @@ const t = useT(lang);
       padding: 0;
     }
     .wa-label {
+      display: none;
+    }
+  }
+  /* 320–380px phones: "Book an appointment" needs the arrow's room beside the WhatsApp square */
+  @media (max-width: 380px) {
+    .cta-wrap .btn--primary {
+      padding: 0 16px;
+    }
+    .cta-wrap .btn--primary :global(.arrow) {
       display: none;
     }
   }

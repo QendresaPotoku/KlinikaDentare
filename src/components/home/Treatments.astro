@@ -7,6 +7,9 @@ import { featuredTreatments } from '../../data/treatments';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
+// The preview frame (wide screens only) is half the container and about square; the photo fills it
+// (object-fit: cover), so a landscape photo needs a file wider than the frame.
+const previewSizes = (img: { width: number; height: number }) => `${Math.round(50 * Math.max(1, img.width / img.height))}vw`;
 ---
 
 <section class="treatments section" id="treatments" aria-labelledby="treatments-title">
@@ -26,7 +29,7 @@ const t = useT(lang);
         <div class="preview-frame media" data-reveal="mask">
           {featuredTreatments.map((tr) => (
             <div class="preview-img" data-preview>
-              <Image src={tr.image} alt="" widths={[600, 900, 1200]} sizes="36vw" />
+              <Image src={tr.image} alt="" widths={[600, 900, 1200, 1600]} sizes={previewSizes(tr.image)} />
             </div>
           ))}
         </div>

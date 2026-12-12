@@ -20,7 +20,8 @@ const d = t.diasporaPage;
 
 <section class="d-hero on-dark" data-hero aria-labelledby="d-title">
   <div class="hero-media">
-    <Image src={goldenHour} alt={d.heroAlt} widths={[800, 1200, 1600, 1920]} sizes="100vw" loading="eager" fetchpriority="high" />
+    {/* The 16:9 photo covers the full-height hero, so it must be 1.78× the screen height wide */}
+    <Image src={goldenHour} alt={d.heroAlt} widths={[800, 1200, 1600, 1920]} sizes="max(100vw, 178vh)" loading="eager" fetchpriority="high" />
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
   <p class="hero-credit">{t.common.photo}: {site.cityPhotoCredit}</p>
@@ -62,7 +63,7 @@ const d = t.diasporaPage;
           <h2 id="stay-title" class="h2" data-split>{d.stayHeading}</h2>
           <p class="body" data-reveal="fade">{d.stayText}</p>
           <figure class="stay-img media" data-reveal="mask">
-            <Image src={planPhoto} alt={d.stayAlt} widths={[500, 800, 1100]} sizes="(max-width: 900px) 100vw, 40vw" />
+            <Image src={planPhoto} alt={d.stayAlt} widths={[500, 800, 1100, 1600]} sizes="(max-width: 900px) 113vw, 45vw" />
           </figure>
         </div>
         <dl class="stay-list">

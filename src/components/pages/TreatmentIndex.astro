@@ -25,9 +25,10 @@ const t = useT(lang);
       return (
         <li>
           <a class="card" href={paths.treatment(lang, c.slug)}>
+            {/* With two columns an odd last card spans the whole row (see .cards below), so its photo needs the full width */}
             <figure class="card-img media" data-reveal="mask">
               <div data-parallax="5">
-                <Image src={tr.image} alt="" style={tr.imageFocus && `object-position: ${tr.imageFocus}`} widths={[600, 900, 1300]} sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+                <Image src={tr.image} alt="" style={tr.imageFocus && `object-position: ${tr.imageFocus}`} widths={[600, 900, 1300, 1800]} sizes={`(max-width: 760px) 100vw, (max-width: 1100px) ${i === treatments.length - 1 && treatments.length % 2 === 1 ? 100 : 50}vw, 33vw`} />
               </div>
             </figure>
             <div class="card-body" data-reveal="fade">

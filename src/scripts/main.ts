@@ -820,8 +820,10 @@ function initMotion() {
       const frame = $('.expand-frame', el);
       const img = $('.expand-frame img', el);
       const text = $('.expand-text', el);
+      // The photo sticks (CSS) inside a taller track; scrubbing over the track replaces a JS pin,
+      // whose switch to position: fixed Chrome counted as a full-screen layout shift.
       const tl = gsap.timeline({
-        scrollTrigger: { trigger: el, start: 'top top', end: '+=110%', scrub: true, pin: true, anticipatePin: 1 },
+        scrollTrigger: { trigger: el.parentElement ?? el, start: 'top top', end: 'bottom bottom', scrub: true },
       });
       tl.fromTo(frame, { clipPath: 'inset(16% 22% 16% 22%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none' }, 0);
       if (img) tl.fromTo(img, { scale: 1.25 }, { scale: 1, ease: 'none' }, 0);
@@ -838,12 +840,12 @@ function initMotion() {
   window.addEventListener('load', () => ScrollTrigger.refresh());
 
   // Put the visitor back where they arrived (a hash such as /sq/#contact, or a restored scroll
-  // position), now that the pins have added their spacing, and let the reveals there fire.
+  // position), now that the layout is final, and let the reveals there fire.
   if (!startY && !hashTarget) return;
   const realign = () => {
     ScrollTrigger.refresh();
     const to = hashTarget ? hashTarget.getBoundingClientRect().top + window.scrollY : startY;
-    lenis?.resize(); // page height changed with the pin spacing; Lenis would clamp to the old limit
+    lenis?.resize(); // page height may have changed since Lenis measured it; it would clamp to the old limit
     window.scrollTo(0, to);
     lenis?.scrollTo(to, { immediate: true, force: true });
     ScrollTrigger.update();

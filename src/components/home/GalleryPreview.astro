@@ -22,7 +22,8 @@ const altFor = (img: ImageMetadata) => gallery.find((g) => g.image === img)?.alt
 const tiles = [
   { img: doctorsTogether, cat: c.team, cls: 'g1', sizes: '(max-width: 760px) 100vw, 50vw', focus: '50% 40%' },
   { img: alignerHand, cat: c.treatment, cls: 'g2', sizes: '(max-width: 760px) 50vw, 25vw', focus: '50% 50%' },
-  { img: prostheticsModel, cat: c.treatment, cls: 'g3', sizes: '(max-width: 760px) 50vw, 25vw', focus: '62% 50%' },
+  // 4:3 photo in a portrait tile on phones: the file must be about 1.8× the tile's width
+  { img: prostheticsModel, cat: c.treatment, cls: 'g3', sizes: '(max-width: 760px) 90vw, 25vw', focus: '62% 50%' },
   { img: alignerCase, cat: c.treatment, cls: 'g4', sizes: '(max-width: 760px) 100vw, 25vw', focus: '50% 65%' },
 ];
 ---

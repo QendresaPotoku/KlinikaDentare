@@ -23,15 +23,20 @@ const stepImages = [
 ---
 
 <section class="approach" aria-labelledby="approach-title">
+  {/* Wide screens: the track is taller than the screen and the photo sticks to the top while it
+      expands (CSS sticky, no JS pin, so the browser records no layout shift) */}
+  <div class="expand-track">
   <div class="expand on-dark" data-expand>
     <div class="expand-frame">
-      <Image src={room} alt={t.approach.imageAlt} widths={[800, 1200, 1600, 2000, 2400]} sizes="100vw" />
+      {/* The 16:9 photo covers a full-height frame (88svh on phones), so it must be 1.78× the height wide */}
+      <Image src={room} alt={t.approach.imageAlt} widths={[800, 1200, 1600, 2000, 2400]} sizes="(max-width: 760px) max(100vw, 156vh), max(100vw, 178vh)" />
       <div class="expand-shade" aria-hidden="true"></div>
     </div>
     <div class="expand-text container">
       <p class="label label--light">{t.approach.label}</p>
       <h2 id="approach-title" class="h1">{t.approach.statement}</h2>
     </div>
+  </div>
   </div>
 
   <!-- The first visit in three steps, all readable at once: photo, numbered marker on one line, title, text -->
@@ -83,6 +88,16 @@ const stepImages = [
     display: flex;
     align-items: flex-end;
     color: var(--paper);
+  }
+  /* One screen for the photo plus 110% of a screen of scrolling while it expands (main.ts) */
+  @media (min-width: 761px) {
+    :global(html.motion) .expand-track {
+      height: calc(100svh + 110vh);
+    }
+    :global(html.motion) .expand {
+      position: sticky;
+      top: 0;
+    }
   }
   .expand-frame {
     position: absolute;

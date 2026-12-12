@@ -207,6 +207,17 @@ const slug = treatment.copy[lang].slug;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  /* Narrow phones: the full name stays readable (two lines at most) instead of ending in "…" */
+  @media (max-width: 380px) {
+    .pick-name {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      white-space: normal;
+      font-size: 0.9375rem;
+    }
+  }
   .pick-icon {
     flex: none;
     position: relative;
